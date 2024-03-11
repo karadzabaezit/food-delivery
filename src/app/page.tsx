@@ -1,9 +1,17 @@
-import Image from "next/image";
+//components
+import RestaurantItem from "@/widgets/RestaurantItem";
+import CategoriesBar from "@/widgets/CategoriesBar";
 
 export default function Home() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-between p-24">
-      hello world
+    <main className="">
+      <div className="mx-auto box-content max-w-[1200px] px-[120px] pt-12">
+        <h1 className="mb-8 text-5xl font-bold">Популярные hret</h1>
+        <div>
+          <CategoriesBar />
+          <RestaurantItem />
+        </div>
+      </div>
     </main>
   );
 }

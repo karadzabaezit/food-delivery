@@ -15,7 +15,7 @@ const Index: FC<Props> = () => {
           className="outline-none "
         />
       </label>
-      <button className="bg-primary px-6 py-3">Поиск</button>
+      <button className="bg-primary px-6 py-3 font-medium">Поиск</button>
     </div>
   );
 };
