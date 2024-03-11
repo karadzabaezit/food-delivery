@@ -1,17 +1,21 @@
 import { FC } from "react";
 
-import { BottomLineIcon } from "@/icons";
+import { SearchIcon } from "@/icons";
 
 interface Props {}
 
 const Index: FC<Props> = () => {
   return (
-    <div className="">
-      <label>
-        <BottomLineIcon />
-        <input type="text" placeholder="Поиск фавфафывцуй" />
+    <div className="group flex max-w-[380px] overflow-hidden rounded-[14px] border-2 border-primary">
+      <label className="flex items-center gap-2.5 px-2.5 py-3">
+        <SearchIcon className="fill-text-4" />
+        <input
+          type="text"
+          placeholder="Поиск фавфафывцуй"
+          className="outline-none "
+        />
       </label>
-      <button>Поиск</button>
+      <button className="bg-primary px-6 py-3">Поиск</button>
     </div>
   );
 };

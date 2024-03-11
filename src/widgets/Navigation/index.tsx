@@ -1,17 +1,17 @@
 import { FC } from "react";
 
 import Search from "@/components/navigation/Search";
+import Regions from "@/components/navigation/Regions";
 
 interface Props {}
 
 const Index: FC<Props> = () => {
   return (
-    <header className="flex gap-10 items-center justify-between w-full h-20 px-5 py-4">
-      <div className="flex gap-3">
-        <div>logo</div>
+    <header className="flex h-20 w-full items-center justify-between gap-10 px-5 py-4">
+      <div className="flex items-center gap-3">
+        <div className="text-[24px] ">logo</div>
         <Search />
-        <div>search</div>
-        <div>choose region</div>
+        <Regions />
       </div>
       <div className="flex gap-4">
         <div>language</div>
