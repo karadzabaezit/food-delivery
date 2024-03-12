@@ -1,8 +1,8 @@
 import { FC } from "react";
 
 //components
-import Search from "@/components/navigation/Search";
-import Regions from "@/components/navigation/Regions";
+import Search from "@/components/navigation-ui/Search";
+import Regions from "@/components/navigation-ui/Regions";
 
 import { EarthIcon, ProfileIcon } from "@/icons";
 

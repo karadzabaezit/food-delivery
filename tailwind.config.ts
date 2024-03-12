@@ -12,7 +12,7 @@ const config: Config = {
       accent: "rgb(255, 225, 156)",
       onHover: "rgba(255, 209, 102,0.3)",
 
-      "gray-1": "#CED4DA",
+      "gray-1": "#DCE1E7",
       "gray-2": "#E9ECEF",
       "gray-3": "#F8F9FA",
 

@@ -7,7 +7,7 @@ export * from "./CloseIcon";
 export * from "./EarthIcon";
 export * from "./ExitIcon";
 export * from "./EyeIcon";
-export * from "./FilterIcon";
+export * from "./SortIcon";
 export * from "./GiftIcon";
 export * from "./HomeIcon";
 export * from "./LocationIcon";
