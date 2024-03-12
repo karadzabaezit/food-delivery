@@ -2,12 +2,13 @@ import { FC } from "react";
 
 //components
 import Search from "@/components/navigation-ui/Search";
-import Regions from "@/components/navigation-ui/Regions";
+import Regions from "@/components/navigation-ui/Cities";
 import Language from "@/components/navigation-ui/Language";
-
-import { ProfileIcon } from "@/icons";
+import Profile from "@/components/navigation-ui/Profile";
 
 interface Props {}
+
+const cities = ["Turkmenabat", "Sakar", "Seydi", "Kerki"];
 
 const Index: FC<Props> = () => {
   return (
@@ -15,13 +16,11 @@ const Index: FC<Props> = () => {
       <div className="flex items-center gap-3">
         <div className="text-[24px]">logo</div>
         <Search />
-        <Regions />
+        <Regions cities={cities} />
       </div>
       <div className="flex items-center gap-4">
         <Language />
-        <div className="box-content h-7 rounded-full bg-gray-1 p-2 ">
-          <ProfileIcon className="fill-bg-1" />
-        </div>
+        <Profile />
       </div>
     </header>
   );

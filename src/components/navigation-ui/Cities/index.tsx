@@ -2,10 +2,11 @@ import { FC } from "react";
 
 import { LocationIcon } from "@/icons";
 
-interface Props {}
+interface Props {
+  cities: string[];
+}
 
-const Index: FC<Props> = () => {
-  const cities = ["Turkmenabat", "Sakar", "Seydi", "Kerki"];
+const Index: FC<Props> = ({ cities }) => {
   return (
     <button className="group relative flex h-12 gap-2.5 rounded-xl bg-primary px-[18px] py-3 outline-none ">
       <LocationIcon />
