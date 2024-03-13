@@ -19,7 +19,7 @@ const Index: FC<Props> = ({ sortList }) => {
             {sortList.map((sort, idx) => (
               <li
                 key={idx}
-                className={`flex h-14 items-center gap-[18px] rounded-xl px-4 transition-all duration-150 hover:bg-onHover`}
+                className={`flex h-14 items-center gap-[18px] rounded-xl px-4 hover:bg-onHover`}
               >
                 <Radio />
                 <p>{sort}</p>

@@ -17,7 +17,7 @@ const Index: FC<Props> = () => {
     //fix: change first div to button to make it focusable by default
     <div
       tabIndex={0}
-      className="group relative flex cursor-pointer px-[18px] py-3"
+      className="group relative z-10 flex cursor-pointer px-[18px] py-3 transition-all duration-150"
     >
       <div className="flex gap-1">
         <SortIcon />

@@ -9,7 +9,7 @@ interface Props {
 const Index: FC<Props> = ({ tags }) => {
   const [active, setActive] = useState(0);
   return (
-    <ul className="gap flex items-center text-base leading-[200%] tracking-wide">
+    <ul className="flex items-center gap-1 text-base leading-[200%] tracking-wide">
       {tags.map((tag, idx) => (
         <li
           key={tag}
