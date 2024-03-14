@@ -3,7 +3,7 @@ import { Roboto_Mono } from "next/font/google";
 
 import "./globals.scss";
 
-import Navigation from "@/widgets/Navigation";
+import Header from "@/widgets/Header";
 
 const roboto = Roboto_Mono({ subsets: ["latin"] });
 
@@ -17,8 +17,8 @@ export default function RootLayout({ children }: Children) {
   return (
     <html lang="en">
       <body className={roboto.className}>
-        <Navigation />
-        <main>{children}</main>
+        <Header />
+        <main className="mt-20">{children}</main>
         <footer className="mt-auto">footer</footer>
       </body>
     </html>

@@ -12,7 +12,7 @@ const cities = ["Turkmenabat", "Sakar", "Seydi", "Kerki"];
 
 const Index: FC<Props> = () => {
   return (
-    <header className="flex h-20 w-full items-center justify-between gap-10 px-5 py-4 shadow-md">
+    <header className="fixed top-0 z-50 flex h-20 w-full items-center justify-between gap-10 bg-bg-1 px-5 py-4 shadow-md">
       <div className="flex items-center gap-3">
         <div className="text-[24px]">logo</div>
         <Search />

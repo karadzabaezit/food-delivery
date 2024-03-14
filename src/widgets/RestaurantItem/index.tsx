@@ -5,13 +5,15 @@ import { StarIcon, UsdIcon } from "@/icons";
 
 interface Props {
   item: any;
+  handleRoute: (id: string) => any;
 }
 
-const Index: FC<Props> = ({ item }) => {
+const Index: FC<Props> = ({ item, handleRoute }) => {
   return (
     <div className="inline-block flex-1">
-      <figure className="relative mb-2 min-h-52 min-w-72 overflow-hidden rounded-[14px]">
+      <figure className="relative mb-2 min-h-52 min-w-72 cursor-pointer overflow-hidden rounded-[14px]">
         <Image
+          onClick={() => handleRoute(item.id)}
           quality={75}
           className="object-cover"
           fill={true}

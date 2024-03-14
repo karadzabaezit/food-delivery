@@ -1,3 +1,6 @@
+"use client";
+import { useRouter } from "next/navigation";
+
 //components
 import RestaurantItem from "@/widgets/RestaurantItem";
 import CategoriesBar from "@/widgets/CategoriesBar";
@@ -50,6 +53,11 @@ const restaurantItems = [
 ];
 
 export default function Home() {
+  const router = useRouter();
+
+  const handleRoute = (id: string) => {
+    router.push(`/restaurant/${id}`);
+  };
   return (
     //80px header,
     <main className="min-h-[calc(100vh-80px)]">
@@ -60,7 +68,11 @@ export default function Home() {
 
           <div className="mt-8 grid grid-cols-4 gap-x-9 gap-y-10">
             {restaurantItems.map((item) => (
-              <RestaurantItem key={item.id} item={item} />
+              <RestaurantItem
+                key={item.id}
+                item={item}
+                handleRoute={handleRoute}
+              />
             ))}
           </div>
         </div>
