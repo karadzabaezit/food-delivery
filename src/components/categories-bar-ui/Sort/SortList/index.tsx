@@ -15,11 +15,11 @@ const Index: FC<Props> = ({ sortList }) => {
           <h4 className="mb-2.5 text-xl font-bold tracking-wide">
             Какие показать сначала?
           </h4>
-          <ul className="flex h-full w-full flex-col gap-3 text-start">
+          <ul className="flex h-full w-full flex-col space-y-3 text-start">
             {sortList.map((sort, idx) => (
               <li
                 key={idx}
-                className={`flex h-14 items-center gap-[18px] rounded-xl px-4 hover:bg-onHover`}
+                className={`flex h-14 items-center space-x-[18px] rounded-xl px-4 hover:bg-onHover`}
               >
                 <Radio />
                 <p>{sort}</p>

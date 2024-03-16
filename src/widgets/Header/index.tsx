@@ -12,13 +12,13 @@ const cities = ["Turkmenabat", "Sakar", "Seydi", "Kerki"];
 
 const Index: FC<Props> = () => {
   return (
-    <header className="fixed top-0 z-50 flex h-20 w-full items-center justify-between gap-10 bg-bg-1 px-5 py-4 shadow-md">
-      <div className="flex items-center gap-3">
+    <header className="fixed top-0 z-50 flex h-20 w-full items-center justify-between space-x-10 bg-bg-1 px-5 py-4 shadow-md">
+      <div className="flex items-center space-x-3">
         <div className="text-[24px]">logo</div>
         <Search />
         <Regions cities={cities} />
       </div>
-      <div className="flex items-center gap-4">
+      <div className="flex items-center space-x-4">
         <Language />
         <Profile />
       </div>

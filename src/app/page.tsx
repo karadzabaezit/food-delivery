@@ -65,8 +65,7 @@ export default function Home() {
         <h1 className="mb-8 text-5xl font-bold">Популярные hret</h1>
         <div>
           <CategoriesBar />
-
-          <div className="mt-8 grid grid-cols-4 gap-x-9 gap-y-10">
+          <div className="mt-8 grid grid-cols-4 -mx-3">
             {restaurantItems.map((item) => (
               <RestaurantItem
                 key={item.id}

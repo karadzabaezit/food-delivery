@@ -11,7 +11,7 @@ const Index: FC<Props> = ({}) => {
   const [selectedLanguage, setSelectedLanguage] = useState(languages[0]);
 
   return (
-    <button className="group relative flex min-w-14 cursor-pointer flex-col items-center gap-1 rounded-md text-xs text-text-2 ">
+    <button className="group relative flex min-w-14 cursor-pointer flex-col items-center space-y-1 rounded-md text-xs text-text-2 ">
       <EarthIcon width={20} height={20} />
       <p>Русский</p>
 
@@ -21,7 +21,7 @@ const Index: FC<Props> = ({}) => {
             <li
               key={lang}
               onClick={() => setSelectedLanguage(lang)}
-              className="flex gap-3 border-b border-gray-1 py-4 text-base hover:text-text-3"
+              className="flex space-x-3 border-b border-gray-1 py-4 text-base hover:text-text-3"
             >
               <p>{lang}</p>
               {selectedLanguage === lang && (

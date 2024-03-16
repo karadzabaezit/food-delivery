@@ -8,7 +8,7 @@ interface Props {
 
 const Index: FC<Props> = ({ cities }) => {
   return (
-    <button className="group relative flex h-12 gap-2.5 rounded-xl bg-primary px-[18px] py-3 outline-none ">
+    <button className="group relative flex h-12 space-x-2.5 rounded-xl bg-primary px-[18px] py-3 outline-none ">
       <LocationIcon />
       <p className="font-medium">Выберите ваш город</p>
 
