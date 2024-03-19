@@ -12,7 +12,7 @@ const Index: FC<Props> = () => {
         <input
           type="text"
           placeholder="Поиск фавфафывцуй"
-          className="outline-none "
+          className="outline-none"
         />
       </label>
       <button className="bg-primary px-6 py-3 font-medium">Поиск</button>
