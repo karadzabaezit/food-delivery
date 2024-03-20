@@ -1,4 +1,5 @@
 import { createStore } from "zustand/vanilla";
+import { persist } from "zustand/middleware";
 
 export type CounterState = {
   count: number;
@@ -15,7 +16,7 @@ export type CounterActions = {
 export type CounterStore = CounterState & CounterActions;
 
 export const initCounterStore = (): CounterState => {
-  return { count: 232 };
+  return { count: 22 };
 };
 
 export const defaultInitState: CounterState = {

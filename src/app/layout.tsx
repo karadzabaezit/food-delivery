@@ -4,7 +4,7 @@ import { Roboto_Mono } from "next/font/google";
 import "./globals.scss";
 
 //zustand
-import { CounterStoreProvider } from "@/shared/lib/providers/counter-store-provider";
+import { CounterStoreProvider } from "@/providers/zustand/layoutStore";
 
 import Header from "@/widgets/Header";
 import ModalWrapper from '@/components/shared-ui/ModalWrapper'

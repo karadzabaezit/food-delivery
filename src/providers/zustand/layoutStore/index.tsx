@@ -3,7 +3,7 @@ import {
   type CounterStore,
   createCounterStore,
   initCounterStore,
-} from '@/shared/lib/stores/counter-store'
+} from './store'
 
 import { type ReactNode, createContext, useRef, useContext } from 'react'
 import { type StoreApi, useStore } from 'zustand'
