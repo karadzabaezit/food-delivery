@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Roboto_Mono } from "next/font/google";
 
-import "./globals.scss";
+import "@/shared/styles/globals.scss";
 
 //zustand
 import { CounterStoreProvider } from "@/providers/zustand/layoutStore";

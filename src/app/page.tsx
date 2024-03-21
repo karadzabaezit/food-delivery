@@ -59,7 +59,6 @@ export default function Home() {
     router.push(`/restaurant/${id}`);
   };
   return (
-    //80px header,
     <main className="min-h-[calc(100vh-80px)]">
       <div className="mx-auto box-content max-w-[1440px] px-8 pt-12">
         <h1 className="mb-8 text-5xl font-bold">Популярные hret</h1>
