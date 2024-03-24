@@ -3,11 +3,7 @@ import { Roboto_Mono } from "next/font/google";
 
 import "@/shared/styles/globals.scss";
 
-//zustand
-import { CounterStoreProvider } from "@/providers/zustand/layoutStore";
-
 import Header from "@/widgets/Header";
-import ModalWrapper from '@/components/shared-ui/ModalWrapper'
 
 const roboto = Roboto_Mono({ subsets: ["latin"] });
 
@@ -23,9 +19,7 @@ export default function RootLayout({ children }: Children) {
       {/* is modal open > overflow hidden */}
       <body className={roboto.className} style={{ overflow: 'hidden' }}>
         <Header />
-        <CounterStoreProvider>
-          <main className="mt-20">{children}</main>
-        </CounterStoreProvider>
+        <main className="mt-20">{children}</main>
         <footer className="mt-auto">footer</footer>
       </body>
     </html>
