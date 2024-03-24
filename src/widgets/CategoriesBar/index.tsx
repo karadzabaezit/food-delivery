@@ -9,7 +9,6 @@ interface Props {}
 const tags = ["Все", "Бургеры", "Пиццы", "Супа", "Мангал"];
 
 const Index: FC<Props> = () => {
-
   return (
     <nav className="flex h-16 items-center justify-between gap-1 rounded-[14px] bg-gray-2 px-2 shadow-sm">
       <Tags tags={tags} />

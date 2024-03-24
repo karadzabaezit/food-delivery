@@ -17,9 +17,9 @@ export default function RootLayout({ children }: Children) {
   return (
     <html lang="en">
       {/* is modal open > overflow hidden */}
-      <body className={roboto.className} style={{ overflow: 'hidden' }}>
+      <body className={roboto.className}>
         <Header />
-        <main className="mt-20">{children}</main>
+        <div className="mt-20">{children}</div>
         <footer className="mt-auto">footer</footer>
       </body>
     </html>

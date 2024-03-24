@@ -1,3 +1,4 @@
+export * from "./BackIcon";
 export * from "./BucketIcon";
 export * from "./BurgerIcon";
 export * from "./CheckIcon";
@@ -10,6 +11,7 @@ export * from "./EyeIcon";
 export * from "./SortIcon";
 export * from "./GiftIcon";
 export * from "./HomeIcon";
+export * from "./InfoIcon";
 export * from "./LocationIcon";
 export * from "./LoctaionPointIcon";
 export * from "./MealIcon";

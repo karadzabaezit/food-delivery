@@ -1,15 +1,27 @@
+//widgets
+import MenuSidebar from "@/widgets/Restaurant/MenuSidebar";
+import Banner from "@/widgets/Restaurant/Banner";
+import Card from "@/widgets/Restaurant/Card";
+import Product from "@/widgets/Restaurant/Product";
+
 export default function Home() {
   return (
-    <main className="mx-auto box-content h-[200vh] max-w-[1440px] ">
-      <div className="flex justify-between">
-        <div className="flex flex-1 gap-8">
-          <aside className="basis-[20%] bg-primary">menyu</aside>
-          <div className="mr-8 basis-[80%] bg-text-1">items</div>
+    <main className=" box-content bg-gray-3">
+      <div className="max-w-[1440px]  mx-auto">
+        <div className="flex justify-between mt-28">
+          <div className="flex flex-1 space-x-8 ">
+            <MenuSidebar />
+            <div className=" basis-[80%] text-bg-1">
+              <Banner />
+              <Product />
+            </div>
+          </div>
+          <aside className=" right-32 top-48 min-h-[calc(100vh)] w-96 ml-8">
+            <div className="sticky top-24 right-0  bg-accent">
+              <Card />
+            </div>
+          </aside>
         </div>
-        <aside className="sticky right-16 top-48 h-[calc(100vh)] w-96 bg-accent">
-          Lorem ips quisquam velit in dolorem obcaecati sed, nostrum, atque
-          officiis explicabo. z
-        </aside>
       </div>
     </main>
   );
