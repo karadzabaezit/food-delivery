@@ -26,7 +26,7 @@ const Index: FC<Props> = ({ item, handleRoute }) => {
           {item.title}
         </h5>
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center space-x-1.5">
           <StarIcon width={18} height={18} className="fill-success" />
           <p className="text-sm">{item.rank}</p>
           <div className="flex">
