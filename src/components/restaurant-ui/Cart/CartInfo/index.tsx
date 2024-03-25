@@ -3,6 +3,6 @@ import { FC } from "react";
 interface Props {}
 
 const Index: FC<Props> = () => {
-  return <p>hello</p>;
+  return <div className="">cart info</div>;
 };
 export default Index;

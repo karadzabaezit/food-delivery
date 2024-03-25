@@ -10,12 +10,7 @@ export const GiftIcon: FC<SVGProps<SVGSVGElement>> = (props) => (
     </g>
     <defs>
       <clipPath id="clip0_151_245">
-        <rect
-          width="24"
-          height="24"
-          fill="white"
-          transform="translate(0 0.387032)"
-        />
+        <rect width="24" height="24" fill="white" transform="translate(0 0.387032)" />
       </clipPath>
     </defs>
   </svg>

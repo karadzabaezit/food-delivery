@@ -9,15 +9,7 @@ interface Props {}
 const Index: FC<Props> = () => {
   const [active, setActive] = useState(0);
 
-  const deliveryTimes = [
-    "Сейчас",
-    "13:00",
-    "14:00",
-    "15:00",
-    "16:00",
-    "17:00",
-    "18:00",
-  ];
+  const deliveryTimes = ["Сейчас", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00"];
   return (
     <button className="group relative z-10 flex rounded-xl px-[18px] py-3">
       <h6 className="font-medium">Доставка:</h6>

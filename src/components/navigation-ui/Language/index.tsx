@@ -24,9 +24,7 @@ const Index: FC<Props> = ({}) => {
               className="flex space-x-3 border-b border-gray-1 py-4 text-base hover:text-text-3"
             >
               <p>{lang}</p>
-              {selectedLanguage === lang && (
-                <CheckIcon width={20} height={20} />
-              )}
+              {selectedLanguage === lang && <CheckIcon width={20} height={20} />}
             </li>
           ))}
         </ul>

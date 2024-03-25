@@ -67,11 +67,7 @@ export default function Home() {
 
           <div className="mt-8 grid grid-cols-4 gap-x-9 gap-y-10">
             {restaurantItems.map((item) => (
-              <RestaurantItem
-                key={item.id}
-                item={item}
-                handleRoute={handleRoute}
-              />
+              <RestaurantItem key={item.id} item={item} handleRoute={handleRoute} />
             ))}
           </div>
         </div>
