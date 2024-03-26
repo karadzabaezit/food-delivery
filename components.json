@@ -6,12 +6,12 @@
   "tailwind": {
     "config": "tailwind.config.js",
     "css": "shared/styles/globals.scss",
-    "baseColor": "stone",
+    "baseColor": "primary",
     "cssVariables": false,
     "prefix": ""
   },
   "aliases": {
-    "components": "@/components",
+    "components": "@/components/shared-ui",
     "utils": "@/shared/lib/utils"
   }
 }
