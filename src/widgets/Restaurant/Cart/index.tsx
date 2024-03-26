@@ -10,7 +10,6 @@ interface Props {}
 
 const Index: FC<Props> = () => {
   return (
-    // rounded?
     <div className="bg-bg-1 h-[calc(100vh-140px)] rounded-[16px] overflow-hidden">
       <div className="flex justify-between items-center px-4 py-2 h-16">
         <h5 className="text-xl font-medium">hello world</h5>
@@ -19,8 +18,8 @@ const Index: FC<Props> = () => {
 
       <CartTabs />
 
-      <ul className="perfect-scrollbar p-4 pt-0 space-y-4 h-[calc(100vh-380px)]">
-        {Array.from({ length: 40 }).map((item, index) => (
+      <ul className="perfect-scrollbar p-4 pt-0 space-y-4 h-[calc(100vh-430px)]">
+        {Array.from({ length: 4 }).map((item, index) => (
           <AddedItem key={index} />
         ))}
       </ul>
