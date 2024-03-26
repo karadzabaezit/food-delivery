@@ -1,14 +1,19 @@
 import { FC, Suspense } from 'react';
 
+import { useForm } from 'react-hook-form'
+
 import {
   Dialog,
   DialogContent,
   DialogTrigger,
 } from "@/components/shared-ui/Dialog"
+import { FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from '@/components/shared-ui/Form/form';
 
 interface Props { };
 
 const Index: FC<Props> = () => {
+
+  const form = useForm()
   return (
     <Dialog>
       <DialogTrigger asChild className='px-4 font-medium text-text-2 rounded-xl bg-gray-1 h-10'>
@@ -17,14 +22,22 @@ const Index: FC<Props> = () => {
         </button>
       </DialogTrigger>
 
-      <Suspense>
         <DialogContent className="text-center">
-          <h2 className='text-3xl font-bold leading-10'>Войти</h2>
-          <p className='text-text-3 font-normal'>Войдите используя ваш email</p>
-
-          forn
-        </DialogContent>
-      </Suspense>
+        <FormField
+          control={form.control}
+          name="username"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Username</FormLabel>
+              <FormControl>
+                <input placeholder="shadcn" />
+              </FormControl>
+              <FormDescription>This is your public display name.</FormDescription>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+      </DialogContent>
     </Dialog>
   )
 };
