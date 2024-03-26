@@ -5,8 +5,8 @@
   "tsx": true,
   "tailwind": {
     "config": "tailwind.config.js",
-    "css": "shared/styles/globals.scss",
-    "baseColor": "primary",
+    "css": "@/shared/styles/globals.scss",
+    "baseColor": "stone",
     "cssVariables": false,
     "prefix": ""
   },
