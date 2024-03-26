@@ -3,6 +3,8 @@ import { FC } from "react";
 
 import { ProfileIcon } from "@/icons";
 
+import Login from '@/components/authorization-ui/Login'
+
 interface Props {
   isAuth?: boolean
 }
@@ -15,9 +17,7 @@ const Index: FC<Props> = ({ isAuth = false }) => {
           <ProfileIcon className="fill-bg-1" />
         </button>
       ) : (
-        <button className="px-4 font-medium text-text-2 rounded-xl bg-gray-1 h-10">
-          Войти
-        </button>
+          <Login />
       )}
     </div>
   );

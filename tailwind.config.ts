@@ -20,7 +20,7 @@ module.exports = {
 
       "bg-1": "#fff",
       "bg-2": "#f1f1f1",
-      "bg-cover": "rgb(0,0,0,0.5)",
+      "bg-cover": "rgb(0,0,0,0.7)",
 
       success: "#208B3A",
       warning: "#F8961E",
