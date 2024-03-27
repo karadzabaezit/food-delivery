@@ -1,8 +1,13 @@
 "use client";
 import { FC, useState } from "react";
 
+//components
 import { CheckIcon, EarthIcon } from "@/icons";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/shared-ui/Popover";
+
+//atoms
+import atoms from "@/app/_providers/jotai";
+import { useAtomValue } from "jotai";
 
 interface Props {}
 
@@ -10,6 +15,8 @@ const languages = ["Русский", "Turkmen"];
 
 const Index: FC<Props> = ({}) => {
   const [selectedLanguage, setSelectedLanguage] = useState(languages[0]);
+  const isSidebarOpen = useAtomValue(atoms.isSidebarOpen)
+  console.log('isSidebarOpen', isSidebarOpen)
 
   return (
     <Popover>

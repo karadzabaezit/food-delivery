@@ -8,7 +8,7 @@ export default function Home() {
   return (
     <main className=" box-content bg-bg-2">
       <div className="max-w-[1440px]  mx-auto">
-        <div className="flex justify-between pt-8 px-4">
+        <div className="flex justify-between py-8 px-4">
           <div className="flex flex-1 space-x-8 ">
             <MenuSidebar />
             <div className="basis-[80%]">
