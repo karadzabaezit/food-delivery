@@ -2,7 +2,7 @@ import { FC } from 'react';
 
 //components
 import { Dialog, DialogContent, DialogTrigger } from "@/components/shared-ui/Dialog"
-import { LoginForm } from './LoginForm';
+import LoginForm from './LoginForm';
 
 interface Props { };
 
@@ -15,15 +15,15 @@ const Index: FC<Props> = () => {
         </button>
       </DialogTrigger>
 
-      <DialogContent className="text-center pt-8 gap-0">
-        <h2 className='text-3xl font-bold mb-[6px]'>Войти</h2>
+      <DialogContent className="text-center p-0 gap-0">
+        <h2 className='text-3xl font-bold mb-[6px] mt-8'>Войти</h2>
         <p className='text-text-3 mb-[18px]'>Войдите используя ваш email</p>
-        <LoginForm />
+        <LoginForm classes='px-6' />
 
-        <p className='my-[14px] text-text-3 leading-5'>Продолжая вы соглашаетесь с нашими пока что не существующими <span className='text-text-2 font-medium'>условиями</span></p>
+        <p className='px-6 py-2.5 text-text-3 leading54'>Продолжая вы соглашаетесь с нашими пока что не существующими <span className='text-text-2 font-medium'>условиями</span></p>
 
-        <div className='pt-4 pb-3 border-t border-gray-2 font-medium'>
-          <p><span className='text-text-3'>Нету аккаунта? </span><span className='cursor-pointer py-0.5 transition hover:border-b '>Регистрация</span></p>
+        <div className='pt-4 pb-3 border-t border-text-4 font-medium'>
+          <p><span className='text-text-3'>Нету аккаунта? </span><span className='cursor-pointer py-0.5 transition hover:border-b ' tabIndex={0}>Регистрация</span></p>
           <p className='mt-1'>Восстановить пароль</p>
         </div>
       </DialogContent>

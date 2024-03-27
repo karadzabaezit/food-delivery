@@ -1,19 +1,25 @@
 import { Form, FormControl, FormField, FormItem, FormMessage } from "@/components/shared-ui/Form/form"
+import { Input } from "@/components/shared-ui/Input";
 import useLoginScheme from "@/hooks/useLoginScheme"
+import { FC } from "react";
 
-export function LoginForm() {
+interface Props {
+  classes?: string
+}
+
+const Index: FC<Props> = ({ classes }) => {
   const { form, onSubmit } = useLoginScheme();
 
   return (
-    <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-3 text-start">
+    <Form {...form} >
+      <form onSubmit={form.handleSubmit(onSubmit)} className={`space-y-3 text-start ${classes}`}>
         <FormField
           control={form.control}
           name="username"
           render={({ field }) => (
             <FormItem>
               <FormControl>
-                <input placeholder="name" {...field} className="h-12 w-full px-[14px]" />
+                <Input placeholder="name" {...field} className="h-12 w-full px-[14px]" />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -25,7 +31,7 @@ export function LoginForm() {
           render={({ field }) => (
             <FormItem>
               <FormControl>
-                <input placeholder="password" {...field} className="h-12 w-full px-[14px]" />
+                <Input placeholder="password" {...field} className="h-12 w-full px-[14px]" />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -36,3 +42,5 @@ export function LoginForm() {
     </Form>
   )
 }
+
+export default Index;
