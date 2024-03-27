@@ -3,20 +3,25 @@ import { FC } from "react";
 import { SortIcon } from "@/icons";
 import SortList from "./SortList";
 
-interface Props {}
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/shared-ui/Popover";
+
+interface Props { }
 
 const Index: FC<Props> = () => {
   const sortList = ["Доверюсь вам", "С высоким рейтингом", "Быстрые", "Бюджетные", "Дорогие"];
   return (
-    //fix: change first div to button to make it focusable by default
-    <div tabIndex={0} className="group relative z-10 flex cursor-pointer px-[18px] py-3 transition-all duration-150">
-      <div className="flex space-x-1">
-        <SortIcon />
-        <h6 className="font-normal">Сортировка</h6>
-      </div>
+    <Popover>
+      <PopoverTrigger asChild >
+        <button className="flex space-x-1">
+          <SortIcon />
+          <h6 className="font-normal">Сортировка</h6>
+        </button>
+      </PopoverTrigger>
+      <PopoverContent className="w-full p-0 shadow-xl rounded-[14px] overflow-hidden">
+        <SortList sortList={sortList} />
+      </PopoverContent>
+    </Popover>
 
-      <SortList sortList={sortList} />
-    </div>
   );
 };
 export default Index;

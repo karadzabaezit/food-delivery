@@ -2,24 +2,30 @@
 
 import { FC, useState } from "react";
 
+//components
 import { CheckIcon, ChevronRightIcon } from "@/icons";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/shared-ui/Popover";
 
-interface Props {}
+interface Props { }
 
 const Index: FC<Props> = () => {
   const [active, setActive] = useState(0);
 
   const deliveryTimes = ["Сейчас", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00"];
   return (
-    <button className="group relative z-10 flex rounded-xl px-[18px] py-3">
-      <h6 className="font-medium">Доставка:</h6>
-      <p className="flex w-24 justify-center space-x-1">
-        <span>{deliveryTimes[active]}</span>
-        <ChevronRightIcon className="rotate-90" />
-      </p>
 
-      <div className="invisible absolute left-[0] top-12 translate-x-[-25%] opacity-0 transition-all group-focus:visible group-focus:opacity-100">
-        <div className="h-96 w-96 rounded-[14px] bg-bg-1 py-6 pl-6 shadow-md">
+    <Popover>
+      <PopoverTrigger asChild>
+        <button className="group relative z-10 flex rounded-xl px-[18px] py-3">
+          <h6 className="font-medium">Доставка:</h6>
+          <p className="flex w-24 justify-center space-x-1">
+            <span>{deliveryTimes[active]}</span>
+            <ChevronRightIcon className="rotate-90" />
+          </p>
+        </button>
+      </PopoverTrigger>
+      <PopoverContent className="w-full p-0 shadow-xl rounded-[14px] overflow-hidden">
+        <div className="h-96 w-96 bg-bg-1 py-6 pl-6 shadow-md">
           <ul className="perfect-scrollbar flex h-full w-full flex-col space-y-3 text-start">
             {deliveryTimes.map((time, idx) => (
               <li
@@ -33,8 +39,8 @@ const Index: FC<Props> = () => {
             ))}
           </ul>
         </div>
-      </div>
-    </button>
+      </PopoverContent>
+    </Popover>
   );
 };
 export default Index;

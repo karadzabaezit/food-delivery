@@ -9,7 +9,6 @@ interface Props {
 
 const Index: FC<Props> = ({ sortList }) => {
   return (
-    <div className="invisible opacity-0 absolute right-0 top-12  transition-all group-focus:visible focus-within:visible focus-within:opacity-100 group-focus:opacity-100">
       <div className="h-fit w-[340px] rounded-[14px] bg-bg-1 shadow-md">
         <div className="px-5 pt-[30px]">
           <h4 className="mb-2.5 text-xl font-bold tracking-wide">Какие показать сначала?</h4>
@@ -27,7 +26,6 @@ const Index: FC<Props> = ({ sortList }) => {
           <button type="button" className="h-12 w-full rounded-[14px] bg-primary text-center">
             Показать
           </button>
-        </div>
       </div>
     </div>
   );
