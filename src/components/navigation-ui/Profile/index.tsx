@@ -3,12 +3,22 @@ import { FC } from "react";
 
 import { ProfileIcon } from "@/icons";
 
-interface Props {}
+import Login from '@/components/authorization-ui/Login'
 
-const Index: FC<Props> = ({}) => {
+interface Props {
+  isAuth?: boolean
+}
+
+const Index: FC<Props> = ({ isAuth = false }) => {
   return (
-    <div className="box-content h-7 rounded-full bg-gray-1 p-2 ">
-      <ProfileIcon className="fill-bg-1" />
+    <div className="box-content">
+      {isAuth ? (
+        <button type="button" className="flex items-center p-2 rounded-3xl bg-gray-1">
+          <ProfileIcon className="fill-bg-1" />
+        </button>
+      ) : (
+          <Login />
+      )}
     </div>
   );
 };

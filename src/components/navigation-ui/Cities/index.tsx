@@ -1,29 +1,30 @@
 import { FC } from "react";
 
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/shared-ui/Popover"
 import { LocationIcon } from "@/icons";
-
 interface Props {
   cities: string[];
 }
 
 const Index: FC<Props> = ({ cities }) => {
   return (
-    <button className="group relative flex h-12 space-x-2.5 rounded-xl bg-primary px-[18px] py-3 outline-none ">
-      <LocationIcon />
-      <p className="font-medium">Выберите ваш город</p>
-
-      <div
-        className={`invisible absolute left-0 top-12 z-10 w-72 rounded-md bg-bg-1 py-2 opacity-0 shadow-lg transition-all group-focus:visible group-focus:opacity-100`}
-      >
+    <Popover>
+      <PopoverTrigger asChild>
+        <button className="flex h-12 space-x-2.5 rounded-xl bg-primary px-[18px] py-3 outline-none ">
+          <LocationIcon />
+          <p className="font-medium">Выберите ваш город</p>
+        </button>
+      </PopoverTrigger>
+      <PopoverContent className="w-64">
         <ul className="text-start">
           {cities.map((city) => (
-            <li key={city} className=" h-12 px-4 py-2 hover:bg-onHover">
+            <li key={city} className="h-12 px-4 py-3 hover:bg-onHover cursor-pointer">
               {city}
             </li>
           ))}
         </ul>
-      </div>
-    </button>
+      </PopoverContent>
+    </Popover>
   );
 };
 export default Index;

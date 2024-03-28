@@ -2,9 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-}
-
 body {
   font-size: 16px;
 }
@@ -24,18 +21,11 @@ body {
   &::-webkit-scrollbar {
     width: 10px;
     background: transparent;
-    // gray-2
   }
   &::-webkit-scrollbar-thumb {
     border: 2px solid transparent;
     background-clip: content-box;
-    // gray-1
-    background-color: #E9ECEF; 
+    background-color: #e9ecef;
     cursor: pointer;
   }
-}
-
-button {
-  border: none;
-  outline: none;
 }

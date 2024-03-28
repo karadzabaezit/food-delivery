@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { Roboto_Mono } from "next/font/google";
 
-import "./globals.scss";
+import "@/shared/styles/globals.scss";
 
 import Header from "@/widgets/Header";
-import ModalWrapper from '@/components/shared-ui/ModalWrapper'
+import Footer from "@/widgets/Footer";
 
 const roboto = Roboto_Mono({ subsets: ["latin"] });
 
@@ -18,10 +18,10 @@ export default function RootLayout({ children }: Children) {
   return (
     <html lang="en">
       {/* is modal open > overflow hidden */}
-      <body className={roboto.className} style={{ overflow: 'hidden' }}>
+      <body className={roboto.className}>
         <Header />
-        <main className="mt-20">{children}</main>
-        <footer className="mt-auto">footer</footer>
+        <div className="mt-20">{children}</div>
+        <Footer />
       </body>
     </html>
   );

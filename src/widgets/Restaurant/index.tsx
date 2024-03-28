@@ -1,14 +1,8 @@
 import { FC } from "react";
 
-interface Props {
-
-}
+interface Props {}
 
 const Index: FC<Props> = () => {
-  return (
-    <div>
-      <button>hello</button>
-    </div>
-  )
+  return <p>hello</p>;
 };
 export default Index;
