@@ -1,6 +1,6 @@
 import { Form, FormControl, FormField, FormItem, FormMessage } from "@/components/shared-ui/Form/form"
 import { Input } from "@/components/shared-ui/Input";
-import useLoginScheme from "@/hooks/useLoginScheme"
+import { useLoginScheme } from "@/hooks/useLoginScheme"
 import { FC } from "react";
 
 interface Props {
