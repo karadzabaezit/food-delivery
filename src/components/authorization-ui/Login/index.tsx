@@ -1,8 +1,9 @@
-import { FC } from 'react';
+import { FC, Suspense } from 'react';
+import dynamic from 'next/dynamic';
 
 //components
 import { Dialog, DialogContent, DialogTrigger } from "@/components/shared-ui/Dialog"
-import LoginForm from './LoginForm';
+const LoginForm = dynamic(() => import('./LoginForm'));
 
 interface Props { };
 
@@ -18,7 +19,10 @@ const Index: FC<Props> = () => {
       <DialogContent className="text-center p-0 gap-0">
         <h2 className='text-3xl font-bold mb-[6px] mt-8'>Войти</h2>
         <p className='text-text-3 mb-[18px]'>Войдите используя ваш email</p>
-        <LoginForm classes='px-6' />
+
+        <Suspense fallback={'Loading...'}>
+          <LoginForm classes='px-6' />
+        </Suspense>
 
         <p className='px-6 py-2.5 text-text-3 leading54'>Продолжая вы соглашаетесь с нашими пока что не существующими <span className='text-text-2 font-medium'>условиями</span></p>
 

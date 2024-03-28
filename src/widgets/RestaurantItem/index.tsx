@@ -5,7 +5,7 @@ import { StarIcon, UsdIcon } from "@/icons";
 
 interface Props {
   item: any;
-  handleRoute: (id: string) => any;
+  handleRoute: (id: string) => void;
 }
 
 const Index: FC<Props> = ({ item, handleRoute }) => {

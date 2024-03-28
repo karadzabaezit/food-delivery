@@ -11,7 +11,7 @@ const loginScheme = z.object({
   }),
 });
 
-const useLoginScheme = () => {
+export const useLoginScheme = () => {
   const form = useForm<z.infer<typeof loginScheme>>({
     resolver: zodResolver(loginScheme),
     defaultValues: {
@@ -26,5 +26,3 @@ const useLoginScheme = () => {
 
   return { form, onSubmit };
 };
-
-export default useLoginScheme;
