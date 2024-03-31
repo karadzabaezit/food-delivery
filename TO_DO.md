@@ -1,10 +1,10 @@
-1) translates
-2) dishes global state
-3) response
-4) bucket icon with UI
-5) login forms
-6) map for address
-7) restaurant page item info
-8) mobile navigation
+1) translates ~ 4h
+2) dishes global state ~ 2h
+3) response ~ 1 day
+4) bucket icon with UI and global state ~ 3h
+5) login forms ~ 6h
+6) map for address ~ 2h
+7) restaurant page item info ~ 6h
+8) mobile navigation ~ 2h
 
 additional - lazy load, dynamic load, server/client component
