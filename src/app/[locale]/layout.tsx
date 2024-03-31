@@ -6,7 +6,7 @@ import "@/shared/styles/globals.scss";
 import Header from "@/widgets/Header";
 import Footer from "@/widgets/Footer";
 
-const roboto = Roboto_Mono({ subsets: ["latin"] });
+const roboto = Roboto_Mono({ subsets: ["cyrillic"] });
 
 interface Props {
   children: React.ReactNode,
