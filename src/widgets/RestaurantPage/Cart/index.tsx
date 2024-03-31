@@ -1,12 +1,12 @@
 import { FC } from "react";
 
 //components
-import CartTabs from "@/components/restaurant-ui/Cart/CartTabs";
-import AddedItem from "@/components/restaurant-ui/Cart/AddedItem";
-import CartInfo from "@/components/restaurant-ui/Cart/CartInfo";
-import CartButton from "@/components/restaurant-ui/Cart/CartButton";
+import CartTabs from "@/components/restaurant-page-ui/Cart/CartTabs";
+import AddedItem from "@/components/restaurant-page-ui/Cart/AddedItem";
+import CartInfo from "@/components/restaurant-page-ui/Cart/CartInfo";
+import CartButton from "@/components/restaurant-page-ui/Cart/CartButton";
 
-interface Props {}
+interface Props { }
 
 const Index: FC<Props> = () => {
   return (

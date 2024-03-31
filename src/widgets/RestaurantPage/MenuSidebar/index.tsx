@@ -1,10 +1,10 @@
 import { FC } from "react";
 
 //components
-import ListItems from "@/components/restaurant-ui/Menu/ListItems";
-import BackButton from "@/components/restaurant-ui/Menu/BackButton";
+import ListItems from "@/components/restaurant-page-ui/Menu/ListItems";
+import BackButton from "@/components/restaurant-page-ui/Menu/BackButton";
 
-interface Props {}
+interface Props { }
 
 const Index: FC<Props> = () => {
   return (

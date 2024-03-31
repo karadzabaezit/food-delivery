@@ -1,7 +1,20 @@
-export default function Home() {
+
+//widgets
+
+
+export default function Bucket() {
   return (
     <main className="box-content bg-bg-2">
-      <h1>bucket page</h1>
+      <div>
+        <div>
+          form
+        </div>
+        <div>total</div>
+      </div>
+
+      <div>
+        orders (local storage)
+      </div>
     </main>
   );
 }
