@@ -6,7 +6,7 @@ interface Props {}
 
 const Index: FC<Props> = () => {
   return (
-    <div className="group flex max-w-fit overflow-hidden rounded-[14px] border-2 border-primary">
+    <div className="flex max-w-fit overflow-hidden rounded-[14px] border-2 border-primary">
       <label className="flex items-center space-x-2.5 px-2.5 py-3 ">
         <SearchIcon className="fill-text-4" />
         <input type="text" placeholder="Поиск фавфафывцуй" className="outline-none" />

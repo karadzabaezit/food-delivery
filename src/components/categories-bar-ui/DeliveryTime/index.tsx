@@ -15,7 +15,7 @@ const Index: FC<Props> = () => {
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <button className="group relative z-10 flex rounded-xl px-[18px] py-3">
+        <button className=" z-10 flex rounded-xl px-[18px] py-3">
           <h6 className="font-medium">Доставка:</h6>
           <p className="flex w-24 justify-center space-x-1">
             <span>{deliveryTimes[active]}</span>

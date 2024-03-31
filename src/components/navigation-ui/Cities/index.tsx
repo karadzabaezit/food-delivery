@@ -10,7 +10,10 @@ const Index: FC<Props> = ({ cities }) => {
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <button className="flex h-12 space-x-2.5 rounded-xl bg-primary px-[18px] py-3 outline-none ">
+        <button
+          type="button"
+          className="flex h-12 space-x-2.5 rounded-xl bg-primary px-[18px] py-3 outline-none focus:ring-2 focus:ring-text-1"
+        >
           <LocationIcon />
           <p className="font-medium">Выберите ваш город</p>
         </button>

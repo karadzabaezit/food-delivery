@@ -4,7 +4,7 @@ import { FC } from "react";
 import ListItems from "@/components/restaurant-page-ui/Menu/ListItems";
 import BackButton from "@/components/restaurant-page-ui/Menu/BackButton";
 
-interface Props { }
+interface Props {}
 
 const Index: FC<Props> = () => {
   return (

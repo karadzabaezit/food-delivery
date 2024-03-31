@@ -3,7 +3,7 @@ import { FC } from "react";
 
 import BannerItems from "@/components/restaurant-page-ui/BannerItems";
 
-interface Props { }
+interface Props {}
 
 const Index: FC<Props> = () => {
   return (

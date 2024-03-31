@@ -6,7 +6,7 @@ import AddedItem from "@/components/restaurant-page-ui/Cart/AddedItem";
 import CartInfo from "@/components/restaurant-page-ui/Cart/CartInfo";
 import CartButton from "@/components/restaurant-page-ui/Cart/CartButton";
 
-interface Props { }
+interface Props {}
 
 const Index: FC<Props> = () => {
   return (
