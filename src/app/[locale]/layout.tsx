@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Roboto_Mono } from "next/font/google";
-import { NextIntlClientProvider, useMessages } from 'next-intl'
+import { NextIntlClientProvider, useMessages } from "next-intl";
 import "@/shared/styles/globals.scss";
 
 import Header from "@/widgets/Header";
@@ -9,8 +9,8 @@ import Footer from "@/widgets/Footer";
 const roboto = Roboto_Mono({ subsets: ["cyrillic"] });
 
 interface Props {
-  children: React.ReactNode,
-  params: { locale: string }
+  children: React.ReactNode;
+  params: { locale: string };
 }
 
 export const metadata: Metadata = {
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children, params: { locale } }: Props) {
-  const messages = useMessages()
+  const messages = useMessages();
   return (
     <html lang={locale}>
       <body className={roboto.className}>

@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import MenuSidebar from "@/widgets/Restaurant/MenuSidebar";
 import Banner from "@/widgets/Restaurant/Banner";
 import Product from "@/widgets/Restaurant/Product";
-const Cart = dynamic(() => import('@/widgets/Restaurant/Cart'));
+const Cart = dynamic(() => import("@/widgets/Restaurant/Cart"));
 
 export default function Home() {
   return (

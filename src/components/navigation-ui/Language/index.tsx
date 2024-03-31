@@ -1,5 +1,6 @@
 "use client";
 import { FC, useState } from "react";
+import { useRouter } from "next/navigation";
 
 //components
 import { CheckIcon, EarthIcon } from "@/icons";
@@ -14,9 +15,10 @@ interface Props {}
 const languages = ["Русский", "Turkmen"];
 
 const Index: FC<Props> = ({}) => {
+  const router = useRouter();
+
   const [selectedLanguage, setSelectedLanguage] = useState(languages[0]);
-  const isSidebarOpen = useAtomValue(atoms.isSidebarOpen)
-  console.log('isSidebarOpen', isSidebarOpen)
+  const isSidebarOpen = useAtomValue(atoms.isSidebarOpen);
 
   return (
     <Popover>

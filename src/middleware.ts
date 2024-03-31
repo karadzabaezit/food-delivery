@@ -1,13 +1,12 @@
 import createMiddleware from "next-intl/middleware";
+import { locales, localePrefix } from "@/app/_providers/i18n/i18config";
 
 export default createMiddleware({
-  // A list of all locales that are supported
-  locales: ["ru", "tk"],
-
   defaultLocale: "ru",
+  locales,
+  localePrefix,
 });
 
 export const config = {
-  // Match only internationalized pathnames
-  matcher: ["/", "/(ru|tk)/:path*"],
+  matcher: ["/", "/(ru|tk)/:path*", "/((?!_next|_vercel|.*\\..*).*)"],
 };

@@ -1,6 +1,6 @@
 import { FC } from "react";
 
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/shared-ui/Popover"
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/shared-ui/Popover";
 import { LocationIcon } from "@/icons";
 interface Props {
   cities: string[];

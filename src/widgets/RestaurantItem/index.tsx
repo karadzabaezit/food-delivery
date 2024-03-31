@@ -1,25 +1,21 @@
 import { FC } from "react";
 import Image from "next/image";
 
+import { Link } from "@/app/_providers/i18n/i18config";
+
 import { StarIcon, UsdIcon } from "@/icons";
 
 interface Props {
   item: any;
-  handleRoute: (id: string) => void;
 }
 
-const Index: FC<Props> = ({ item, handleRoute }) => {
+const Index: FC<Props> = ({ item }) => {
   return (
     <div className="inline-block px-4 pb-5">
       <figure className="relative mb-2 min-h-52 min-w-72 cursor-pointer overflow-hidden rounded-[14px]">
-        <Image
-          onClick={() => handleRoute(item.id)}
-          quality={75}
-          className="object-cover"
-          fill={true}
-          src={item.imgSrc}
-          alt="image"
-        />
+        <Link href={`/restaurant/${item.id}`}>
+          <Image quality={75} className="object-cover" fill={true} src={item.imgSrc} alt="image" />
+        </Link>
       </figure>
       <div>
         <h5 className="mb-0.5 line-clamp-2 text-2xl font-medium">{item.title}</h5>

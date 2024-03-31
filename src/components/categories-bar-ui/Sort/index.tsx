@@ -5,13 +5,13 @@ import SortList from "./SortList";
 
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/shared-ui/Popover";
 
-interface Props { }
+interface Props {}
 
 const Index: FC<Props> = () => {
   const sortList = ["Доверюсь вам", "С высоким рейтингом", "Быстрые", "Бюджетные", "Дорогие"];
   return (
     <Popover>
-      <PopoverTrigger asChild >
+      <PopoverTrigger asChild>
         <button className="flex space-x-1">
           <SortIcon />
           <h6 className="font-normal">Сортировка</h6>
@@ -21,7 +21,6 @@ const Index: FC<Props> = () => {
         <SortList sortList={sortList} />
       </PopoverContent>
     </Popover>
-
   );
 };
 export default Index;
