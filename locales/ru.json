@@ -1,5 +1,56 @@
 {
   "Index": {
-    "title": "Hello world!"
+    "search": "Поиск",
+    "chooseCity": "Выберите ваш город",
+    "back": "Назад",
+    "delivery": "Доставка",
+    "selfCare": "Самовывоз",
+    "gr": "гр",
+    "clear": "Очистить",
+    "tmt": "TMT",
+    "add": "Добавить",
+    "phoneNumber": "Номер телефона",
+    "min": "мин",
+    "now": "Сейчас"
+  },
+
+  "MainPage": {
+    "heading": "Популярные рестораны",
+
+    "sortBy": "Сортировка",
+    "whichShow": "Какие показать сначала?",
+    "trustOne": "Доверюсь вам",
+    "ratingOne": "С высоким рейтингом",
+    "fastOne": "Быстрые",
+    "budgetOne": "Бюджетные",
+    "expensiveOne": "Дорогие",
+    "show": "Показать",
+    "average": "В среднем",
+
+    "phone": "Телефон",
+    "email": "Email",
+    "address": "Адрес",
+    "about": "О нас",
+    "advertisement": "Реклама",
+    "feedback": "Оставить отзыв",
+    "rights": "Все права защищены"
+  },
+
+  "RestaurantPage": {
+    "toBucket": "К корзине",
+    "menu": "Меню"
+  },
+
+  "BucketPage": {
+    "fillForm": "Заполните форму",
+    "rayon": "Ройон",
+    "houseNumber": "Номер дома",
+    "kw": "кв/офис",
+    "entrance": "Подъезд",
+    "leaveComment": "Коментарий курьеру (название улицы, и т.д)",
+    "deliveryTime": "Время доставки",
+
+    "orders": "Ваш заказ",
+    "tools": "Приборы"
   }
 }

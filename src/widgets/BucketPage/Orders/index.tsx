@@ -16,9 +16,8 @@ const Index: FC<Props> = () => {
   const [selectedItems, setSelectedItems] = useAtom(atoms.selectedItems)
 
   return (
-    <div className="bg-bg-1 rounded-[32px] p-8">
+    <div className="perfect-scrollbar relative bg-bg-1 rounded-[32px] p-8 max-h-[500px] overflow-hidden">
       <h3 className="text-xl font-medium mb-2.5">Ваш заказ</h3>
-      <div>
         <div className="flex justify-between mb-5">
           <div className="flex space-x-2.5">
             <MealIcon />
@@ -29,7 +28,6 @@ const Index: FC<Props> = () => {
         {selectedItems.map((item, index) => (
           <SelectedItem key={index} item={item} />
         ))}
-      </div>
 
     </div>
   );

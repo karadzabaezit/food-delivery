@@ -26,7 +26,7 @@ export default function Bucket() {
               </div>
             </div>
 
-            <div className="basis-96 ">
+            <div className="basis-[448px] ">
               <TotalPrice onSubmit={onSubmit} />
             </div>
           </form>
