@@ -1,5 +1,9 @@
 import { FC } from "react";
 
+//jotai
+import atoms from "@/app/_providers/jotai";
+import { useAtom } from "jotai";
+
 //components
 import CartTabs from "@/components/restaurant-page-ui/Cart/CartTabs";
 import AddedItem from "@/components/restaurant-page-ui/Cart/AddedItem";
@@ -9,6 +13,9 @@ import CartButton from "@/components/restaurant-page-ui/Cart/CartButton";
 interface Props {}
 
 const Index: FC<Props> = () => {
+
+  const [selectedItems, setSelectedItems] = useAtom(atoms.selectedItems);
+
   return (
     <div className="bg-bg-1 h-[calc(100vh-140px)] rounded-[16px] overflow-hidden">
       <div className="flex justify-between items-center px-4 py-2 h-16">
@@ -19,8 +26,8 @@ const Index: FC<Props> = () => {
       <CartTabs />
 
       <ul className="perfect-scrollbar p-4 pt-0 space-y-4 h-[calc(100vh-430px)]">
-        {Array.from({ length: 4 }).map((item, index) => (
-          <AddedItem key={index} />
+        {selectedItems.map((item, index) => (
+          <AddedItem key={index} item={item} />
         ))}
       </ul>
 

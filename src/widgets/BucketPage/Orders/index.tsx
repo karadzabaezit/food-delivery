@@ -1,14 +1,19 @@
 import { FC } from "react";
 
+//jotai
+import atoms from "@/app/_providers/jotai";
+import { useAtom } from "jotai";
+
 //components
 import { MealIcon } from "@/icons";
 import IncreaseDecrease from '@/components/shared-ui/IncreaseDecrease'
 import SelectedItem from '@/components/bucket-page-ui/Orders/SelectedItem'
 
-
 interface Props {}
 
 const Index: FC<Props> = () => {
+
+  const [selectedItems, setSelectedItems] = useAtom(atoms.selectedItems)
 
   return (
     <div className="bg-bg-1 rounded-[32px] p-8">
@@ -21,8 +26,8 @@ const Index: FC<Props> = () => {
           </div>
           <IncreaseDecrease count="43" />
         </div>
-        {Array.from({ length: 2 }).map((item, index) => (
-          <SelectedItem key={index} />
+        {selectedItems.map((item, index) => (
+          <SelectedItem key={index} item={item} />
         ))}
       </div>
 

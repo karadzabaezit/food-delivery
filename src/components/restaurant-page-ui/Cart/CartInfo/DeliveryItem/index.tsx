@@ -12,7 +12,7 @@ const Index: FC<Props> = ({ deliveryPrice = 20, isDeliveryFree }) => {
       <div className="p-3 bg-bg-2 rounded-[14px] w-12 h-12">
         <MotocycleIcon width={24} height={24} />
       </div>
-      <p className={`text-sm font-medium ${isDeliveryFree && "text-success"}`}>
+      <p className={`text-sm font-medium leading-3 ${isDeliveryFree && "text-success"}`}>
         Доставка {deliveryPrice ?? isDeliveryFree ?? 0} манат
       </p>
     </div>

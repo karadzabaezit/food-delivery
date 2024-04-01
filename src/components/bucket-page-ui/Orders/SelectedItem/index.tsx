@@ -5,9 +5,10 @@ import Image from "next/image";
 import IncreaseDecrease from '@/components/shared-ui/IncreaseDecrease'
 
 interface Props {
+  item: any
 }
 
-const Index: FC<Props> = () => {
+const Index: FC<Props> = ({ item }) => {
 
   return (
     <div className="py-2.5">
@@ -16,8 +17,8 @@ const Index: FC<Props> = () => {
           <Image src="/images/6.jpg" objectFit="cover" fill={true} alt="alt name" />
         </div>
         <div className="flex-1">
-          <h5 className="block text-base font-medium ">Straus #6 umniy</h5>
-          <p className="text-xs font-medium text-text-4">500gr</p>
+          <h5 className="block text-base font-medium ">{item.description}</h5>
+          <p className="text-xs font-medium text-text-4">{item.gramm}</p>
         </div>
 
         <div className=" w-28">

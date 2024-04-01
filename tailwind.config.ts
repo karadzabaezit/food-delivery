@@ -27,9 +27,6 @@ module.exports = {
       error: "#D00000",
     },
 
-    fontFamily: {
-      mono: ["Roboto Mono"],
-    },
     container: {
       center: true,
       padding: "2rem",

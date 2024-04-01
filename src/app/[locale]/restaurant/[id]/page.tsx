@@ -2,7 +2,7 @@
 import dynamic from "next/dynamic";
 
 import atoms from "@/app/_providers/jotai";
-import { useAtomValue, useAtom } from "jotai";
+import { useAtom } from "jotai";
 
 //widgets
 import MenuSidebar from "@/widgets/RestaurantPage/MenuSidebar";
@@ -13,8 +13,6 @@ const Cart = dynamic(() => import("@/widgets/RestaurantPage/Cart"));
 export default function Home() {
 
   const [selectedItems, setSelectedItems] = useAtom(atoms.selectedItems)
-  console.log('selectedItems', selectedItems)
-
   const addItem = (itemToAdd: any) => {
     const exists = selectedItems.find(item => item.id === itemToAdd.id);
     if (exists) {
