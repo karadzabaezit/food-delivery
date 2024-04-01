@@ -6,10 +6,11 @@ import { ChevronDown } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/shared-ui/Popover";
 
 interface Props {
+  handleCitySelect: () => void;
   className?: string;
 }
 
-const Index: FC<Props> = ({ className }) => {
+const Index: FC<Props> = ({ handleCitySelect, className }) => {
   const addresses = [
     {
       id: 24,
@@ -39,7 +40,7 @@ const Index: FC<Props> = ({ className }) => {
         <div>
           <ul className="cursor-pointer">
             <li className="flex space-x-2.5 justify-between font-medium text-base px-6 py-5 hover:bg-onHover">
-              <p>Добавить новый адрес</p>
+              <button type="button" onClick={handleCitySelect}>Добавить новый адрес</button>
               <PlusIcon />
             </li>
             {addresses.map(({ address, id }) => (

@@ -8,7 +8,7 @@ interface Props {
 
 const Index: FC<Props> = ({ count }) => {
   return (
-    <div className="w-full flex justify-between h-8 p-1 rounded-[14px] bg-gray-2/80 flex-">
+    <div className="w-full max-w-28 flex justify-between h-8 p-1 rounded-[14px] bg-gray-2/80 flex-">
       <button type="button">
         <MinusIcon width={20} />
       </button>

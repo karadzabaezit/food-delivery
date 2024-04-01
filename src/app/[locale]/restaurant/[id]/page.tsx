@@ -1,4 +1,8 @@
+"use client";
 import dynamic from "next/dynamic";
+
+import atoms from "@/app/_providers/jotai";
+import { useAtomValue, useAtom } from "jotai";
 
 //widgets
 import MenuSidebar from "@/widgets/RestaurantPage/MenuSidebar";
@@ -7,6 +11,73 @@ import Product from "@/widgets/RestaurantPage/Product";
 const Cart = dynamic(() => import("@/widgets/RestaurantPage/Cart"));
 
 export default function Home() {
+
+  const [selectedItems, setSelectedItems] = useAtom(atoms.selectedItems)
+  console.log('selectedItems', selectedItems)
+
+  const addItem = (itemToAdd: any) => {
+    const exists = selectedItems.find(item => item.id === itemToAdd.id);
+    if (exists) {
+      const increasedCount = selectedItems.map(item =>
+        item.id === itemToAdd.id ? { ...item, count: item.count + 1 } : item
+      )
+      setSelectedItems(increasedCount);
+    } else {
+      setSelectedItems([...selectedItems, { ...itemToAdd, count: 1 }]);
+    }
+  }
+
+  const items = [
+    {
+      id: 1,
+      description: 'Lorem, ipsum dolor sit amet consectetur adipisicing elit. Mollitia, nulla?',
+      gramm: 800,
+      price: 500,
+    },
+    {
+      id: 2,
+      description: 'Lorem, ipsum dolor sit amet consectetur adipisicing elit. Mollitia, nulla?',
+      gramm: 800,
+      price: 600,
+
+    },
+    {
+      id: 3,
+      description: 'Lorem, ipsum dolor sit amet consectetur adipisicing elit. Mollitia, nulla?',
+      gramm: 800,
+      price: 543,
+
+    },
+    {
+      id: 4,
+      description: 'Lorem, ipsum dolor sit amet consectetur adipisicing elit. Mollitia, nulla?',
+      gramm: 800,
+      price: 760,
+
+    },
+    {
+      id: 5,
+      description: 'Lorem, ipsum dolor sit amet consectetur adipisicing elit. Mollitia, nulla?',
+      gramm: 800,
+      price: 980,
+
+    },
+    {
+      id: 6,
+      description: 'Lorem, ipsum dolor sit amet consectetur adipisicing elit. Mollitia, nulla?',
+      gramm: 800,
+      price: 450,
+
+    },
+    {
+      id: 7,
+      description: 'Lorem, ipsum dolor sit amet consectetur adipisicing elit. Mollitia, nulla?',
+      gramm: 800,
+      price: 330,
+
+    },
+  ]
+
   return (
     <main className=" box-content bg-bg-2">
       <div className="max-w-[1440px]  mx-auto">
@@ -16,8 +87,8 @@ export default function Home() {
             <div className="basis-[80%]">
               <Banner />
               <div className="grid grid-cols-3 gap-2 mt-6">
-                {Array.from({ length: 10 }).map((_, index) => (
-                  <Product key={index} />
+                {items.map((item, index) => (
+                  <Product key={index} item={item} addItem={addItem} />
                 ))}
               </div>
             </div>

@@ -6,15 +6,14 @@ import { ClockIcon } from "@/icons";
 
 interface Props {
   form: any;
-  onSubmit: any;
 }
 
-const Index: FC<Props> = ({ form, onSubmit }) => {
+const Index: FC<Props> = ({ form }) => {
   return (
     <div className="">
       <h2 className="text-2xl font-bold leading-6 mb-2.5">Заполните форму</h2>
       <h3 className={`font-medium text-base leading-5 mb-2.5 text-warning ${"color-green"}`}>Доставка 3 мтм</h3>
-      <BucketFormComponent form={form} onSubmit={onSubmit} />
+      <BucketFormComponent form={form} />
 
       <div className="mt-8">
         <h4 className="text-2xl font-medium leading-7 mb-2.5">Время досадки</h4>

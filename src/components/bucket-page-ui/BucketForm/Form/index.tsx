@@ -1,17 +1,19 @@
 "use client";
-import { FC } from "react";
+import { FC, useState } from "react";
 
 //components
 import { FormControl, FormField, FormItem, FormMessage } from "@/components/shared-ui/Form/form";
-import { Input } from "@/components/shared-ui/Input";
+import ModalWrapper from '@/components/shared-ui/ModalWrapper'
+import SelectAddressModal from '@/components/bucket-page-ui/SelectAddressModal'
+import Input from "@/components/shared-ui/Input";
 import CitySelect from "./CitySelect";
 
 interface Props {
   form: any;
-  onSubmit: any;
 }
 
-const Index: FC<Props> = ({ form, onSubmit }) => {
+const Index: FC<Props> = ({ form }) => {
+  const [showCitySelect, setShowCitySelect] = useState(false)
   const inputs = [
     { name: "hello1", placeholder: "Район" },
     { name: "hello2", placeholder: "Номер дома" },
@@ -21,6 +23,10 @@ const Index: FC<Props> = ({ form, onSubmit }) => {
     { name: "hello6", placeholder: "Комментарий курьеру (название улицы, и т.д.)", styles: "row-start-3 col-span-4" },
   ];
 
+  const handleCitySelect = () => {
+    setShowCitySelect(!showCitySelect)
+  }
+
   return (
     <div>
       <FormField
@@ -29,7 +35,7 @@ const Index: FC<Props> = ({ form, onSubmit }) => {
         render={({ field }) => (
           <FormItem>
             <FormControl>
-              <CitySelect {...field} className="mb-3" />
+              <CitySelect {...field} className="mb-3" handleCitySelect={handleCitySelect} />
             </FormControl>
             <FormMessage />
           </FormItem>
@@ -55,6 +61,12 @@ const Index: FC<Props> = ({ form, onSubmit }) => {
             )}
           />
         ))}
+
+        {showCitySelect && (
+          <ModalWrapper>
+            <SelectAddressModal handleClose={handleCitySelect} />
+          </ModalWrapper>
+        )}
       </div>
     </div>
   );

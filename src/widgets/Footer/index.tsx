@@ -12,7 +12,7 @@ const Index: FC<Props> = () => {
 
   const links = ["О нас", "Реклама", "Сотрудничество", "Оставить отзыв"];
   return (
-    <footer className="bg-gray-3 w-full px-40 py-14">
+    <footer className="bg-gray-3 w-full px-40 py-14 z-[2000] shadow-2xl h-64">
       <div className="flex flex-col space-y-8 max-w-[1440px] mx-auto">
         <div className="flex justify-between space-x-6">
           {contacts.map(({ icon, title, subtitle }) => (
