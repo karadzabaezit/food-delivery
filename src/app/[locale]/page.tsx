@@ -1,3 +1,5 @@
+import { useTranslations } from "next-intl";
+
 //components
 import RestaurantItem from "@/widgets/RestaurantItem";
 import CategoriesBar from "@/widgets/CategoriesBar";
@@ -50,10 +52,13 @@ const restaurantItems = [
 ];
 
 export default function Home() {
+
+  const t = useTranslations();
+
   return (
     <main className="min-h-[calc(100vh-80px)]">
       <div className="mx-auto box-content max-w-[1440px] px-8 pt-12">
-        <h1 className="mb-8 text-5xl font-bold">Популярные hret</h1>
+        <h1 className="mb-8 text-5xl font-bold">{t('MainPage.heading')}</h1>
         <div>
           <CategoriesBar />
           <div className="mt-8 grid grid-cols-4 gap-x-9 gap-y-10">

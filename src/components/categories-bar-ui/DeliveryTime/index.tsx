@@ -1,24 +1,25 @@
 "use client";
-
 import { FC, useState } from "react";
 
 //components
 import { CheckIcon, ChevronRightIcon } from "@/icons";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/shared-ui/Popover";
 
-interface Props {}
+interface Props {
+  t: any
+}
 
-const Index: FC<Props> = () => {
+const Index: FC<Props> = ({ t }) => {
   const [active, setActive] = useState(0);
 
-  const deliveryTimes = ["Сейчас", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00"];
+  const deliveryTimes = ["Index.now", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00"];
   return (
     <Popover>
       <PopoverTrigger asChild>
         <button className=" z-10 flex rounded-xl px-[18px] py-3">
           <h6 className="font-medium">Доставка:</h6>
           <p className="flex w-24 justify-center space-x-1">
-            <span>{deliveryTimes[active]}</span>
+            <span>{t(deliveryTimes[active])}</span>
             <ChevronRightIcon className="rotate-90" />
           </p>
         </button>
@@ -32,7 +33,7 @@ const Index: FC<Props> = () => {
                 key={time}
                 className={`mr-4 flex items-center justify-between rounded-[14px] px-3 py-[14px] transition-all duration-150 hover:bg-onHover ${active === idx && "bg-accent font-medium hover:bg-accent"}`}
               >
-                <p>{time}</p>
+                <p>{t(time)}</p>
                 {active === idx && <CheckIcon />}
               </li>
             ))}
