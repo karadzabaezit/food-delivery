@@ -18,7 +18,9 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children, params: { locale } }: Props) {
+
   const messages = useMessages();
+
   return (
     <html lang={locale}>
       <body className={roboto.className}>

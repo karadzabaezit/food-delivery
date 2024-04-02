@@ -12,7 +12,7 @@ const Index: FC<Props> = ({ text }) => {
         <WalkIcon />
       </div>
 
-      <p className={`text-sm font-medium`}>Samowywoz 45minut.Bahar, TurkmenTagam</p>
+      <p className={`text-sm font-medium`}>Samowywoz ~45minut.Bahar, TurkmenTagam</p>
     </div>
   );
 };

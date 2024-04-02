@@ -1,5 +1,56 @@
 {
   "Index": {
-    "title": "salam world!"
+    "search": "Gözle",
+    "chooseCity": "Şäheriňizi saýlaň",
+    "back": "Yza",
+    "delivery": "Dostawka",
+    "selfCare": "Самовывоз?",
+    "gr": "gr",
+    "clear": "Arassala",
+    "add": "Gosmak",
+    "phoneNumber": "Telefon belgiňiz",
+    "min": "min",
+    "now": "Häzir",
+    "show": "Görkez"
+  },
+
+  "MainPage": {
+    "heading": "Meşhur restoranlar",
+
+    "sortBy": "Сортировка",
+    "whichShow": "Haýsylaryny ilki görkezmeli?",
+    "trustOne": "Size ynanýaryn",
+    "ratingOne": "Uly reýting",
+    "fastOne": "Çalt",
+    "budgetOne": "Бюджетные",
+    "expensiveOne": "Býudjet",
+    "average": "Ortaça",
+
+    "phone": "Telefon",
+    "email": "Email",
+    "address": "Salgy",
+    "about": "Biz barada",
+    "advertisement": "Reklama",
+    "collab": "Hyzmatdaşlyk",
+    "feedback": "Оставить отзыв?",
+    "rights": "Hukuklar goralandyr"
+  },
+
+  "RestaurantPage": {
+    "toBucket": "Araba?",
+    "menu": "Menýu"
+  },
+
+  "BucketPage": {
+    "fillForm": "Anketany dolduryň",
+    "rayon": "Raýon",
+    "houseNumber": "Jaý belgisi",
+    "kw": "kw / ofis",
+    "entrance": "Giriş",
+    "leaveComment": "Kurýere teswir (köçäniň ady we ş.m.)",
+    "deliveryTime": "Eltip bermegiň wagty",
+
+    "orders": "Sargytyňyz",
+    "tools": "Enjamlar"
   }
 }

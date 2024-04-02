@@ -1,6 +1,8 @@
 "use client";
 import dynamic from "next/dynamic";
+import { useTranslations } from "next-intl";
 
+//jotai
 import atoms from "@/app/_providers/jotai";
 import { useAtom } from "jotai";
 
@@ -12,6 +14,8 @@ const Cart = dynamic(() => import("@/widgets/RestaurantPage/Cart"));
 
 export default function Home() {
 
+  const t = useTranslations()
+
   const [selectedItems, setSelectedItems] = useAtom(atoms.selectedItems)
   const addItem = (itemToAdd: any) => {
     const exists = selectedItems.find(item => item.id === itemToAdd.id);
@@ -20,9 +24,7 @@ export default function Home() {
         item.id === itemToAdd.id ? { ...item, count: item.count + 1 } : item
       )
       setSelectedItems(increasedCount);
-    } else {
-      setSelectedItems([...selectedItems, { ...itemToAdd, count: 1 }]);
-    }
+    } else setSelectedItems([...selectedItems, { ...itemToAdd, count: 1 }]);
   }
 
   const items = [
@@ -81,19 +83,19 @@ export default function Home() {
       <div className="max-w-[1440px]  mx-auto">
         <div className="flex justify-between py-8 px-4">
           <div className="flex flex-1 space-x-8 ">
-            <MenuSidebar />
+            <MenuSidebar menuTitle={t('RestaurantPage.menu')} backTitle={t('Index.back')} />
             <div className="basis-[80%]">
               <Banner />
               <div className="grid grid-cols-3 gap-2 mt-6">
                 {items.map((item, index) => (
-                  <Product key={index} item={item} addItem={addItem} />
+                  <Product key={index} item={item} addItem={addItem} addTitle={t('Index.add')} />
                 ))}
               </div>
             </div>
           </div>
           <aside className="right-32 top-48 w-80 ml-8">
             <div className="sticky top-24 right-0 ">
-              <Cart />
+              <Cart clearTitle={t('Index.clear')} />
             </div>
           </aside>
         </div>
