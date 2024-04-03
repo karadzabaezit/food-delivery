@@ -6,9 +6,9 @@ interface Props {
 
 const Index: FC<Props> = ({}) => {
   return (
-    <div className="w-full bg-bg-1 rounded-[32px] p-8 ">
-      <h5 className="text-xl leading-6 pb-2.5 mb-2.5 border-b border-gray-1 font-medium">Итого</h5>
-      <ul className="space-y-3 mb-3">
+    <div className="w-full rounded-[32px] bg-bg-1 p-8 ">
+      <h5 className="mb-2.5 border-b border-gray-1 pb-2.5 text-xl font-medium leading-6">Итого</h5>
+      <ul className="mb-3 space-y-3">
         <li className="flex justify-between">
           Стоимость товаров:
           <span>320тмт</span>
@@ -20,13 +20,13 @@ const Index: FC<Props> = ({}) => {
 
         <li className="flex justify-between py-2.5 font-medium">
           Общая стоимость:
-          <span className="leading-4 rounded-[14px] bg-onHover border border-primary px-2.5 py-1">340тмт</span>
+          <span className="rounded-[14px] border border-primary bg-onHover px-2.5 py-1 leading-4">340тмт</span>
         </li>
       </ul>
 
       <button
         type="submit"
-        className="font-medium w-full text-center h-12 leading-[48px] px-3 rounded-[14px] bg-primary hover:bg-accent"
+        className="h-12 w-full rounded-[14px] bg-primary px-3 text-center font-medium leading-[48px] hover:bg-accent"
       >
         Подтвердтиь и заказать
       </button>

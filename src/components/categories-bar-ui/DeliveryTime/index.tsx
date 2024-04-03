@@ -6,13 +6,14 @@ import { CheckIcon, ChevronRightIcon } from "@/icons";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/shared-ui/Popover";
 
 interface Props {
-  t: any
+  t: any;
 }
 
 const Index: FC<Props> = ({ t }) => {
   const [active, setActive] = useState(0);
 
-  const deliveryTimes = ["Index.now", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00"];
+  // const deliveryTimes = ["Index.now", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00"];
+  const deliveryTimes = ["Index.now"];
   return (
     <Popover>
       <PopoverTrigger asChild>
@@ -24,7 +25,7 @@ const Index: FC<Props> = ({ t }) => {
           </p>
         </button>
       </PopoverTrigger>
-      <PopoverContent className="w-full p-0 shadow-xl rounded-[14px] overflow-hidden">
+      <PopoverContent className="w-full overflow-hidden rounded-[14px] p-0 shadow-xl">
         <div className="h-96 w-96 bg-bg-1 py-6 pl-6 shadow-md">
           <ul className="perfect-scrollbar flex h-full w-full flex-col space-y-3 text-start">
             {deliveryTimes.map((time, idx) => (

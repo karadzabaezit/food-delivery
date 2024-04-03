@@ -10,24 +10,24 @@ interface Props {}
 const Index: FC<Props> = () => {
   return (
     <Dialog>
-      <DialogTrigger asChild className="px-4 font-medium text-text-2 rounded-xl bg-gray-1 h-10">
+      <DialogTrigger asChild className="h-10 rounded-xl bg-gray-1 px-4 font-medium text-text-2">
         <button type="button">Войти</button>
       </DialogTrigger>
 
-      <DialogContent className="text-center p-0 gap-0">
-        <h2 className="text-3xl font-bold mb-[6px] mt-8">Войти</h2>
-        <p className="text-text-3 mb-[18px]">Войдите используя ваш email</p>
+      <DialogContent className="gap-0 p-0 text-center">
+        <h2 className="mb-[6px] mt-8 text-3xl font-bold">Войти</h2>
+        <p className="mb-[18px] text-text-3">Войдите используя ваш email</p>
 
         <Suspense fallback={"Loading..."}>
           <LoginForm classes="px-6" />
         </Suspense>
 
-        <p className="px-6 py-2.5 text-text-3 leading54">
+        <p className="leading54 px-6 py-2.5 text-text-3">
           Продолжая вы соглашаетесь с нашими пока что не существующими{" "}
-          <span className="text-text-2 font-medium">условиями</span>
+          <span className="font-medium text-text-2">условиями</span>
         </p>
 
-        <div className="pt-4 pb-3 border-t border-text-4 font-medium">
+        <div className="border-t border-text-4 pb-3 pt-4 font-medium">
           <p>
             <span className="text-text-3">Нету аккаунта? </span>
             <span className="cursor-pointer py-0.5 transition hover:border-b " tabIndex={0}>

@@ -2,8 +2,10 @@
 module.exports = {
   darkMode: ["class"],
   content: ["src/components/**/*.{ts,tsx}", "app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}"],
-  prefix: "",
   theme: {
+    screens: {
+      xl: { max: "1400px" },
+    },
     colors: {
       primary: "rgb(255, 209, 102)",
       accent: "rgb(255, 225, 156)",

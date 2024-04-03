@@ -13,7 +13,7 @@ const Index: FC<Props> = ({ isAuth = false }) => {
   return (
     <div className="box-content">
       {isAuth ? (
-        <button type="button" className="flex items-center p-2 rounded-3xl bg-gray-1">
+        <button type="button" className="flex items-center rounded-3xl bg-gray-1 p-2">
           <ProfileIcon className="fill-bg-1" />
         </button>
       ) : (

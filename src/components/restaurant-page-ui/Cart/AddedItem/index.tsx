@@ -4,20 +4,20 @@ import Image from "next/image";
 import IncreseDecrease from "@/components/shared-ui/IncreaseDecrease";
 
 interface Props {
-  item: any
+  item: any;
 }
 
 const Index: FC<Props> = ({ item }) => {
   return (
-    <div className="flex space-x-2 items-center">
-      <div className="relative w-16 h-16 rounded-xl overflow-hidden">
+    <div className="flex items-center space-x-2">
+      <div className="relative h-16 w-16 overflow-hidden rounded-xl">
         <Image src="/images/6.jpg" objectFit="cover" fill={true} alt="dish photo" />
       </div>
 
-      <div className="self-start flex-1">
-        <h6 className="text-sm line-clamp-2">{item?.description}</h6>
+      <div className="flex-1 self-start">
+        <h6 className="line-clamp-2 text-sm">{item?.description}</h6>
         <div className="text-xs font-medium">
-          {item?.price} mtm, <span className="text-text-4 font-base">{item?.gramm}</span>
+          {item?.price} mtm, <span className="font-base text-text-4">{item?.gramm}</span>
         </div>
       </div>
       <div className="flex-1">

@@ -39,7 +39,7 @@ const Index: FC<Props> = ({ classes }) => {
             </FormItem>
           )}
         />
-        <button type="submit" className="w-full h-12 bg-primary hover:bg-accent text-xl font-medium rounded-md">
+        <button type="submit" className="h-12 w-full rounded-md bg-primary text-xl font-medium hover:bg-accent">
           Submit
         </button>
       </form>

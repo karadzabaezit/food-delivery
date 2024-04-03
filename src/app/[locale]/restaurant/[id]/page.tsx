@@ -13,89 +13,82 @@ import Product from "@/widgets/RestaurantPage/Product";
 const Cart = dynamic(() => import("@/widgets/RestaurantPage/Cart"));
 
 export default function Home() {
+  const t = useTranslations();
 
-  const t = useTranslations()
-
-  const [selectedItems, setSelectedItems] = useAtom(atoms.selectedItems)
+  const [selectedItems, setSelectedItems] = useAtom(atoms.selectedItems);
   const addItem = (itemToAdd: any) => {
-    const exists = selectedItems.find(item => item.id === itemToAdd.id);
+    const exists = selectedItems.find((item) => item.id === itemToAdd.id);
     if (exists) {
-      const increasedCount = selectedItems.map(item =>
-        item.id === itemToAdd.id ? { ...item, count: item.count + 1 } : item
-      )
+      const increasedCount = selectedItems.map((item) =>
+        item.id === itemToAdd.id ? { ...item, count: item.count + 1 } : item,
+      );
       setSelectedItems(increasedCount);
     } else setSelectedItems([...selectedItems, { ...itemToAdd, count: 1 }]);
-  }
+  };
 
   const items = [
     {
       id: 1,
-      description: 'Lorem, ipsum dolor sit amet consectetur adipisicing elit. Mollitia, nulla?',
+      description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit. Mollitia, nulla?",
       gramm: 800,
       price: 500,
     },
     {
       id: 2,
-      description: 'Lorem, ipsum dolor sit amet consectetur adipisicing elit. Mollitia, nulla?',
+      description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit. Mollitia, nulla?",
       gramm: 800,
       price: 600,
-
     },
     {
       id: 3,
-      description: 'Lorem, ipsum dolor sit amet consectetur adipisicing elit. Mollitia, nulla?',
+      description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit. Mollitia, nulla?",
       gramm: 800,
       price: 543,
-
     },
     {
       id: 4,
-      description: 'Lorem, ipsum dolor sit amet consectetur adipisicing elit. Mollitia, nulla?',
+      description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit. Mollitia, nulla?",
       gramm: 800,
       price: 760,
-
     },
     {
       id: 5,
-      description: 'Lorem, ipsum dolor sit amet consectetur adipisicing elit. Mollitia, nulla?',
+      description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit. Mollitia, nulla?",
       gramm: 800,
       price: 980,
-
     },
     {
       id: 6,
-      description: 'Lorem, ipsum dolor sit amet consectetur adipisicing elit. Mollitia, nulla?',
+      description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit. Mollitia, nulla?",
       gramm: 800,
       price: 450,
-
     },
     {
       id: 7,
-      description: 'Lorem, ipsum dolor sit amet consectetur adipisicing elit. Mollitia, nulla?',
+      description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit. Mollitia, nulla?",
       gramm: 800,
       price: 330,
-
     },
-  ]
+  ];
 
   return (
     <main className=" box-content bg-bg-2">
-      <div className="max-w-[1440px]  mx-auto">
-        <div className="flex justify-between py-8 px-4">
+      <div className="mx-auto  max-w-[1440px]">
+        <div className="flex justify-between px-4 py-8">
           <div className="flex flex-1 space-x-8 ">
-            <MenuSidebar menuTitle={t('RestaurantPage.menu')} backTitle={t('Index.back')} />
+            <MenuSidebar menuTitle={t("RestaurantPage.menu")} backTitle={t("Index.back")} />
             <div className="basis-[80%]">
               <Banner />
-              <div className="grid grid-cols-3 gap-2 mt-6">
+              <div className="mt-6 grid grid-cols-3 gap-2">
                 {items.map((item, index) => (
-                  <Product key={index} item={item} addItem={addItem} addTitle={t('Index.add')} />
+                  <Product key={index} item={item} addItem={addItem} addTitle={t("Index.add")} />
                 ))}
               </div>
             </div>
           </div>
-          <aside className="right-32 top-48 w-80 ml-8">
-            <div className="sticky top-24 right-0 ">
-              <Cart clearTitle={t('Index.clear')} />
+          <aside className="right-32 top-48 ml-8 w-80">
+            <div className="sticky right-0 top-24 ">
+              <Cart clearTitle={t("Index.clear")} />
             </div>
           </aside>
         </div>

@@ -12,32 +12,33 @@ import { useAtom } from "jotai";
 
 interface Props {}
 
-const languages = [{ title: "Русский", value: 'ru' }, { title: "Turkmen", value: 'tk' }];
+const languages = [
+  { title: "Русский", value: "ru" },
+  { title: "Turkmen", value: "tk" },
+];
 
-const Index: FC<Props> = ({ }) => {
-
-  const [selectedLanguage, setSelectedLanguage] = useAtom(atoms.selectedLanguage)
+const Index: FC<Props> = ({}) => {
+  const [selectedLanguage, setSelectedLanguage] = useAtom(atoms.selectedLanguage);
 
   const router = useRouter();
   const pathname = usePathname();
 
-  const handleChange = (locale: 'ru' | 'tk') => {
+  const handleChange = (locale: "ru" | "tk") => {
     if (locale !== selectedLanguage) {
-      setSelectedLanguage(locale)
+      setSelectedLanguage(locale);
       router.push(pathname, { locale });
     }
   };
 
   const languageTitle = (() => {
-
     switch (selectedLanguage) {
-      case 'tk': {
-        return 'Turkmen';
+      case "tk": {
+        return "Turkmen";
       }
-      default: return 'Русский'
+      default:
+        return "Русский";
     }
-  })()
-
+  })();
 
   return (
     <Popover>
@@ -52,8 +53,8 @@ const Index: FC<Props> = ({ }) => {
           {languages.map(({ title, value }) => (
             <li
               key={title}
-              onClick={() => handleChange(value as 'tk' | 'ru')}
-              className="flex space-x-3  border-b border-gray-1 last:border-none py-4 text-base hover:text-text-3 cursor-pointer"
+              onClick={() => handleChange(value as "tk" | "ru")}
+              className="flex cursor-pointer  space-x-3 border-b border-gray-1 py-4 text-base last:border-none hover:text-text-3"
             >
               <p>{title}</p>
               {/* fix */}

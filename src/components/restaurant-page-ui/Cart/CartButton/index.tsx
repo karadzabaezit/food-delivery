@@ -9,7 +9,7 @@ const Index: FC<Props> = () => {
 
   return (
     <button
-      className="flex justify-between items-center text-xl px-[18px] py-2.5 h-14 bg-primary hover:bg-primary/85 transition w-full rounded-[14px]"
+      className="flex h-14 w-full items-center justify-between rounded-[14px] bg-primary px-[18px] py-2.5 text-xl transition hover:bg-primary/85"
       type="button"
       onClick={() => router.push("/bucket")}
     >

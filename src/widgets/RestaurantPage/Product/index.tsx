@@ -4,30 +4,28 @@ import Image from "next/image";
 import { PlusIcon } from "@/icons";
 
 interface Props {
-  item: any
-  addItem: (item: any) => void
-  addTitle: string
+  item: any;
+  addItem: (item: any) => void;
+  addTitle: string;
 }
 
 const Index: FC<Props> = ({ item, addItem, addTitle }) => {
   const handleAdd = () => {
-    addItem(item)
-  }
+    addItem(item);
+  };
   return (
-    <div className="max-w-56 p-3 rounded-[14px] bg-bg-1">
-      <div className="w-full h-44 relative mb-2.5 rounded-[14px] overflow-hidden">
+    <div className="max-w-56 rounded-[14px] bg-bg-1 p-3">
+      <div className="relative mb-2.5 h-44 w-full overflow-hidden rounded-[14px]">
         <Image className="" objectFit="cover" src="/images/6.jpg" fill={true} alt="dish picture" />
       </div>
 
-      <div className="font-medium mb-2.5">
+      <div className="mb-2.5 font-medium">
         <h4 className="text-2xl">{item.price}TMT</h4>
-        <p className="text-base line-clamp-2">
-          {item.description}
-        </p>
+        <p className="line-clamp-2 text-base">{item.description}</p>
       </div>
 
-      <div className="text-text-4 text-base leading-5 mb-1">{item.gramm}gr</div>
-      <button onClick={handleAdd} className="w-full flex justify-center space-x-2 bg-gray-2 p-3 rounded-[14px]">
+      <div className="mb-1 text-base leading-5 text-text-4">{item.gramm}gr</div>
+      <button onClick={handleAdd} className="flex w-full justify-center space-x-2 rounded-[14px] bg-gray-2 p-3">
         <PlusIcon />
         <p className="inline">{addTitle}</p>
       </button>

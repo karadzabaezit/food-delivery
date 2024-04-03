@@ -12,31 +12,30 @@ import CartInfo from "@/components/restaurant-page-ui/Cart/CartInfo";
 import CartButton from "@/components/restaurant-page-ui/Cart/CartButton";
 
 interface Props {
-  clearTitle: string
+  clearTitle: string;
 }
 
 const Index: FC<Props> = ({ clearTitle }) => {
-
-  const t = useTranslations()
+  const t = useTranslations();
 
   const [selectedItems, setSelectedItems] = useAtom(atoms.selectedItems);
 
   return (
-    <div className="bg-bg-1 h-[calc(100vh-140px)] rounded-[16px] overflow-hidden">
-      <div className="flex justify-between items-center px-4 py-2 h-16">
+    <div className="h-[calc(100vh-140px)] overflow-hidden rounded-[16px] bg-bg-1">
+      <div className="flex h-16 items-center justify-between px-4 py-2">
         <h5 className="text-xl font-medium">hello world</h5>
-        <button className="text-text-4 text-base hover:text-text-3">{clearTitle}</button>
+        <button className="text-base text-text-4 hover:text-text-3">{clearTitle}</button>
       </div>
 
       <CartTabs t={t} />
 
-      <ul className="perfect-scrollbar p-4 pt-0 space-y-4 h-[calc(100vh-430px)]">
+      <ul className="perfect-scrollbar h-[calc(100vh-430px)] space-y-4 p-4 pt-0">
         {selectedItems.map((item, index) => (
           <AddedItem key={index} item={item} />
         ))}
       </ul>
 
-      <div className="mx-4 mb-6 pt-4 border-t border-text-4">
+      <div className="mx-4 mb-6 border-t border-text-4 pt-4">
         <CartInfo />
         <CartButton />
       </div>

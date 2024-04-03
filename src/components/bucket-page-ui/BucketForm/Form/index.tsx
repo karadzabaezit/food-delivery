@@ -3,8 +3,8 @@ import { FC, useState } from "react";
 
 //components
 import { FormControl, FormField, FormItem, FormMessage } from "@/components/shared-ui/Form/form";
-import ModalWrapper from '@/components/shared-ui/ModalWrapper'
-import SelectAddressModal from '@/components/bucket-page-ui/SelectAddressModal'
+import ModalWrapper from "@/components/shared-ui/ModalWrapper";
+import SelectAddressModal from "@/components/bucket-page-ui/SelectAddressModal";
 import Input from "@/components/shared-ui/Input";
 import CitySelect from "./CitySelect";
 
@@ -13,7 +13,7 @@ interface Props {
 }
 
 const Index: FC<Props> = ({ form }) => {
-  const [showCitySelect, setShowCitySelect] = useState(false)
+  const [showCitySelect, setShowCitySelect] = useState(false);
   const inputs = [
     { name: "hello1", placeholder: "Район" },
     { name: "hello2", placeholder: "Номер дома" },
@@ -24,8 +24,8 @@ const Index: FC<Props> = ({ form }) => {
   ];
 
   const handleCitySelect = () => {
-    setShowCitySelect(!showCitySelect)
-  }
+    setShowCitySelect(!showCitySelect);
+  };
 
   return (
     <div>
@@ -41,7 +41,7 @@ const Index: FC<Props> = ({ form }) => {
           </FormItem>
         )}
       />
-      <div className="grid grid-cols-4 grid-rows-3 gap-3 my-3">
+      <div className="my-3 grid grid-cols-4 grid-rows-3 gap-3">
         {inputs.map(({ name, placeholder, styles }) => (
           <FormField
             key={name}
@@ -53,7 +53,7 @@ const Index: FC<Props> = ({ form }) => {
                   <Input
                     {...field}
                     placeholder={placeholder}
-                    className="rounded-xl placeholder:text-sm placeholder:font-[inherit] placeholder:text-text-4"
+                    className="rounded-xl placeholder:font-[inherit] placeholder:text-sm placeholder:text-text-4"
                   />
                 </FormControl>
                 <FormMessage />

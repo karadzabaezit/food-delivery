@@ -1,14 +1,14 @@
 import { atomWithStorage } from "jotai/utils";
 
 const isSidebarOpen = atomWithStorage("IS_SIDEBAR", true);
-const selectedLanguage = atomWithStorage("LANGUAGE", 'ru');
+const selectedLanguage = atomWithStorage("LANGUAGE", "ru");
 //fix any
-const selectedItems = atomWithStorage<any[]>('DISHES', [])
+const selectedItems = atomWithStorage<any[]>("DISHES", []);
 
 const atoms = {
   isSidebarOpen,
   selectedLanguage,
-  selectedItems
+  selectedItems,
 };
 
 export default atoms;

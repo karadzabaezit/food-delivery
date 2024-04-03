@@ -21,7 +21,7 @@ const Index: FC<Props> = ({ cities }) => {
       <PopoverContent className="w-64">
         <ul className="text-start">
           {cities.map((city) => (
-            <li key={city} className="h-12 px-4 py-3 hover:bg-onHover cursor-pointer">
+            <li key={city} className="h-12 cursor-pointer px-4 py-3 hover:bg-onHover">
               {city}
             </li>
           ))}

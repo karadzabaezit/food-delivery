@@ -28,19 +28,21 @@ const Index: FC<Props> = ({ handleCitySelect, className }) => {
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <button className="z-10 relative flex rounded-xl">
-          <div className="flex items-center relative space-x-2.5">
+        <button className="relative z-10 flex rounded-xl">
+          <div className="relative flex items-center space-x-2.5">
             <HomeIcon />
-            <p className="font-bold text-base">Город, Сакар</p>
+            <p className="text-base font-bold">Город, Сакар</p>
             <ChevronDown width={20} height={20} />
           </div>
         </button>
       </PopoverTrigger>
-      <PopoverContent className="max-w-fit p-0 shadow-xl rounded-[14px] overflow-hidden">
+      <PopoverContent className="max-w-fit overflow-hidden rounded-[14px] p-0 shadow-xl">
         <div>
           <ul className="cursor-pointer">
-            <li className="flex space-x-2.5 justify-between font-medium text-base px-6 py-5 hover:bg-onHover">
-              <button type="button" onClick={handleCitySelect}>Добавить новый адрес</button>
+            <li className="flex justify-between space-x-2.5 px-6 py-5 text-base font-medium hover:bg-onHover">
+              <button type="button" onClick={handleCitySelect}>
+                Добавить новый адрес
+              </button>
               <PlusIcon />
             </li>
             {addresses.map(({ address, id }) => (

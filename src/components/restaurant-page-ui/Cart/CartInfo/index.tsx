@@ -11,9 +11,9 @@ interface Props {
 
 const Index: FC<Props> = ({ isDelivery = true }) => {
   return (
-    <div className="bg-bg-1 flex items-center gap-2.5 mb-2.5">
+    <div className="mb-2.5 flex items-center gap-2.5 bg-bg-1">
       {!isDelivery ? <DeliveryItem /> : <SelfCarriageItem />}
-      <InfoIcon className="fill-text-4 cursor-text" width={24} height={24} />
+      <InfoIcon className="cursor-text fill-text-4" width={24} height={24} />
     </div>
   );
 };

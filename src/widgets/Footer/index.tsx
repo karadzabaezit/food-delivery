@@ -3,11 +3,9 @@ import { useTranslations } from "next-intl";
 
 import { LocationIcon, MessageIcon, PhoneIcon } from "@/icons";
 
-interface Props {
-};
+interface Props {}
 
 const Index: FC<Props> = () => {
-
   const t = useTranslations();
 
   const contacts = [
@@ -19,8 +17,8 @@ const Index: FC<Props> = () => {
   const links = ["MainPage.about", "MainPage.advertisement", "MainPage.collab", "MainPage.feedback"];
 
   return (
-    <footer className="bg-gray-3 w-full px-40 py-14 z-[2000] shadow-2xl h-64">
-      <div className="flex flex-col space-y-8 max-w-[1440px] mx-auto">
+    <footer className="z-[2000] h-64 w-full bg-gray-3 px-40 py-14 shadow-2xl">
+      <div className="mx-auto flex max-w-[1440px] flex-col space-y-8">
         <div className="flex justify-between space-x-6">
           {contacts.map(({ icon, title, subtitle }) => (
             <div key={title} className="flex space-x-3">
@@ -33,12 +31,12 @@ const Index: FC<Props> = () => {
           ))}
         </div>
 
-        <div className="py-6 border-t border-gray-2">
+        <div className="border-t border-gray-2 py-6">
           <ul className="flex space-x-8">
             {links.map((link) => (
               <li key={link}>{t(link as any)}</li>
             ))}
-            <li className="flex-1 text-end">© 2023-2024. {t('MainPage.rights')}</li>
+            <li className="flex-1 text-end">© 2023-2024. {t("MainPage.rights")}</li>
           </ul>
         </div>
       </div>

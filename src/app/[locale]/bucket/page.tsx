@@ -13,12 +13,12 @@ export default function Bucket() {
   const { form, onSubmit } = useBucketFormScheme();
 
   return (
-    <main className="w-full px-20 py-12 bg-bg-2 min-h-[calc(100vh-336px)]">
+    <main className="min-h-[calc(100vh-336px)] w-full bg-bg-2 px-20 py-12 ">
       <Form {...form}>
-        <div className="max-w-[1140px] mx-auto ">
+        <div className="mx-auto max-w-[1140px] ">
           <form className="flex justify-between space-x-10" onSubmit={form.handleSubmit(onSubmit)}>
-            <div className="flex flex-col justify-between basis-[574px] space-y-8">
-              <div className="p-8 rounded-[32px] bg-bg-1 shadow-sm">
+            <div className="flex basis-[574px] flex-col justify-between space-y-8">
+              <div className="rounded-[32px] bg-bg-1 p-8 shadow-sm">
                 <BucketForm form={form} />
               </div>
               <div className="">

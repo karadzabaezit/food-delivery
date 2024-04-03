@@ -24,7 +24,7 @@ const Index: FC<Props> = () => {
   ];
   return (
     <div className="">
-      <h3 className="text-5xl font-medium leading-10 mb-3 tracking-tight">hello world</h3>
+      <h3 className="mb-3 text-5xl font-medium leading-10 tracking-tight">hello world</h3>
 
       <div className="flex space-x-2.5">
         {items.map((item, index) => (
