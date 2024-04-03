@@ -11,7 +11,7 @@ interface Props {
 
 const Index: FC<Props> = ({ menuTitle, backTitle }) => {
   return (
-    <aside className=" right-32 top-48 min-h-[calc(100vh)] w-96 ">
+    <aside className=" right-32 top-48 min-h-[calc(100vh)] w-96 xl:w-64">
       <div className="sticky right-0 top-24 ">
         <BackButton backTitle={backTitle} />
         <h3 className="mt-12 px-[14px] py-4 text-xl font-medium">{menuTitle}</h3>

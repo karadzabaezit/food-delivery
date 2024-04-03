@@ -73,20 +73,20 @@ export default function Home() {
 
   return (
     <main className=" box-content bg-bg-2">
-      <div className="mx-auto  max-w-[1440px]">
-        <div className="flex justify-between px-4 py-8">
-          <div className="flex flex-1 space-x-8 ">
+      <div className="mx-auto max-w-[1440px]">
+        <div className="flex justify-between px-4 py-8 xl:py-6">
+          <div className="flex flex-1 space-x-8 xl:space-x-4">
             <MenuSidebar menuTitle={t("RestaurantPage.menu")} backTitle={t("Index.back")} />
             <div className="basis-[80%]">
               <Banner />
-              <div className="mt-6 grid grid-cols-3 gap-2">
+              <div className="mx-[-4px] mt-6 grid grid-cols-3 xl:mt-4">
                 {items.map((item, index) => (
                   <Product key={index} item={item} addItem={addItem} addTitle={t("Index.add")} />
                 ))}
               </div>
             </div>
           </div>
-          <aside className="right-32 top-48 ml-8 w-80">
+          <aside className="right-32 top-48 ml-8 w-80 xl:ml-4 xl:w-72">
             <div className="sticky right-0 top-24 ">
               <Cart clearTitle={t("Index.clear")} />
             </div>

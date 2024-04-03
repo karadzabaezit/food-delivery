@@ -12,14 +12,14 @@ interface Props {
 const Index: FC<Props> = ({ t }) => {
   const [active, setActive] = useState(0);
 
-  // const deliveryTimes = ["Index.now", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00"];
-  const deliveryTimes = ["Index.now"];
+  const deliveryTimes = ["Index.now", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00"];
+  // const deliveryTimes = ["Index.now"];
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <button className=" z-10 flex rounded-xl px-[18px] py-3">
-          <h6 className="font-medium">Доставка:</h6>
-          <p className="flex w-24 justify-center space-x-1">
+        <button className=" z-10 flex rounded-xl px-[18px] py-3 xl:px-3 xl:py-2 ">
+          <h6 className="font-medium xl:text-sm xl:leading-8">{t("Index.delivery")}:</h6>
+          <p className="flex w-24 items-center justify-center space-x-1 xl:text-sm xl:leading-8">
             <span>{t(deliveryTimes[active])}</span>
             <ChevronRightIcon className="rotate-90" />
           </p>

@@ -14,7 +14,7 @@ const Index: FC<Props> = ({ item, addItem, addTitle }) => {
     addItem(item);
   };
   return (
-    <div className="max-w-56 rounded-[14px] bg-bg-1 p-3">
+    <div className="m-1 max-w-full rounded-[14px] bg-bg-1 p-3">
       <div className="relative mb-2.5 h-44 w-full overflow-hidden rounded-[14px]">
         <Image className="" objectFit="cover" src="/images/6.jpg" fill={true} alt="dish picture" />
       </div>

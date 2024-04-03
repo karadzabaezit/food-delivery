@@ -17,7 +17,7 @@ const Index: FC<Props> = () => {
   const links = ["MainPage.about", "MainPage.advertisement", "MainPage.collab", "MainPage.feedback"];
 
   return (
-    <footer className="z-[2000] h-64 w-full bg-gray-3 px-40 py-14 shadow-2xl">
+    <footer className="z-[2000] h-64 w-full bg-gray-3 px-40 py-14 shadow-2xl xl:px-20">
       <div className="mx-auto flex max-w-[1440px] flex-col space-y-8">
         <div className="flex justify-between space-x-6">
           {contacts.map(({ icon, title, subtitle }) => (

@@ -20,9 +20,9 @@ const Index: FC<Props> = ({ t }) => {
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <button className="flex space-x-1">
+        <button className="flex space-x-1 rounded-xl px-[18px] py-3 xl:px-3 xl:py-2">
           <SortIcon />
-          <h6 className="font-normal">{t("MainPage.sortBy")}</h6>
+          <h6 className="font-normal xl:text-sm xl:leading-6">{t("MainPage.sortBy")}</h6>
         </button>
       </PopoverTrigger>
       <PopoverContent className="w-full overflow-hidden rounded-[14px] p-0 shadow-xl">
