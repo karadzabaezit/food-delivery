@@ -2,29 +2,18 @@
 import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 
-//jotai
-import atoms from "@/app/_providers/jotai";
-import { useAtom } from "jotai";
-
 //widgets
 import MenuSidebar from "@/widgets/RestaurantPage/MenuSidebar";
 import Banner from "@/widgets/RestaurantPage/Banner";
 import Product from "@/widgets/RestaurantPage/Product";
 const Cart = dynamic(() => import("@/widgets/RestaurantPage/Cart"));
 
+import useProductItem from '@/hooks/useProductItem'
+
 export default function Home() {
   const t = useTranslations();
 
-  const [selectedItems, setSelectedItems] = useAtom(atoms.selectedItems);
-  const addItem = (itemToAdd: any) => {
-    const exists = selectedItems.find((item) => item.id === itemToAdd.id);
-    if (exists) {
-      const increasedCount = selectedItems.map((item) =>
-        item.id === itemToAdd.id ? { ...item, count: item.count + 1 } : item,
-      );
-      setSelectedItems(increasedCount);
-    } else setSelectedItems([...selectedItems, { ...itemToAdd, count: 1 }]);
-  };
+  const { selectedItems, increaseItem, decreaseItem, addItem } = useProductItem()
 
   const items = [
     {
@@ -81,7 +70,7 @@ export default function Home() {
               <Banner />
               <div className="mx-[-4px] mt-6 grid grid-cols-3 xl:mt-4">
                 {items.map((item, index) => (
-                  <Product key={index} item={item} addItem={addItem} addTitle={t("Index.add")} />
+                  <Product key={Math.random() + 1000} item={item} addItem={addItem} addTitle={t("Index.add")} />
                 ))}
               </div>
             </div>

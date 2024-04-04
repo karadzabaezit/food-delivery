@@ -1,24 +1,22 @@
 import { FC } from "react";
 import { useTranslations } from "next-intl";
 
-//jotai
-import atoms from "@/app/_providers/jotai";
-import { useAtom } from "jotai";
-
 //components
 import CartTabs from "@/components/restaurant-page-ui/Cart/CartTabs";
 import AddedItem from "@/components/restaurant-page-ui/Cart/AddedItem";
 import CartInfo from "@/components/restaurant-page-ui/Cart/CartInfo";
-import CartButton from "@/components/restaurant-page-ui/Cart/CartButton";
+import CartButton from "@/components/restaurant-page-ui/Cart/CartButton"; 3
+
+import useProductItem from '@/hooks/useProductItem'
 
 interface Props {
   clearTitle: string;
 }
 
-const Index: FC<Props> = ({ clearTitle }) => {
+const Index: FC<Props> = ({ clearTitle, }) => {
   const t = useTranslations();
 
-  const [selectedItems, setSelectedItems] = useAtom(atoms.selectedItems);
+  const { selectedItems, increaseItem, decreaseItem } = useProductItem()
 
   return (
     <div className="h-[calc(100vh-140px)] overflow-hidden rounded-[16px] bg-bg-1">
@@ -31,7 +29,7 @@ const Index: FC<Props> = ({ clearTitle }) => {
 
       <ul className="perfect-scrollbar h-[calc(100vh-430px)] space-y-4 p-4 pt-0">
         {selectedItems.map((item, index) => (
-          <AddedItem key={index} item={item} />
+          <AddedItem key={index} item={item} increaseItem={() => increaseItem(item)} decreaseItem={() => decreaseItem(item)} />
         ))}
       </ul>
 

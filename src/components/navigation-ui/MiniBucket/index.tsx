@@ -1,5 +1,7 @@
-import { FC } from 'react';
+import { FC, useRef } from 'react';
+import { useRouter } from 'next/navigation';
 import Image from 'next/image';
+
 
 //jotai
 import atoms from "@/app/_providers/jotai";
@@ -9,7 +11,6 @@ import { useAtom } from "jotai";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/shared-ui/Popover";
 import IncreaseDecrease from '@/components/shared-ui/IncreaseDecrease'
 import { BucketIcon } from '@/icons';
-import Link from 'next/link';
 
 interface Props {
   price?: string
@@ -18,8 +19,11 @@ interface Props {
 const Index: FC<Props> = ({ price }) => {
   const [selectedItems, setSelectedItems] = useAtom(atoms.selectedItems)
 
+  const router = useRouter()
+
   const clear = () => setSelectedItems([])
 
+  const handleToBucket = () => router.push('/bucket');
   return (
     <Popover>
       <PopoverTrigger asChild className='right-50'>
@@ -28,12 +32,11 @@ const Index: FC<Props> = ({ price }) => {
           <p className='font-medium'>{price ?? 2000}TMT</p>
         </button>
       </PopoverTrigger>
-      <PopoverContent isCover={true} className="min-w-[448px] px-5 py-6 rounded-[16px] shadow-2xl top-[50%] ml-[-200px] z-[51]">
+      <PopoverContent isCover={true} className="min-w-[448px] px-6 py-8 rounded-[16px] shadow-2xl top-[50%] ml-[-200px] z-[51]">
         <div className=''>
-          <div>
             <div className='flex justify-between mb-5'>
               <h5 className='text-2xl font-medium'>Корзина</h5>
-              <button onClick={clear} type="button" className='text-text-4 font-base font-medium border-b border-[transparent] hover:border-text-4 h-7'>
+            <button onClick={clear} type="button" className='text-text-4 font-base font-medium border-b border-[transparent] hover:border-text-4 h-7'>
                 очистить
               </button>
             </div>
@@ -61,11 +64,10 @@ const Index: FC<Props> = ({ price }) => {
                 </div>
               )}
             </div>
-            <Link type="button" href={'/bucket'} className='flex justify-between px-[18px] py-2.5 rounded-[14px] w-full bg-primary hover:bg-accent mt-6 text-xl '>
+          <button onClick={handleToBucket} type="button" className='flex justify-between px-[18px] py-2.5 rounded-[14px] w-full bg-primary hover:bg-accent mt-6 text-xl '>
               <p className=''>Все верно </p>
               <p className='font-medium'>2215TMT</p>
-            </Link>
-          </div>
+          </button>
         </div>
       </PopoverContent>
     </Popover>
