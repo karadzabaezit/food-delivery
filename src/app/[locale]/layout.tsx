@@ -3,7 +3,7 @@ import { Roboto_Mono } from "next/font/google";
 import { NextIntlClientProvider, useMessages } from "next-intl";
 import "@/shared/styles/globals.scss";
 
-import Header from "@/widgets/Header";
+import Header from "@/widgets/Navigation";
 import Footer from "@/widgets/Footer";
 
 const roboto = Roboto_Mono({ subsets: ["cyrillic"] });

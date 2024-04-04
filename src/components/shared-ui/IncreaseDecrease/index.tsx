@@ -4,11 +4,12 @@ import { FC } from "react";
 interface Props {
   count: string;
   handleCount?: () => void;
+  className?: string
 }
 
-const Index: FC<Props> = ({ count }) => {
+const Index: FC<Props> = ({ count, className }) => {
   return (
-    <div className="flex- flex h-8 w-full max-w-28 justify-between rounded-[14px] bg-gray-2/80 p-1">
+    <div className={`flex- flex h-8 w-full max-w-28 justify-between rounded-[14px] bg-gray-2/80 p-1 ${className}`}>
       <button type="button">
         <MinusIcon width={20} />
       </button>

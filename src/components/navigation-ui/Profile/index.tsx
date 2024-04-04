@@ -9,7 +9,7 @@ interface Props {
   isAuth?: boolean;
 }
 
-const Index: FC<Props> = ({ isAuth = false }) => {
+const Index: FC<Props> = ({ isAuth = true }) => {
   return (
     <div className="box-content">
       {isAuth ? (

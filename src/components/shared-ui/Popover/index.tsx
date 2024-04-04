@@ -11,9 +11,10 @@ const PopoverTrigger = PopoverPrimitive.Trigger;
 
 const PopoverContent = React.forwardRef<
   React.ElementRef<typeof PopoverPrimitive.Content>,
-  React.ComponentPropsWithoutRef<typeof PopoverPrimitive.Content>
->(({ className, align = "center", sideOffset = 4, ...props }, ref) => (
+  React.ComponentPropsWithoutRef<typeof PopoverPrimitive.Content> & { isCover?: boolean }
+>(({ className, align = "center", sideOffset = 4, isCover = false, ...props }, ref) => (
   <PopoverPrimitive.Portal>
+    <>
     <PopoverPrimitive.Content
       ref={ref}
       align={align}
@@ -24,6 +25,13 @@ const PopoverContent = React.forwardRef<
       )}
       {...props}
     />
+
+      {isCover && (
+        <div className='top-0 left-0 right-0 bottom-0 fixed bg-bg-cover z-50'></div>
+      )}
+
+    </>
+
   </PopoverPrimitive.Portal>
 ));
 PopoverContent.displayName = PopoverPrimitive.Content.displayName;
