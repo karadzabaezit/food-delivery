@@ -25,7 +25,7 @@ const Index: FC<Props> = ({ t, price }) => {
       <PopoverTrigger asChild className="right-50">
         <button className="flex h-12 items-center space-x-1.5 rounded-[16px] bg-primary px-4 py-2.5">
           <BucketIcon />
-          <p className="font-medium">{price ?? 2000}TMT</p>
+          <p className="font-medium xl:hidden">{price ?? 2000}TMT</p>
         </button>
       </PopoverTrigger>
       <PopoverContent

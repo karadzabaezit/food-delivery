@@ -63,11 +63,11 @@ export default function Home() {
 
   return (
     <main className="min-h-[calc(100vh-336px)]">
-      <div className="mx-auto box-content max-w-[1440px] px-8 pt-12 xl:pt-8">
-        <h1 className="mb-8 text-5xl font-bold xl:mb-6 xl:text-4xl">{t("MainPage.heading")} </h1>
+      <div className="mx-auto box-content max-w-[1440px] px-8 pt-12 2xl:pt-8 xl:px-5 xl:pt-6">
+        <h1 className="mb-8 text-5xl font-bold 2xl:mb-6 2xl:text-4xl">{t("MainPage.heading")} </h1>
         <div>
           <CategoriesBar />
-          <div className="-mx-4 mt-8 grid grid-cols-4 xl:grid-cols-3">
+          <div className="manual_grid_300 -mx-4 mt-8  ">
             {restaurantItems.map((item) => (
               <RestaurantItem key={item.id} item={item} />
             ))}

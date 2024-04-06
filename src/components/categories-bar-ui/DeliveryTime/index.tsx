@@ -17,11 +17,11 @@ const Index: FC<Props> = ({ t }) => {
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <button className="z-10 flex space-x-1 rounded-xl px-[18px] py-3 xl:px-3 xl:py-2">
-          <h6 className="font-medium xl:text-sm xl:leading-8">{t("Index.delivery")}:</h6>
-          <p className="flex w-24 items-center justify-center space-x-1 xl:text-sm xl:leading-8">
+        <button className="z-10 flex space-x-1 rounded-xl px-[18px] py-3 2xl:px-3 2xl:py-2 xl:px-2 xl:py-1">
+          <h6 className="font-medium 2xl:text-sm 2xl:leading-8">{t("Index.delivery")}:</h6>
+          <p className="flex w-24 items-center justify-center space-x-1 2xl:text-sm 2xl:leading-8">
             <span>{t(deliveryTimes[active])}</span>
-            <ChevronRightIcon className="rotate-90" />
+            <ChevronRightIcon className="h-6 w-6 rotate-90 xl:h-5 xl:w-5" />
           </p>
         </button>
       </PopoverTrigger>

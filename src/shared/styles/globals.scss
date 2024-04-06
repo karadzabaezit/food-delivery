@@ -29,3 +29,13 @@ body {
     cursor: pointer;
   }
 }
+
+.manual_grid_300 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+
+.manual_grid_220 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}

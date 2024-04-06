@@ -22,10 +22,10 @@ const Index: FC<Props> = ({ isAuth = true }) => {
 
   const t = useTranslations();
   return (
-    <header className="fixed top-0 z-50 flex h-20 w-full items-center justify-between space-x-10 bg-bg-1 px-5 py-4 shadow-md">
-      <div className="flex items-center space-x-3 ">
+    <header className="fixed top-0 z-50 flex h-20 w-full items-center justify-between space-x-10 bg-bg-1 px-5 py-4 shadow-md xl:space-x-6 xl:px-4">
+      <div className="flex items-center space-x-3 xl:flex-grow xl:space-x-2">
         <button type="button" onClick={() => router.push("/")}>
-          <div className="text-[24px]">logo</div>
+          <div className="xl: text-[24px] text-xl">logo</div>
         </button>
         <Search searchTitle={t("Index.search")} searchPlaceholder={t("Index.searchPlaceholder")} />
         <Regions cities={cities} regionsTitle={t("Index.chooseCity")} />

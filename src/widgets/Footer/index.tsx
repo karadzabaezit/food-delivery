@@ -9,35 +9,49 @@ const Index: FC<Props> = () => {
   const t = useTranslations();
 
   const contacts = [
-    { icon: <PhoneIcon width={32} height={32} />, title: "MainPage.phone", subtitle: "+99364958474" },
-    { icon: <MessageIcon width={32} height={32} />, title: "MainPage.email", subtitle: "salam_yurt@mail.ru" },
-    { icon: <LocationIcon width={32} height={32} />, title: "MainPage.address", subtitle: "microraynon choto tam" },
+    {
+      icon: <PhoneIcon className="h-8 w-8 2xl:h-6 2xl:w-6 xl:h-5 xl:w-5" />,
+      title: "MainPage.phone",
+      subtitle: "+99364958474",
+    },
+    {
+      icon: <MessageIcon className="h-8 w-8 2xl:h-6 2xl:w-6 xl:h-5 xl:w-5" />,
+      title: "MainPage.email",
+      subtitle: "salam_yurt@mail.ru",
+    },
+    {
+      icon: <LocationIcon className="h-8 w-8 2xl:h-6 2xl:w-6 xl:h-5 xl:w-5" />,
+      title: "MainPage.address",
+      subtitle: "microraynon choto tam",
+    },
   ];
 
   const links = ["MainPage.about", "MainPage.advertisement", "MainPage.collab", "MainPage.feedback"];
 
   return (
-    <footer className="z-[2000] h-64 w-full bg-gray-3 px-40 py-14 shadow-2xl xl:px-20">
+    <footer className="z-[2000] h-64 w-full bg-gray-3 px-40 py-14 shadow-2xl 2xl:px-20 xl:px-10">
       <div className="mx-auto flex max-w-[1440px] flex-col space-y-8">
         <div className="flex justify-between space-x-6">
           {contacts.map(({ icon, title, subtitle }) => (
             <div key={title} className="flex space-x-3">
               {icon}
               <div>
-                <p className="text-text-4">{t(title as any)}</p>
-                <p>{subtitle}</p>
+                <p className="text-text-4 xl:text-sm">{t(title as any)}</p>
+                <p className="xl:text-sm">{subtitle}</p>
               </div>
             </div>
           ))}
         </div>
 
         <div className="border-t border-gray-2 py-6">
-          <ul className="flex space-x-8">
-            {links.map((link) => (
-              <li key={link}>{t(link as any)}</li>
-            ))}
-            <li className="flex-1 text-end">© 2023-2024. {t("MainPage.rights")}</li>
-          </ul>
+          <div className="flex xl:flex-col ">
+            <ul className="flex space-x-8 xl:mb-4 xl:justify-center">
+              {links.map((link) => (
+                <li key={link}>{t(link as any)}</li>
+              ))}
+            </ul>
+            <div className="flex-1 text-end xl:text-center">© 2023-2024. {t("MainPage.rights")}</div>
+          </div>
         </div>
       </div>
     </footer>

@@ -4,7 +4,8 @@ module.exports = {
   content: ["src/components/**/*.{ts,tsx}", "app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}"],
   theme: {
     screens: {
-      xl: { max: "1400px" },
+      "2xl": { max: "1400px" },
+      xl: { max: "1080px" },
     },
     colors: {
       primary: "rgb(255, 209, 102)",

@@ -15,10 +15,13 @@ export default function Bucket() {
 
   const t = useTranslations();
   return (
-    <main className="min-h-[calc(100vh-336px)] w-full bg-bg-2 px-10 py-12 ">
+    <main className="min-h-[calc(100vh-336px)] w-full bg-bg-2 px-10 py-12 xl:p-8 ">
       <Form {...form}>
         <div className="mx-auto max-w-[1140px] ">
-          <form className="flex justify-between space-x-10" onSubmit={form.handleSubmit(onSubmit)}>
+          <form
+            className="flex justify-between space-x-10 xl:flex-col xl:space-x-0 xl:space-y-8"
+            onSubmit={form.handleSubmit(onSubmit)}
+          >
             <div className="flex basis-[574px] flex-col justify-between space-y-8">
               <div className="rounded-[32px] bg-bg-1 p-8 shadow-sm">
                 <BucketForm form={form} t={t} />
