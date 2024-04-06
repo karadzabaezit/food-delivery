@@ -11,19 +11,19 @@ import CartButton from "@/components/restaurant-page-ui/Cart/CartButton";
 import useProductItem from "@/hooks/useProductItem";
 
 interface Props {
-  clearTitle: string;
+  t: any;
 }
 
-const Index: FC<Props> = ({ clearTitle }) => {
-  const t = useTranslations();
-
-  const { selectedItems, increaseItem, decreaseItem } = useProductItem();
+const Index: FC<Props> = ({ t }) => {
+  const { selectedItems, increaseItem, decreaseItem, clearItems } = useProductItem();
 
   return (
     <div className="h-[calc(100vh-140px)] overflow-hidden rounded-[16px] bg-bg-1">
       <div className="flex h-16 items-center justify-between px-4 py-2">
-        <h5 className="text-xl font-medium">hello world</h5>
-        <button className="text-base text-text-4 hover:text-text-3">{clearTitle}</button>
+        <h5 className="text-xl font-medium">Restaurant #22</h5>
+        <button className="text-base text-text-4 hover:text-text-3" onClick={clearItems}>
+          {t("Index.clear")}
+        </button>
       </div>
 
       <CartTabs t={t} />
@@ -41,7 +41,7 @@ const Index: FC<Props> = ({ clearTitle }) => {
 
       <div className="mx-4 mb-6 border-t border-text-4 pt-4">
         <CartInfo />
-        <CartButton />
+        <CartButton submitTitle={t("Index.toBucket")} />
       </div>
     </div>
   );

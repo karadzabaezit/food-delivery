@@ -2,9 +2,11 @@
 import { FC } from "react";
 import { useRouter } from "next/navigation";
 
-interface Props {}
+interface Props {
+  submitTitle: string;
+}
 
-const Index: FC<Props> = () => {
+const Index: FC<Props> = ({ submitTitle }) => {
   const router = useRouter();
 
   return (
@@ -13,7 +15,7 @@ const Index: FC<Props> = () => {
       type="button"
       onClick={() => router.push("/bucket")}
     >
-      Go to shop <span className="text-xl font-medium ">1444</span>
+      {submitTitle} <span className="text-xl font-medium ">1444</span>
     </button>
   );
 };

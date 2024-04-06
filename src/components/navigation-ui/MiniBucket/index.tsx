@@ -2,9 +2,7 @@ import { FC } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 
-//jotai
-import atoms from "@/app/_providers/jotai";
-import { useAtom } from "jotai";
+import useProductItem from "@/hooks/useProductItem";
 
 //components
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/shared-ui/Popover";
@@ -12,15 +10,14 @@ import IncreaseDecrease from "@/components/shared-ui/IncreaseDecrease";
 import { BucketIcon } from "@/icons";
 
 interface Props {
+  t: any;
   price?: string;
 }
 
-const Index: FC<Props> = ({ price }) => {
-  const [selectedItems, setSelectedItems] = useAtom(atoms.selectedItems);
+const Index: FC<Props> = ({ t, price }) => {
+  const { selectedItems, clearItems } = useProductItem();
 
   const router = useRouter();
-
-  const clear = () => setSelectedItems([]);
 
   const handleToBucket = () => router.push("/bucket");
   return (
@@ -37,13 +34,13 @@ const Index: FC<Props> = ({ price }) => {
       >
         <div className="">
           <div className="mb-5 flex justify-between">
-            <h5 className="text-2xl font-medium">Корзина</h5>
+            <h5 className="text-2xl font-medium">{t("Index.bucket")}</h5>
             <button
-              onClick={clear}
+              onClick={clearItems}
               type="button"
               className="font-base h-7 border-b border-[transparent] font-medium text-text-4 hover:border-text-4"
             >
-              очистить
+              {t("Index.clear")}
             </button>
           </div>
           <div className="perfect-scrollbar h-96 space-y-6">
@@ -57,7 +54,11 @@ const Index: FC<Props> = ({ price }) => {
                     <p className="mb-1 line-clamp-2 text-sm font-medium">{item.description}</p>
                     <div>
                       <p className="text-sm font-medium text-text-2">
-                        {item.price}TMT • <span className="text-text-4">{item.gramm}gr</span>
+                        {item.price}TMT •{" "}
+                        <span className="text-text-4">
+                          {item.gramm}
+                          {t("Index.gr")}
+                        </span>
                       </p>
                     </div>
                   </div>
@@ -67,7 +68,7 @@ const Index: FC<Props> = ({ price }) => {
             ))}
             {!selectedItems.length && (
               <div className="rounded-md bg-gray-2 py-2 text-center">
-                <p className="text-sm font-medium">Вы еще ничего не добавляли</p>
+                <p className="text-sm font-medium">{t("Index.noItems")}</p>
               </div>
             )}
           </div>
@@ -76,7 +77,7 @@ const Index: FC<Props> = ({ price }) => {
             type="button"
             className="mt-6 flex w-full justify-between rounded-[14px] bg-primary px-[18px] py-2.5 text-xl hover:bg-accent "
           >
-            <p className="">Все верно </p>
+            <p className="">{t("Index.toBucket")}</p>
             <p className="font-medium">2215TMT</p>
           </button>
         </div>

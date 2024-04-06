@@ -4,10 +4,13 @@
     "searchPlaceholder": "Restoran gözleg...",
     "chooseCity": "Şäheriňizi saýlaň",
     "back": "Yza",
-    "delivery": "Dostawka",
-    "selfCare": "Самовывоз?",
+    "delivery": "Eltip bermek",
+    "selfCare": "Ozun almak",
     "gr": "gr",
     "clear": "Arassala",
+    "bucket": "Araba",
+    "toBucket": "Araba??",
+    "noItems": "Siz entäk hic zat goşaňyzok",
     "add": "Gosmak",
     "phoneNumber": "Telefon belgiňiz",
     "min": "min",
@@ -47,7 +50,6 @@
   },
 
   "RestaurantPage": {
-    "toBucket": "Araba?",
     "menu": "Menýu"
   },
 

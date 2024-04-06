@@ -30,7 +30,11 @@ const useProductItem = () => {
     } else setSelectedItems([...selectedItems, { ...itemToAdd, count: 1 }]);
   };
 
-  return { selectedItems, increaseItem, decreaseItem, addItem };
+  const clearItems = () => {
+    setSelectedItems([]);
+  };
+
+  return { selectedItems, increaseItem, decreaseItem, addItem, clearItems };
 };
 
 export default useProductItem;

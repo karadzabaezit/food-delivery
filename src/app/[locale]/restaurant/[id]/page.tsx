@@ -69,7 +69,7 @@ export default function Home() {
             <div className="basis-[80%]">
               <Banner />
               <div className="mx-[-4px] mt-6 grid grid-cols-3 xl:mt-4">
-                {items.map((item, index) => (
+                {items.map((item) => (
                   <Product key={Math.random() + 1000} item={item} addItem={addItem} addTitle={t("Index.add")} />
                 ))}
               </div>
@@ -77,7 +77,7 @@ export default function Home() {
           </div>
           <aside className="right-32 top-48 ml-8 w-80 xl:ml-4 xl:w-72">
             <div className="sticky right-0 top-24 ">
-              <Cart clearTitle={t("Index.clear")} />
+              <Cart t={t} />
             </div>
           </aside>
         </div>
