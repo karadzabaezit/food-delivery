@@ -8,12 +8,12 @@ import Banner from "@/widgets/RestaurantPage/Banner";
 import Product from "@/widgets/RestaurantPage/Product";
 const Cart = dynamic(() => import("@/widgets/RestaurantPage/Cart"));
 
-import useProductItem from '@/hooks/useProductItem'
+import useProductItem from "@/hooks/useProductItem";
 
 export default function Home() {
   const t = useTranslations();
 
-  const { selectedItems, increaseItem, decreaseItem, addItem } = useProductItem()
+  const { selectedItems, increaseItem, decreaseItem, addItem } = useProductItem();
 
   const items = [
     {

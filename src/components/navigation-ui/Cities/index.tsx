@@ -4,9 +4,10 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/shared-ui/
 import { LocationIcon } from "@/icons";
 interface Props {
   cities: string[];
+  regionsTitle: string;
 }
 
-const Index: FC<Props> = ({ cities }) => {
+const Index: FC<Props> = ({ cities, regionsTitle }) => {
   return (
     <Popover>
       <PopoverTrigger asChild>
@@ -15,7 +16,7 @@ const Index: FC<Props> = ({ cities }) => {
           className="flex h-12 space-x-2.5 rounded-xl bg-primary px-[18px] py-3 outline-none focus:ring-2 focus:ring-text-1"
         >
           <LocationIcon />
-          <p className="font-medium">Выберите ваш город</p>
+          <p className="font-medium">{regionsTitle}</p>
         </button>
       </PopoverTrigger>
       <PopoverContent className="w-64">

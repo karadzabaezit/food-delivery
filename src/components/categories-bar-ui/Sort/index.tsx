@@ -28,7 +28,7 @@ const Index: FC<Props> = ({ t }) => {
       <PopoverContent className="w-full overflow-hidden rounded-[14px] p-0 shadow-xl">
         <div className="h-fit w-[340px] rounded-[14px] bg-bg-1 shadow-md">
           <div className="px-5 pt-[30px]">
-            <h4 className="mb-2.5 text-xl font-bold tracking-wide">Какие показать сначала?</h4>
+            <h4 className="mb-2.5 text-xl font-bold tracking-wide">{t("MainPage.whichShow")}</h4>
             <RadioGroup defaultValue="012" className="ml-2">
               {sortList.map((sortBy, idx) => (
                 <label

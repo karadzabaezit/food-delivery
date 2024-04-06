@@ -1,6 +1,7 @@
 {
   "Index": {
     "search": "Gözle",
+    "searchPlaceholder": "Restoran gözleg...",
     "chooseCity": "Şäheriňizi saýlaň",
     "back": "Yza",
     "delivery": "Dostawka",
@@ -14,15 +15,24 @@
     "show": "Görkez"
   },
 
+  "Login": {
+    "login": "Girmek",
+    "loginViaEmail": "Email ulanyp girin",
+    "rules": "Dowam etmek bilen, entek ýok şertlerimize razylaşýarsyňyz",
+    "noAccount": "Akkauntynyz ýokmy?",
+    "register": "Registrasiýa",
+    "resetPassword": "Paroly dikeltmek"
+  },
+
   "MainPage": {
     "heading": "Meşhur restoranlar",
 
-    "sortBy": "Сортировка",
+    "sortBy": "Sortirovka?",
     "whichShow": "Haýsylaryny ilki görkezmeli?",
     "trustOne": "Size ynanýaryn",
     "ratingOne": "Uly reýting",
     "fastOne": "Çalt",
-    "budgetOne": "Бюджетные",
+    "budgetOne": "Arzanlary",
     "expensiveOne": "Býudjet",
     "average": "Ortaça",
 

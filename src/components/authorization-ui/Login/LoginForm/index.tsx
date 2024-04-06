@@ -6,10 +6,11 @@ import Input from "@/components/shared-ui/Input";
 import { useLoginScheme } from "@/hooks/formSchemes";
 
 interface Props {
+  t: any;
   classes?: string;
 }
 
-const Index: FC<Props> = ({ classes }) => {
+const Index: FC<Props> = ({ t, classes }) => {
   const { form, onSubmit } = useLoginScheme();
 
   return (
@@ -40,7 +41,7 @@ const Index: FC<Props> = ({ classes }) => {
           )}
         />
         <button type="submit" className="h-12 w-full rounded-md bg-primary text-xl font-medium hover:bg-accent">
-          Submit
+          {t("Login.login")}
         </button>
       </form>
     </Form>

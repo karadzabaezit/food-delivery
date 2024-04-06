@@ -5,8 +5,8 @@ import IncreseDecrease from "@/components/shared-ui/IncreaseDecrease";
 
 interface Props {
   item: any;
-  increaseItem: () => void
-  decreaseItem: () => void
+  increaseItem: () => void;
+  decreaseItem: () => void;
 }
 
 const Index: FC<Props> = ({ item, increaseItem, decreaseItem }) => {
