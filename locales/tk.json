@@ -51,7 +51,7 @@
     "menu": "Menýu"
   },
 
-  "BucketPage": {
+  "BucketForm": {
     "fillForm": "Anketany dolduryň",
     "rayon": "Raýon",
     "houseNumber": "Jaý belgisi",
@@ -60,7 +60,18 @@
     "leaveComment": "Kurýere teswir (köçäniň ady we ş.m.)",
     "deliveryTime": "Eltip bermegiň wagty",
 
+    "addNewAddress": "Täze salgy goşuň",
+    "enterAddress": "Eltip beriş salgyňyzy giriziň",
+    "enterAdrressSub": "Kurýer sizi tapyp biler ýaly",
+    "enterHome": "Köçe bilen jaýy ýazyň"
+  },
+
+  "BucketPage": {
     "orders": "Sargytyňyz",
-    "tools": "Enjamlar"
+    "tools": "Enjamlar",
+    "summary": "Total(tk?)",
+    "price": "Harytlaryň bahasy",
+    "totalPrice": "Jemi",
+    "submit": "Tassykla we sargyt et"
   }
 }

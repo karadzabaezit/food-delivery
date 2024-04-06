@@ -51,7 +51,7 @@
     "menu": "Меню"
   },
 
-  "BucketPage": {
+  "BucketForm": {
     "fillForm": "Заполните форму",
     "rayon": "Район",
     "houseNumber": "Номер дома",
@@ -60,7 +60,18 @@
     "leaveComment": "Коментарий курьеру (название улицы, и т.д)",
     "deliveryTime": "Время доставки",
 
+    "addNewAddress": "Добавить новый адрес",
+    "enterAddress": "Укажите адрес доставки",
+    "enterAdrressSub": "Чтобы курьер смог найти вас",
+    "enterHome": "Введите улицу и дом"
+  },
+
+  "BucketPage": {
     "orders": "Ваш заказ",
-    "tools": "Приборы"
+    "tools": "Приборы",
+    "summary": "Итог",
+    "price": "Стоимость товаров",
+    "totalPrice": "Общая стоимость",
+    "submit": "Подтвердить и заказать"
   }
 }

@@ -10,17 +10,18 @@ import CitySelect from "./CitySelect";
 
 interface Props {
   form: any;
+  t: any;
 }
 
-const Index: FC<Props> = ({ form }) => {
+const Index: FC<Props> = ({ form, t }) => {
   const [showCitySelect, setShowCitySelect] = useState(false);
   const inputs = [
-    { name: "hello1", placeholder: "Район" },
-    { name: "hello2", placeholder: "Номер дома" },
-    { name: "hello3", placeholder: "кв/офис" },
-    { name: "hello4", placeholder: "Подъезд" },
-    { name: "hello5", placeholder: "Номер телефона", styles: "row-start-2 col-span-4" },
-    { name: "hello6", placeholder: "Комментарий курьеру (название улицы, и т.д.)", styles: "row-start-3 col-span-4" },
+    { name: "hello1", placeholder: "BucketForm.rayon" },
+    { name: "hello2", placeholder: "BucketForm.houseNumber" },
+    { name: "hello3", placeholder: "BucketForm.kw" },
+    { name: "hello4", placeholder: "BucketForm.entrance" },
+    { name: "hello5", placeholder: "Index.phoneNumber", styles: "row-start-2 col-span-4" },
+    { name: "hello6", placeholder: "BucketForm.leaveComment", styles: "row-start-3 col-span-4" },
   ];
 
   const handleCitySelect = () => {
@@ -52,7 +53,7 @@ const Index: FC<Props> = ({ form }) => {
                 <FormControl>
                   <Input
                     {...field}
-                    placeholder={placeholder}
+                    placeholder={t(placeholder)}
                     className="rounded-xl placeholder:font-[inherit] placeholder:text-sm placeholder:text-text-4"
                   />
                 </FormControl>
