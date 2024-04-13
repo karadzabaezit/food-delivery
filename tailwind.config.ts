@@ -25,6 +25,9 @@ module.exports = {
       "bg-2": "#f1f1f1",
       "bg-cover": "rgb(0,0,0,0.7)",
 
+      white: "#fff",
+      black: "000",
+
       success: "#208B3A",
       warning: "#F8961E",
       error: "#D00000",

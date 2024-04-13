@@ -12,7 +12,7 @@ import Profile from "@/components/navigation-ui/Profile";
 import Login from "@/components/authorization-ui/Login";
 
 interface Props {
-  isAuth: boolean;
+  isAuth?: boolean;
 }
 
 const cities = ["Turkmenabat", "Sakar", "Seydi", "Kerki"];

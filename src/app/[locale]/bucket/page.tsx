@@ -8,10 +8,14 @@ import Orders from "@/widgets/BucketPage/Orders";
 
 import { Form } from "@/components/shared-ui/Form/form";
 
+//hookd
 import { useBucketFormScheme } from "@/hooks/formSchemes";
+import useProductItem from "@/hooks/useProductItem";
 
 export default function Bucket() {
   const { form, onSubmit } = useBucketFormScheme();
+
+  const { totalPrice } = useProductItem();
 
   const t = useTranslations();
   return (
@@ -31,8 +35,8 @@ export default function Bucket() {
               </div>
             </div>
 
-            <div className="basis-[448px] ">
-              <TotalPrice onSubmit={onSubmit} t={t} />
+            <div className="basis-[448px]">
+              <TotalPrice onSubmit={onSubmit} t={t} total={totalPrice} />
             </div>
           </form>
         </div>

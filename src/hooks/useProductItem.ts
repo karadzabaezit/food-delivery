@@ -13,14 +13,18 @@ const useProductItem = () => {
   };
 
   const decreaseItem = (itemToDecrease: any) => {
-    const decreaseCount = selectedItems.map((item) => {
-      if (itemToDecrease.count === 1) {
-        return selectedItems.filter((item) => item.id !== itemToDecrease.id);
-      }
-      return item.id === itemToDecrease.id ? { ...item, count: item.count - 1 } : item;
+    const filteredItems = selectedItems.filter((item) => {
+      if (item.id === itemToDecrease.id && item.count === 1) return false;
+      return true;
     });
-    console.log("decreaseCount", decreaseCount);
-    setSelectedItems(decreaseCount);
+
+    const updatedItems = filteredItems.map((item) => {
+      if (item.id === itemToDecrease.id && item.count > 1) {
+        return { ...item, count: item.count - 1 };
+      }
+      return item;
+    });
+    setSelectedItems(updatedItems);
   };
 
   const addItem = (itemToAdd: any) => {
@@ -34,7 +38,10 @@ const useProductItem = () => {
     setSelectedItems([]);
   };
 
-  return { selectedItems, increaseItem, decreaseItem, addItem, clearItems };
+  const totalPrice = (() => selectedItems?.reduce((prev, curr) => prev + curr.price * curr.count || 1, 0))();
+
+  const totalDishes = (() => selectedItems?.reduce((curr, item) => curr + item.count || 1, 0))();
+  return { selectedItems, increaseItem, decreaseItem, addItem, clearItems, totalPrice, totalDishes };
 };
 
 export default useProductItem;

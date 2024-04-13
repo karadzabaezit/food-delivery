@@ -1,12 +1,10 @@
 import { FC } from "react";
-import { useTranslations } from "next-intl";
 
 //components
 import CartTabs from "@/components/restaurant-page-ui/Cart/CartTabs";
 import AddedItem from "@/components/restaurant-page-ui/Cart/AddedItem";
 import CartInfo from "@/components/restaurant-page-ui/Cart/CartInfo";
 import CartButton from "@/components/restaurant-page-ui/Cart/CartButton";
-3;
 
 import useProductItem from "@/hooks/useProductItem";
 
@@ -15,7 +13,7 @@ interface Props {
 }
 
 const Index: FC<Props> = ({ t }) => {
-  const { selectedItems, increaseItem, decreaseItem, clearItems } = useProductItem();
+  const { selectedItems, increaseItem, decreaseItem, clearItems, totalPrice } = useProductItem();
 
   return (
     <div className="h-[calc(100vh-140px)] overflow-hidden rounded-[16px] bg-bg-1">
@@ -41,7 +39,7 @@ const Index: FC<Props> = ({ t }) => {
 
       <div className="mx-4 mb-6 border-t border-text-4 pt-4">
         <CartInfo />
-        <CartButton submitTitle={t("Index.toBucket")} />
+        <CartButton submitTitle={t("Index.toBucket")} total={totalPrice} />
       </div>
     </div>
   );

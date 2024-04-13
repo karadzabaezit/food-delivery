@@ -4,9 +4,10 @@ import { useRouter } from "next/navigation";
 
 interface Props {
   submitTitle: string;
+  total: string
 }
 
-const Index: FC<Props> = ({ submitTitle }) => {
+const Index: FC<Props> = ({ submitTitle, total }) => {
   const router = useRouter();
 
   return (
@@ -15,7 +16,7 @@ const Index: FC<Props> = ({ submitTitle }) => {
       type="button"
       onClick={() => router.push("/bucket")}
     >
-      {submitTitle} <span className="text-xl font-medium ">1444</span>
+      {submitTitle} <span className="text-xl font-medium ">{total}TMT</span>
     </button>
   );
 };
