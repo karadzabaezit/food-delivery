@@ -118,7 +118,7 @@ const FormMessage = React.forwardRef<HTMLParagraphElement, React.HTMLAttributes<
     }
 
     return (
-      <p ref={ref} id={formMessageId} className={cn("text-sm font-medium text-error", className)} {...props}>
+      <p ref={ref} id={formMessageId} className={cn("text-xs mt-1 font-medium text-error", className)} {...props}>
         {body}
       </p>
     );

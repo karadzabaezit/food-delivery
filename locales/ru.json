@@ -20,11 +20,13 @@
 
   "Login": {
     "login": "Войти",
-    "loginViaEmail": "Войдите используя ваш email",
     "rules": "Продолжая вы соглашаетесь с нашими пока что не существующими условиями",
     "noAccount": "Нету аккаунта?",
+    "haveAccount": "Есть аккаунт?",
     "register": "Регистрация",
-    "resetPassword": "Восстановить пароль"
+    "resetPassword": "Восстановить пароль",
+    "loginViaEmail": "Войдите используя ваш email",
+    "registerAccount": "Создайте бесплатный аккаунт используя ваш email"
   },
 
   "MainPage": {

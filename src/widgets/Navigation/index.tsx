@@ -9,7 +9,7 @@ import Regions from "@/components/navigation-ui/Cities";
 import Language from "@/components/navigation-ui/Language";
 import MiniBucket from "@/components/navigation-ui/MiniBucket";
 import Profile from "@/components/navigation-ui/Profile";
-import Login from "@/components/authorization-ui/Login";
+import Authorization from "@/components/authorization-ui/Authorization";
 
 interface Props {
   isAuth?: boolean;
@@ -17,7 +17,7 @@ interface Props {
 
 const cities = ["Turkmenabat", "Sakar", "Seydi", "Kerki"];
 
-const Index: FC<Props> = ({ isAuth = true }) => {
+const Index: FC<Props> = ({ isAuth = false }) => {
   const router = useRouter();
 
   const t = useTranslations();
@@ -38,7 +38,7 @@ const Index: FC<Props> = ({ isAuth = true }) => {
             <Profile />
           </>
         ) : (
-          <Login t={t} />
+            <Authorization t={t} />
         )}
       </div>
     </header>

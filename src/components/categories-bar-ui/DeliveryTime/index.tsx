@@ -12,8 +12,8 @@ interface Props {
 const Index: FC<Props> = ({ t }) => {
   const [active, setActive] = useState(0);
 
-  // const deliveryTimes = ["Index.now", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00"];
-  const deliveryTimes = ["Index.now"];
+  const deliveryTimes = ["Index.now", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00"];
+  // const deliveryTimes = ["Index.now"];
   return (
     <Popover>
       <PopoverTrigger asChild>

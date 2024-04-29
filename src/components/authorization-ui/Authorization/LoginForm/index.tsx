@@ -16,30 +16,22 @@ const Index: FC<Props> = ({ t, classes }) => {
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className={`space-y-3 text-start ${classes}`}>
-        <FormField
-          control={form.control}
-          name="username"
-          render={({ field }) => (
-            <FormItem>
-              <FormControl>
-                <Input placeholder="name" {...field} className="h-12 w-full px-[14px]" />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-        <FormField
-          control={form.control}
-          name="password"
-          render={({ field }) => (
-            <FormItem>
-              <FormControl>
-                <Input placeholder="password" {...field} className="h-12 w-full px-[14px]" />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+        {Object.keys(form.getValues()).map(key => (
+          <FormField
+            key={key}
+            control={form.control}
+            name={key as any}
+            render={({ field }) => (
+              <FormItem>
+                <FormControl>
+                  <Input placeholder={key} {...field} className="h-12 w-full px-[14px]" />
+                </FormControl>
+                <FormMessage className="mt-1" />
+              </FormItem>
+            )}
+          />
+        ))}
+
         <button type="submit" className="h-12 w-full rounded-md bg-primary text-xl font-medium hover:bg-accent">
           {t("Login.login")}
         </button>

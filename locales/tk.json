@@ -20,11 +20,13 @@
 
   "Login": {
     "login": "Girmek",
-    "loginViaEmail": "Email ulanyp girin",
     "rules": "Dowam etmek bilen, entek ýok şertlerimize razylaşýarsyňyz",
     "noAccount": "Akkauntynyz ýokmy?",
+    "haveAccount": "Akkauntynyz barmy?",
     "register": "Registrasiýa",
-    "resetPassword": "Paroly dikeltmek"
+    "resetPassword": "Paroly dikeltmek",
+    "loginViaEmail": "Email ulanyp girin",
+    "registerAccount": "E-poçtaňyzy ulanyp mugt hasap dörediň"
   },
 
   "MainPage": {
