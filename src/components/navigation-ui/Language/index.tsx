@@ -26,7 +26,7 @@ const Index: FC<Props> = ({}) => {
   const handleChange = (locale: "ru" | "tk") => {
     if (locale !== selectedLanguage) {
       setSelectedLanguage(locale);
-      router.push(pathname, { locale });
+      router.replace(pathname, { locale });
     }
   };
 

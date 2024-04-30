@@ -6,6 +6,7 @@ import useProductItem from "@/hooks/useProductItem";
 //components
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/shared-ui/Popover";
 import MiniItem from './MiniItem'
+import EmptyBucket from '@/components/shared-ui/EmptyBucket'
 import { BucketIcon } from "@/icons";
 
 interface Props {
@@ -49,9 +50,7 @@ const Index: FC<Props> = ({ t }) => {
               <MiniItem key={item.id} item={item} decrease={() => decreaseItem(item)} increase={() => increaseItem(item)} />
             ))}
             {!selectedItems.length && (
-              <div className="rounded-md bg-gray-2 py-2 text-center">
-                <p className="text-sm font-medium">{t("Index.noItems")}</p>
-              </div>
+              <EmptyBucket title={t("Index.noItems")} />
             )}
           </div>
           <button

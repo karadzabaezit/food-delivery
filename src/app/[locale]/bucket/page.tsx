@@ -8,14 +8,21 @@ import Orders from "@/widgets/BucketPage/Orders";
 
 import { Form } from "@/components/shared-ui/Form/form";
 
-//hookd
+//jotai
+import { useAtom } from "jotai";
+import atoms from "@/app/_providers/jotai";
+
+//hooks
 import { useBucketFormScheme } from "@/hooks/formSchemes";
 import useProductItem from "@/hooks/useProductItem";
+
 
 export default function Bucket() {
   const { form, onSubmit } = useBucketFormScheme();
 
   const { totalPrice } = useProductItem();
+
+  const [isDelivery, setIsDevelivy] = useAtom(atoms.isDelivery)
 
   const t = useTranslations();
   return (
@@ -28,7 +35,7 @@ export default function Bucket() {
           >
             <div className="flex basis-[574px] flex-col justify-between space-y-8">
               <div className="rounded-[32px] bg-bg-1 p-8 shadow-sm">
-                <BucketForm form={form} t={t} />
+                <BucketForm form={form} t={t} isDelivery={isDelivery} />
               </div>
               <div className="">
                 <Orders t={t} />

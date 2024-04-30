@@ -7,7 +7,7 @@ interface Props {
 
 const Index: FC<Props> = ({ text }) => {
   return (
-    <div className="flex flex-grow items-center gap-2.5 bg-bg-1">
+    <div className="flex flex-1 items-center gap-2.5 bg-bg-1">
       <div className="h-12 w-12 rounded-[14px] bg-bg-2 p-3">
         <WalkIcon />
       </div>

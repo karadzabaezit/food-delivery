@@ -6,6 +6,10 @@ import AddedItem from "@/components/restaurant-page-ui/Cart/AddedItem";
 import CartInfo from "@/components/restaurant-page-ui/Cart/CartInfo";
 import CartButton from "@/components/restaurant-page-ui/Cart/CartButton";
 
+//jotai
+import { useAtom } from "jotai";
+import atoms from "@/app/_providers/jotai";
+
 import useProductItem from "@/hooks/useProductItem";
 
 interface Props {
@@ -13,7 +17,10 @@ interface Props {
 }
 
 const Index: FC<Props> = ({ t }) => {
+  const [isDelivery, setIsDevelivy] = useAtom(atoms.isDelivery)
   const { selectedItems, increaseItem, decreaseItem, clearItems, totalPrice } = useProductItem();
+
+  const handleChange = (val: boolean) => setIsDevelivy(val)
 
   return (
     <div className="h-[calc(100vh-140px)] overflow-hidden rounded-[16px] bg-bg-1">
@@ -24,7 +31,7 @@ const Index: FC<Props> = ({ t }) => {
         </button>
       </div>
 
-      <CartTabs t={t} />
+      <CartTabs t={t} handleChange={handleChange} isDelivery={isDelivery} />
 
       <ul className="perfect-scrollbar h-[calc(100vh-430px)] space-y-4 p-4 pt-0">
         {selectedItems.map((item, index) => (
@@ -38,7 +45,7 @@ const Index: FC<Props> = ({ t }) => {
       </ul>
 
       <div className="mx-4 mb-6 border-t border-text-4 pt-4">
-        <CartInfo />
+        <CartInfo isDelivery={isDelivery} />
         <CartButton submitTitle={t("Index.toBucket")} total={totalPrice} />
       </div>
     </div>

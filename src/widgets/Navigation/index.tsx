@@ -17,7 +17,7 @@ interface Props {
 
 const cities = ["Turkmenabat", "Sakar", "Seydi", "Kerki"];
 
-const Index: FC<Props> = ({ isAuth = false }) => {
+const Index: FC<Props> = ({ isAuth = true }) => {
   const router = useRouter();
 
   const t = useTranslations();

@@ -4,12 +4,14 @@ import { BackIcon } from "@/icons";
 
 interface Props {
   backTitle: string;
+  onClick: () => void;
 }
 
-const Index: FC<Props> = ({ backTitle }) => {
+const Index: FC<Props> = ({ backTitle, onClick }) => {
   return (
     <button
       type="button"
+      onClick={onClick}
       className="flex w-full items-center rounded-xl bg-bg-1 px-[14px] py-4 transition hover:bg-opacity-70"
     >
       <BackIcon />

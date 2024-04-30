@@ -6,14 +6,14 @@ import SelfCarriageItem from "./SelfCarriageItem";
 import { InfoIcon } from "@/icons";
 
 interface Props {
-  isDelivery?: boolean;
+  isDelivery: boolean;
 }
 
-const Index: FC<Props> = ({ isDelivery = true }) => {
+const Index: FC<Props> = ({ isDelivery }) => {
   return (
     <div className="mb-2.5 flex items-center gap-2.5 bg-bg-1">
-      {!isDelivery ? <DeliveryItem /> : <SelfCarriageItem />}
-      <InfoIcon className="cursor-text fill-text-4" width={24} height={24} />
+      {isDelivery ? <DeliveryItem /> : <SelfCarriageItem />}
+      <InfoIcon className="cursor-text fill-text-4 w-6 h-6" width={24} height={24} />
     </div>
   );
 };
