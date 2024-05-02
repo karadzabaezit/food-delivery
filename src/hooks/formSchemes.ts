@@ -6,6 +6,10 @@ import { z } from "zod";
 export const useLoginScheme = () => {
   const form = useForm<z.infer<typeof loginScheme>>({
     resolver: zodResolver(loginScheme),
+    defaultValues: {
+      email: "",
+      password: "",
+    },
   });
 
   function onSubmit(values: z.infer<typeof loginScheme>) {
@@ -17,6 +21,12 @@ export const useLoginScheme = () => {
 export const useRegisterScheme = () => {
   const form = useForm<z.infer<typeof registerScheme>>({
     resolver: zodResolver(registerScheme),
+    defaultValues: {
+      username: "",
+      email: "",
+      password: "",
+      phone: "",
+    },
   });
 
   function onSubmit(values: z.infer<typeof registerScheme>) {
@@ -29,6 +39,15 @@ export const useRegisterScheme = () => {
 export const useBucketFormScheme = () => {
   const form = useForm<z.infer<typeof buckerFormScheme>>({
     resolver: zodResolver(buckerFormScheme),
+    defaultValues: {
+      city: "",
+      rayon: "",
+      nomer_doma: "",
+      kwartira: "",
+      podyezd: "",
+      phone_number: "",
+      comment: "",
+    },
   });
 
   function onSubmit(values: z.infer<typeof buckerFormScheme>) {

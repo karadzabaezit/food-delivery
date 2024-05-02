@@ -10,7 +10,6 @@ interface Props {
 }
 
 const Index: FC<Props> = ({ item, addItem, addTitle }) => {
-
   return (
     <div className="m-1 max-w-full rounded-[14px] bg-bg-1 p-3">
       <div className="relative mb-2.5 h-44 w-full overflow-hidden rounded-[14px]">

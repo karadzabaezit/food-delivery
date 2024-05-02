@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 
 interface Props {
   submitTitle: string;
-  total: string
+  total: string;
 }
 
 const Index: FC<Props> = ({ submitTitle, total }) => {

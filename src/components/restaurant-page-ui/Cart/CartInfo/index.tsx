@@ -13,7 +13,7 @@ const Index: FC<Props> = ({ isDelivery }) => {
   return (
     <div className="mb-2.5 flex items-center gap-2.5 bg-bg-1">
       {isDelivery ? <DeliveryItem /> : <SelfCarriageItem />}
-      <InfoIcon className="cursor-text fill-text-4 w-6 h-6" width={24} height={24} />
+      <InfoIcon className="h-6 w-6 cursor-text fill-text-4" width={24} height={24} />
     </div>
   );
 };

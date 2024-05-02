@@ -16,13 +16,12 @@ import atoms from "@/app/_providers/jotai";
 import { useBucketFormScheme } from "@/hooks/formSchemes";
 import useProductItem from "@/hooks/useProductItem";
 
-
 export default function Bucket() {
   const { form, onSubmit } = useBucketFormScheme();
 
   const { totalPrice } = useProductItem();
 
-  const [isDelivery, setIsDevelivy] = useAtom(atoms.isDelivery)
+  const [isDelivery, setIsDevelivy] = useAtom(atoms.isDelivery);
 
   const t = useTranslations();
   return (

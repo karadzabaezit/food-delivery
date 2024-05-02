@@ -6,13 +6,13 @@ const selectedLanguage = atomWithStorage("LANGUAGE", "ru");
 //fix any
 const selectedItems = atomWithStorage<any[]>("DISHES", []);
 
-const isDelivery = atom(false)
+const isDelivery = atom(false);
 
 const atoms = {
   isSidebarOpen,
   selectedLanguage,
   selectedItems,
-  isDelivery
+  isDelivery,
 };
 
 export default atoms;

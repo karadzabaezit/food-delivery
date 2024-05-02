@@ -3,8 +3,8 @@ import { FC } from "react";
 interface Props {
   onSubmit: any;
   t: any;
-  total: string
-  delivery?: string
+  total: string;
+  delivery?: string;
 }
 
 const Index: FC<Props> = ({ t, total, delivery = 20 }) => {
@@ -23,7 +23,9 @@ const Index: FC<Props> = ({ t, total, delivery = 20 }) => {
 
         <li className="flex justify-between py-2.5 font-medium">
           {t("BucketPage.totalPrice")}
-          <span className="rounded-[14px] border border-primary bg-onHover px-2.5 py-1 leading-4">{Number(total) + Number(delivery)}тмт</span>
+          <span className="rounded-[14px] border border-primary bg-onHover px-2.5 py-1 leading-4">
+            {Number(total) + Number(delivery)}тмт
+          </span>
         </li>
       </ul>
 

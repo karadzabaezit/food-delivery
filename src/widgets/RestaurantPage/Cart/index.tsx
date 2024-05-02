@@ -17,10 +17,10 @@ interface Props {
 }
 
 const Index: FC<Props> = ({ t }) => {
-  const [isDelivery, setIsDevelivy] = useAtom(atoms.isDelivery)
+  const [isDelivery, setIsDevelivy] = useAtom(atoms.isDelivery);
   const { selectedItems, increaseItem, decreaseItem, clearItems, totalPrice } = useProductItem();
 
-  const handleChange = (val: boolean) => setIsDevelivy(val)
+  const handleChange = (val: boolean) => setIsDevelivy(val);
 
   return (
     <div className="h-[calc(100vh-140px)] overflow-hidden rounded-[16px] bg-bg-1">

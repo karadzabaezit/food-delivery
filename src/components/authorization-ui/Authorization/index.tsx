@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 //components
 import { Dialog, DialogContent, DialogTrigger } from "@/components/shared-ui/Dialog";
 const LoginForm = dynamic(() => import("./LoginForm"));
+// import LoginForm from "./LoginForm";
 const RegisterForm = dynamic(() => import("./RegisterForm"));
 
 interface Props {
@@ -11,7 +12,7 @@ interface Props {
 }
 
 const Index: FC<Props> = ({ t }) => {
-  const [isLogin, setIsLogin] = useState(false)
+  const [isLogin, setIsLogin] = useState(true);
 
   return (
     <Dialog>
@@ -19,31 +20,30 @@ const Index: FC<Props> = ({ t }) => {
         <button type="button">{t("Login.login")}</button>
       </DialogTrigger>
 
-      <DialogContent className="gap-0 p-0 text-center rounded-md">
+      <DialogContent className="gap-0 rounded-md p-0 text-center">
         <h2 className="mb-[6px] mt-8 text-3xl font-bold">{isLogin ? t("Login.login") : t("Login.register")}</h2>
         <p className="mb-[18px] text-text-3">{isLogin ? t("Login.loginViaEmail") : t("Login.registerAccount")}</p>
 
         <Suspense fallback={"Loading..."}>
-          {isLogin ?
-            (<LoginForm classes="px-6" t={t} />)
-            :
-            (<RegisterForm classes="px-6" t={t} />)
-          }
+          {isLogin ? <LoginForm classes="px-6" t={t} /> : <RegisterForm classes="px-6" t={t} />}
         </Suspense>
 
-        <p className="leading54 px-6 py-2.5 text-text-3">
-          {t("Login.rules")}
-        </p>
+        <p className="leading54 px-6 py-2.5 text-text-3">{t("Login.rules")}</p>
 
         <div className="border-t border-text-4 pb-3 pt-4 font-medium">
           <p>
             <span className="text-text-3">{isLogin ? t("Login.noAccount") : t("Login.haveAccount")} </span>
-            <button onClick={() => setIsLogin(!isLogin)} className="cursor-pointer py-0.5 border-b border-[transparent] transition hover:border-text-2">
+            <button
+              onClick={() => setIsLogin(!isLogin)}
+              className="cursor-pointer border-b border-[transparent] py-0.5 transition hover:border-text-2"
+            >
               {isLogin ? t("Login.register") : t("Login.login")}
             </button>
           </p>
           {isLogin && (
-            <button className="mt-1 cursor-pointer py-0.5 border-b border-[transparent] transition hover:border-text-2">{t("Login.resetPassword")}</button>
+            <button className="mt-1 cursor-pointer border-b border-[transparent] py-0.5 transition hover:border-text-2">
+              {t("Login.resetPassword")}
+            </button>
           )}
         </div>
       </DialogContent>

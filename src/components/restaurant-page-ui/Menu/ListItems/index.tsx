@@ -4,7 +4,7 @@ interface Props {}
 
 const Index: FC<Props> = () => {
   return (
-    <ul className="perfect-scrollbar space-y-2.5 h-[calc(100vh-140px)]">
+    <ul className="perfect-scrollbar h-[calc(100vh-140px)] space-y-2.5">
       <li className="cursor-pointer rounded-[14px] px-[14px] py-4 ">hello</li>
       <li className="cursor-pointer rounded-[14px] px-[14px] py-4">world</li>
       <li className="cursor-pointer rounded-[14px] bg-bg-1 px-[14px] py-4 font-medium">alo</li>

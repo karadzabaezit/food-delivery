@@ -16,7 +16,7 @@ const Index: FC<Props> = ({ t, classes }) => {
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className={`space-y-3 text-start ${classes}`}>
-        {Object.keys(form.getValues()).map(key => (
+        {Object.keys(form.getValues()).map((key) => (
           <FormField
             key={key}
             control={form.control}

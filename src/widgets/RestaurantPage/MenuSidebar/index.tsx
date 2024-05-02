@@ -11,17 +11,17 @@ interface Props {
 }
 
 const Index: FC<Props> = ({ menuTitle, backTitle }) => {
-  const { push } = useRouter()
+  const { push } = useRouter();
 
   return (
-    <aside className="w-96 2xl:w-64 relative">
+    <aside className="relative w-96 2xl:w-64">
       <div className="sticky right-0 top-24 ">
-        <BackButton backTitle={backTitle} onClick={() => push('/')} />
+        <BackButton backTitle={backTitle} onClick={() => push("/")} />
         <h3 className="mt-12 px-[14px] py-4 text-xl font-medium">{menuTitle}</h3>
         <ListItems />
       </div>
       <button className="absolute right-0 top-[40%] leading-[0%]">
-        <span className="before_test before:content-['|'] before:w-1 before:h-4 before:bg-primary"></span>
+        <span className="before_test before:h-4 before:w-1 before:bg-primary before:content-['|']"></span>
       </button>
     </aside>
   );

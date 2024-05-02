@@ -5,8 +5,8 @@ import useProductItem from "@/hooks/useProductItem";
 
 //components
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/shared-ui/Popover";
-import MiniItem from './MiniItem'
-import EmptyBucket from '@/components/shared-ui/EmptyBucket'
+import MiniItem from "./MiniItem";
+import EmptyBucket from "@/components/shared-ui/EmptyBucket";
 import { BucketIcon } from "@/icons";
 
 interface Props {
@@ -26,7 +26,9 @@ const Index: FC<Props> = ({ t }) => {
           <BucketIcon />
           <p className="font-medium xl:hidden">{totalPrice ?? 2000}TMT</p>
           {totalDishes > 0 && (
-            <div className="px-2 py-3 absolute -top-2 -right-3 text-[10px] font-bold leading-[0] rounded-full bg-gray-1 text-text-2 hidden xl:block">{totalDishes}</div>
+            <div className="absolute -right-3 -top-2 hidden rounded-full bg-gray-1 px-2 py-3 text-[10px] font-bold leading-[0] text-text-2 xl:block">
+              {totalDishes}
+            </div>
           )}
         </button>
       </PopoverTrigger>
@@ -47,11 +49,14 @@ const Index: FC<Props> = ({ t }) => {
           </div>
           <div className="perfect-scrollbar h-96 space-y-6">
             {selectedItems.map((item) => (
-              <MiniItem key={item.id} item={item} decrease={() => decreaseItem(item)} increase={() => increaseItem(item)} />
+              <MiniItem
+                key={item.id}
+                item={item}
+                decrease={() => decreaseItem(item)}
+                increase={() => increaseItem(item)}
+              />
             ))}
-            {!selectedItems.length && (
-              <EmptyBucket title={t("Index.noItems")} />
-            )}
+            {!selectedItems.length && <EmptyBucket title={t("Index.noItems")} />}
           </div>
           <button
             onClick={handleToBucket}

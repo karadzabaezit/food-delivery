@@ -1,13 +1,13 @@
-import { FC } from 'react';
-import Image from 'next/image';
+import { FC } from "react";
+import Image from "next/image";
 
 import IncreaseDecrease from "@/components/shared-ui/IncreaseDecrease";
 
 interface Props {
-  item: any
+  item: any;
   increase: () => void;
   decrease: () => void;
-};
+}
 
 const Index: FC<Props> = ({ item, increase, decrease }) => {
   return (
@@ -20,16 +20,13 @@ const Index: FC<Props> = ({ item, increase, decrease }) => {
           <p className="mb-1 line-clamp-2 text-sm font-medium">{item.description}</p>
           <div>
             <p className="text-sm font-medium text-text-2">
-              {item.price}TMT •{" "}
-              <span className="text-text-4">
-                {item.gramm}gr
-              </span>
+              {item.price}TMT • <span className="text-text-4">{item.gramm}gr</span>
             </p>
           </div>
         </div>
         <IncreaseDecrease count={item.count} increase={increase} decrease={decrease} className="max-w-24" />
       </div>
     </div>
-  )
+  );
 };
-export default Index
+export default Index;

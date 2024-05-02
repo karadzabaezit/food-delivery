@@ -6,7 +6,7 @@ import { ClockIcon } from "@/icons";
 
 interface Props {
   form: any;
-  isDelivery: boolean
+  isDelivery: boolean;
   t: any;
 }
 
@@ -19,17 +19,15 @@ const Index: FC<Props> = ({ form, isDelivery, t }) => {
       </h3>
       <BucketFormComponent form={form} t={t} />
 
-
       <div className="mt-8">
         <h4 className="mb-2.5 text-2xl font-medium leading-7">{t("BucketForm.deliveryTime")}</h4>
         {isDelivery ? (
-
           <div className="flex items-center space-x-2.5 ">
-          <ClockIcon width={20} height={20} />
-          <p className="text-base font-medium">
-            {t("BucketForm.deliveryTime")}: 55-65 {t("Index.min")}
-          </p>
-        </div>
+            <ClockIcon width={20} height={20} />
+            <p className="text-base font-medium">
+              {t("BucketForm.deliveryTime")}: 55-65 {t("Index.min")}
+            </p>
+          </div>
         ) : (
           <p>hehe</p>
         )}

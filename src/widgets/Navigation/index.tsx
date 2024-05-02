@@ -17,7 +17,7 @@ interface Props {
 
 const cities = ["Turkmenabat", "Sakar", "Seydi", "Kerki"];
 
-const Index: FC<Props> = ({ isAuth = true }) => {
+const Index: FC<Props> = ({ isAuth = false }) => {
   const router = useRouter();
 
   const t = useTranslations();
@@ -38,7 +38,7 @@ const Index: FC<Props> = ({ isAuth = true }) => {
             <Profile />
           </>
         ) : (
-            <Authorization t={t} />
+          <Authorization t={t} />
         )}
       </div>
     </header>
