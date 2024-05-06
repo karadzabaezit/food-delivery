@@ -11,13 +11,6 @@ This repository contains the source code for a modern delivery web application b
 - **Jotai**: Manage your state efficiently using atoms and hooks with Jotai.
 - **Zod**: Validate and parse your application's data schemas confidently with Zod.
 
-## Main Features
-- **Login Form**
-- **Register Form**
-- **Bucket for Storing Items**
-- **Mini Bucket for Tablet/Mobile Web Apps** - if used logs in
-- **Bucket Page with Confirmation Form**
-
 ## Installation
 1. Clone the repository:  
    ```
@@ -29,3 +22,11 @@ This repository contains the source code for a modern delivery web application b
    npm install
    npm run dev
     ```
+
+## Main Features
+- **Login Form**
+- **Register Form**
+- **Bucket for Storing Items**
+- **Mini Bucket for Tablet/Mobile Web Apps** - if used logs in
+- **Bucket Page with Confirmation Form**
+- **I18N with 2 languages**
