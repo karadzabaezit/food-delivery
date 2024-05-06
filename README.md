@@ -3,7 +3,7 @@
 ### [figma design](https://www.figma.com/file/Br44bFbR9vLmNzTNTmilvp/%D0%A1%D0%A1Client?type=design&node-id=0%3A1&mode=design&t=zVO37CMi9gSq2IsX-1)
 This repository contains the source code for a modern delivery web application built using Next.js 14's App Router. It leverages a suite of powerful tools and libraries to provide an optimized and user-friendly experience. 
 
-## Features
+## Tools
 - **Next.js 14 App Router**: Harness the latest routing capabilities with server components for faster performance and cleaner navigation.
 - **Tailwind CSS**: Style the application effortlessly with the utility-first approach of Tailwind CSS.
 - **Shad/CN**: Utilize the best of the community-driven design systems to enhance your Tailwind development.
@@ -29,4 +29,4 @@ This repository contains the source code for a modern delivery web application b
 - **Bucket for Storing Items**
 - **Mini Bucket for Tablet/Mobile Web Apps** - if used logs in
 - **Bucket Page with Confirmation Form**
-- **I18N with 2 languages**
+- **I18N**
