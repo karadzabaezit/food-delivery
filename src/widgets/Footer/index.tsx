@@ -1,26 +1,26 @@
-import { FC } from "react";
 import { useTranslations } from "next-intl";
+import { FC } from "react";
 
 import { LocationIcon, MessageIcon, PhoneIcon } from "@/icons";
 
-interface Props {}
+interface IProps {}
 
-const Index: FC<Props> = () => {
+const Index: FC<IProps> = () => {
   const t = useTranslations();
 
   const contacts = [
     {
-      icon: <PhoneIcon className="h-8 w-8 2xl:h-6 2xl:w-6 xl:h-5 xl:w-5" />,
+      icon: <PhoneIcon className="h-8 w-8 2xl:h-7 2xl:w-7" />,
       title: "MainPage.phone",
       subtitle: "+99364958474",
     },
     {
-      icon: <MessageIcon className="h-8 w-8 2xl:h-6 2xl:w-6 xl:h-5 xl:w-5" />,
+      icon: <MessageIcon className="h-8 w-8 2xl:h-7 2xl:w-7" />,
       title: "MainPage.email",
       subtitle: "salam_yurt@mail.ru",
     },
     {
-      icon: <LocationIcon className="h-8 w-8 2xl:h-6 2xl:w-6 xl:h-5 xl:w-5" />,
+      icon: <LocationIcon className="h-8 w-8 2xl:h-7 2xl:w-7" />,
       title: "MainPage.address",
       subtitle: "microraynon choto tam",
     },
@@ -29,23 +29,23 @@ const Index: FC<Props> = () => {
   const links = ["MainPage.about", "MainPage.advertisement", "MainPage.collab", "MainPage.feedback"];
 
   return (
-    <footer className="z-[2000] h-64 w-full bg-gray-3 px-40 py-14 shadow-2xl 2xl:px-20 xl:px-10">
+    <footer className="lg:px-5 lg:py-7 z-[2000] h-auto w-full bg-gray-3 px-40 py-14 shadow-2xl 2xl:px-20 xl:px-10">
       <div className="mx-auto flex max-w-[1440px] flex-col space-y-8">
-        <div className="flex justify-between space-x-6">
+        <div className="lg:items-center lg:gap-y-6 lg:justify-evenly flex flex-wrap justify-between gap-x-6">
           {contacts.map(({ icon, title, subtitle }) => (
-            <div key={title} className="flex space-x-3">
+            <div key={title} className="flex items-center space-x-3">
               {icon}
               <div>
                 <p className="text-text-4 xl:text-sm">{t(title as any)}</p>
-                <p className="xl:text-sm">{subtitle}</p>
+                <p className="xl:text-md">{subtitle}</p>
               </div>
             </div>
           ))}
         </div>
 
         <div className="border-t border-gray-2 py-6">
-          <div className="flex xl:flex-col ">
-            <ul className="flex space-x-8 xl:mb-4 xl:justify-center">
+          <div className="flex gap-y-2 xl:flex-col">
+            <ul className="flex flex-wrap gap-x-8 gap-y-2 xl:mb-4 xl:justify-center">
               {links.map((link) => (
                 <li key={link}>{t(link as any)}</li>
               ))}
