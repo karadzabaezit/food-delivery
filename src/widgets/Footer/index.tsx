@@ -29,11 +29,11 @@ const Index: FC<IProps> = () => {
   const links = ["MainPage.about", "MainPage.advertisement", "MainPage.collab", "MainPage.feedback"];
 
   return (
-    <footer className="lg:px-5 lg:py-7 z-[2000] h-auto w-full bg-gray-3 px-40 py-14 shadow-2xl 2xl:px-20 xl:px-10">
+    <footer className="z-[2000] h-auto w-full bg-gray-3 px-40 py-14 shadow-2xl 2xl:px-20 xl:px-10 lg:px-5 lg:py-7">
       <div className="mx-auto flex max-w-[1440px] flex-col space-y-8">
-        <div className="lg:items-center lg:gap-y-6 lg:justify-evenly flex flex-wrap justify-between gap-x-6">
+        <div className="flex flex-wrap justify-between gap-x-6 lg:items-center lg:justify-evenly lg:gap-y-6">
           {contacts.map(({ icon, title, subtitle }) => (
-            <div key={title} className="flex items-center space-x-3">
+            <div key={title} className="flex space-x-3">
               {icon}
               <div>
                 <p className="text-text-4 xl:text-sm">{t(title as any)}</p>
@@ -45,7 +45,7 @@ const Index: FC<IProps> = () => {
 
         <div className="border-t border-gray-2 py-6">
           <div className="flex gap-y-2 xl:flex-col">
-            <ul className="flex flex-wrap gap-x-8 gap-y-2 xl:mb-4 xl:justify-center">
+            <ul className="flex flex-wrap gap-x-8 gap-y-2 xl:mb-4 xl:justify-center sm:flex-col sm:items-center">
               {links.map((link) => (
                 <li key={link}>{t(link as any)}</li>
               ))}
