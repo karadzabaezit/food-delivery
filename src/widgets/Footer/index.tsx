@@ -3,9 +3,9 @@ import { FC } from "react";
 
 import { LocationIcon, MessageIcon, PhoneIcon } from "@/icons";
 
-interface IProps {}
+interface Props {}
 
-const Index: FC<IProps> = () => {
+const Index: FC<Props> = () => {
   const t = useTranslations();
 
   const contacts = [
