@@ -3,6 +3,7 @@
     "search": "Gözle",
     "searchPlaceholder": "Restoran gözleg...",
     "chooseCity": "Şäheriňizi saýlaň",
+    "city": "Şäher",
     "back": "Yza",
     "delivery": "Eltip bermek",
     "selfCare": "Ozun almak",
@@ -15,7 +16,10 @@
     "phoneNumber": "Telefon belgiňiz",
     "min": "min",
     "now": "Häzir",
-    "show": "Görkez"
+    "show": "Görkez",
+    "account": "Akkaunt",
+    "profile": "Profil",
+    "logout": "Çyk"
   },
 
   "Login": {

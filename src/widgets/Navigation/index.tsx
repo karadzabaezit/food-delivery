@@ -1,15 +1,15 @@
 "use client";
-import { FC } from "react";
-import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { useRouter } from "next/navigation";
+import { FC } from "react";
 
 //components
-import Search from "@/components/navigation-ui/Search";
+import Authorization from "@/components/authorization-ui/Authorization";
 import Regions from "@/components/navigation-ui/Cities";
 import Language from "@/components/navigation-ui/Language";
 import MiniBucket from "@/components/navigation-ui/MiniBucket";
 import Profile from "@/components/navigation-ui/Profile";
-import Authorization from "@/components/authorization-ui/Authorization";
+import Search from "@/components/navigation-ui/Search";
 
 interface Props {
   isAuth?: boolean;
@@ -17,7 +17,7 @@ interface Props {
 
 const cities = ["Turkmenabat", "Sakar", "Seydi", "Kerki"];
 
-const Index: FC<Props> = ({ isAuth = false }) => {
+const Index: FC<Props> = ({ isAuth = true }) => {
   const router = useRouter();
 
   const t = useTranslations();
@@ -28,14 +28,14 @@ const Index: FC<Props> = ({ isAuth = false }) => {
           <div className="xl: text-[24px] text-xl">logo</div>
         </button>
         <Search searchTitle={t("Index.search")} searchPlaceholder={t("Index.searchPlaceholder")} />
-        <Regions cities={cities} regionsTitle={t("Index.chooseCity")} />
+        <Regions cities={cities} regionsTitle={t("Index.chooseCity")} regionTitle={t("Index.city")} />
       </div>
       <div className="flex items-center space-x-4">
         <Language />
         {isAuth ? (
           <>
             <MiniBucket t={t} />
-            <Profile />
+            <Profile t={t} />
           </>
         ) : (
           <Authorization t={t} />

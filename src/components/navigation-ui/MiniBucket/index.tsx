@@ -1,13 +1,14 @@
-import { FC } from "react";
 import { useRouter } from "next/navigation";
+import { FC } from "react";
 
 import useProductItem from "@/hooks/useProductItem";
 
 //components
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/shared-ui/Popover";
-import MiniItem from "./MiniItem";
 import EmptyBucket from "@/components/shared-ui/EmptyBucket";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/shared-ui/Popover";
 import { BucketIcon } from "@/icons";
+import { PopoverClose } from "@radix-ui/react-popover";
+import MiniItem from "./MiniItem";
 
 interface Props {
   t: any;
@@ -58,14 +59,14 @@ const Index: FC<Props> = ({ t }) => {
             ))}
             {!selectedItems.length && <EmptyBucket title={t("Index.noItems")} />}
           </div>
-          <button
+          <PopoverClose
             onClick={handleToBucket}
             type="button"
             className="mt-6 flex w-full justify-between rounded-[14px] bg-primary px-[18px] py-2.5 text-xl hover:bg-accent "
           >
             <p className="">{t("Index.toBucket")}</p>
             <p className="font-medium">{totalPrice}TMT</p>
-          </button>
+          </PopoverClose>
         </div>
       </PopoverContent>
     </Popover>
