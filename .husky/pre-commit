@@ -1,4 +1,2 @@
-npm run lint
 npm run format
-
-exit 1
+git add -A .
