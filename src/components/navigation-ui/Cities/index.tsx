@@ -23,10 +23,13 @@ const Index: FC<Props> = ({ cities, regionsTitle, regionTitle }) => {
         </button>
       </PopoverTrigger>
       <PopoverContent className="w-64">
-        <ul className="text-start">
+        <ul>
           {cities.map((city) => (
             <li key={city}>
-              <PopoverClose className="h-12 w-full cursor-pointer px-4 py-3 hover:bg-onHover" role="listitem">
+              <PopoverClose
+                className="h-12 w-full cursor-pointer px-4 py-3 text-start hover:bg-onHover"
+                role="listitem"
+              >
                 {city}
               </PopoverClose>
             </li>
