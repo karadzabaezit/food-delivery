@@ -1,6 +1,6 @@
 import { Skeleton } from "@/components/shared-ui/Skeleton";
 
-const RestaurantItemSkeleton = () => {
+const Index = () => {
   return (
     <div className="inline-block px-4 pb-5">
       <Skeleton className="mb-2 min-h-52 rounded-xl" />
@@ -12,4 +12,4 @@ const RestaurantItemSkeleton = () => {
   );
 };
 
-export default RestaurantItemSkeleton;
+export default Index;

@@ -1,6 +1,6 @@
 import { Skeleton } from "@/components/shared-ui/Skeleton";
 
-const ProductSkeleton = () => {
+const Index = () => {
   return (
     <div className="m-1 max-w-full rounded-[14px] p-3">
       <Skeleton className="relative mb-3 h-44 w-full rounded-[14px]" />
@@ -14,4 +14,4 @@ const ProductSkeleton = () => {
   );
 };
 
-export default ProductSkeleton;
+export default Index;

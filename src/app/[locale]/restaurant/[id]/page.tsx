@@ -55,7 +55,7 @@ const items = [
 ];
 
 import useProductItem from "@/hooks/useProductItem";
-import ProductSkeleton from "@/widgets/RestaurantPage/ProductSkeleton";
+import ProductSkeleton from "@/widgets/RestaurantPage/Product/Skeleton";
 
 export default function Home() {
   const t = useTranslations();

@@ -1,11 +1,11 @@
 "use client";
 import { useTranslations } from "next-intl";
+import { useEffect, useState } from "react";
 
 //components
 import CategoriesBar from "@/widgets/CategoriesBar";
 import RestaurantItem from "@/widgets/RestaurantItem";
-import RestaurantItemSkeleton from "@/widgets/RestaurantItemSkeleton";
-import { useEffect, useState } from "react";
+import RestaurantItemSkeleton from "@/widgets/RestaurantItem/Skeleton";
 
 const restaurantItems = [
   {
