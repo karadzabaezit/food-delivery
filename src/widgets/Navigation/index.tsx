@@ -1,7 +1,9 @@
 "use client";
 import { useTranslations } from "next-intl";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/app/_providers/i18n/navigation";
 import { FC } from "react";
+
+import useChangeLanguage from "@/hooks/useChangeLanguage";
 
 //components
 import Authorization from "@/components/authorization-ui/Authorization";
@@ -17,21 +19,23 @@ interface Props {
 
 const cities = ["Turkmenabat", "Sakar", "Seydi", "Kerki"];
 
-const Index: FC<Props> = ({ isAuth = true }) => {
+const Index: FC<Props> = ({ isAuth = false }) => {
   const router = useRouter();
+
+  const { languageTitle, handleChange } = useChangeLanguage();
 
   const t = useTranslations();
   return (
     <header className="fixed top-0 z-50 flex h-20 w-full items-center justify-between space-x-10 bg-bg-1 px-5 py-4 shadow-md xl:space-x-6 xl:px-4">
       <div className="flex items-center space-x-3 xl:flex-grow xl:space-x-2">
         <button type="button" onClick={() => router.push("/")}>
-          <div className="xl: text-[24px] text-xl">logo</div>
+          <div className="text-[24px]">logo</div>
         </button>
         <Search searchTitle={t("Index.search")} searchPlaceholder={t("Index.searchPlaceholder")} />
         <Regions cities={cities} regionsTitle={t("Index.chooseCity")} regionTitle={t("Index.city")} />
       </div>
       <div className="flex items-center space-x-4">
-        <Language />
+        <Language languageTitle={languageTitle} handleChange={handleChange} />
         {isAuth ? (
           <>
             <MiniBucket t={t} />

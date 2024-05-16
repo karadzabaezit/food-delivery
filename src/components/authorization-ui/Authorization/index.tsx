@@ -4,7 +4,6 @@ import dynamic from "next/dynamic";
 //components
 import { Dialog, DialogContent, DialogTrigger } from "@/components/shared-ui/Dialog";
 const LoginForm = dynamic(() => import("./LoginForm"));
-// import LoginForm from "./LoginForm";
 const RegisterForm = dynamic(() => import("./RegisterForm"));
 
 interface Props {

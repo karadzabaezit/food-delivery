@@ -11,7 +11,7 @@ interface Props {
 
 const Index: FC<Props> = ({ item }) => {
   return (
-    <div className="inline-block px-4 pb-5">
+    <div className="inline-block px-4 pb-5 md:px-2 md:pb-3">
       <figure className="relative mb-2 min-h-52 cursor-pointer overflow-hidden rounded-[14px]">
         <Link href={`/restaurant/${item.id}`}>
           <Image quality={75} className="object-cover" fill={true} src={item.imgSrc} alt="image" />

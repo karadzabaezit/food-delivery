@@ -30,7 +30,7 @@ const Index: FC<Props> = ({ tags }) => {
         <li
           key={tag}
           onClick={() => setActive(idx)}
-          className={`h-12 cursor-pointer rounded-xl px-[18px] leading-[48px] transition duration-100 hover:bg-gray-1 2xl:h-10 2xl:px-3 2xl:text-sm 2xl:leading-10 ${active === idx && "bg-gray-3 hover:bg-gray-3"}`}
+          className={`h-12 cursor-pointer rounded-xl px-[18px] leading-[48px] transition duration-100 hover:bg-gray-1 2xl:h-10 2xl:px-3 2xl:text-sm 2xl:leading-10 md:h-9 md:leading-[36px] ${active === idx && "bg-gray-3 hover:bg-gray-3"}`}
         >
           {tag}
         </li>

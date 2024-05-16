@@ -14,7 +14,7 @@ const Index: FC<Props> = () => {
   const t = useTranslations();
 
   return (
-    <nav className="flex h-16 items-center justify-between  space-x-10 rounded-[14px] bg-gray-2 pl-2 pr-4 shadow-sm 2xl:h-14">
+    <nav className="flex h-16 items-center justify-between space-x-10 rounded-[14px] bg-gray-2 pl-2 pr-4 shadow-sm 2xl:h-14 md:h-12">
       <Tags tags={tags} />
 
       <div className="flex items-center">

@@ -29,6 +29,7 @@ const Index: FC<Props> = ({ cities, regionsTitle, regionTitle }) => {
               <PopoverClose
                 className="h-12 w-full cursor-pointer px-4 py-3 text-start hover:bg-onHover"
                 role="listitem"
+                onClick={() => setSelectedCity(city)}
               >
                 {city}
               </PopoverClose>

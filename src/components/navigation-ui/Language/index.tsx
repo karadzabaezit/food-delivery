@@ -1,45 +1,21 @@
 "use client";
 import { FC } from "react";
-import { usePathname, useRouter } from "@/app/_providers/i18n/navigation";
 
 //components
 import { CheckIcon, EarthIcon } from "@/icons";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/shared-ui/Popover";
 
-//atoms
-import atoms from "@/app/_providers/jotai";
-import { useAtom } from "jotai";
-
-interface Props {}
+interface Props {
+  languageTitle: string;
+  handleChange: (locale: "ru" | "tk") => void;
+}
 
 const languages = [
   { title: "Русский", value: "ru" },
   { title: "Turkmen", value: "tk" },
 ];
 
-const Index: FC<Props> = ({}) => {
-  const [selectedLanguage, setSelectedLanguage] = useAtom(atoms.selectedLanguage);
-
-  const router = useRouter();
-  const pathname = usePathname();
-
-  const handleChange = (locale: "ru" | "tk") => {
-    if (locale !== selectedLanguage) {
-      setSelectedLanguage(locale);
-      router.replace(pathname, { locale });
-    }
-  };
-
-  const languageTitle = (() => {
-    switch (selectedLanguage) {
-      case "tk": {
-        return "Turkmen";
-      }
-      default:
-        return "Русский";
-    }
-  })();
-
+const Index: FC<Props> = ({ languageTitle, handleChange }) => {
   return (
     <Popover>
       <PopoverTrigger asChild>
