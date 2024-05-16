@@ -1,8 +1,11 @@
+"use client";
 import { useTranslations } from "next-intl";
+import { useEffect, useState } from "react";
 
 //components
-import RestaurantItem from "@/widgets/RestaurantItem";
 import CategoriesBar from "@/widgets/CategoriesBar";
+import RestaurantItem from "@/widgets/RestaurantItem";
+import RestaurantItemSkeleton from "@/widgets/RestaurantItem/Skeleton";
 
 const restaurantItems = [
   {
@@ -61,6 +64,14 @@ const restaurantItems = [
 export default function Home() {
   const t = useTranslations();
 
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsLoading(false);
+    }, 2000);
+    return () => clearTimeout(timer);
+  }, []);
   return (
     <main className="min-h-[calc(100vh-336px)]">
       <div className="mx-auto box-content max-w-[1440px] px-8 pt-12 2xl:pt-8 xl:px-5 xl:pt-6">
@@ -68,9 +79,11 @@ export default function Home() {
         <div>
           <CategoriesBar />
           <div className="manual_grid_300 -mx-4 mt-8  ">
-            {restaurantItems.map((item) => (
-              <RestaurantItem key={item.id} item={item} />
-            ))}
+            {isLoading
+              ? Array(7)
+                  .fill(0)
+                  .map((item, index) => <RestaurantItemSkeleton key={index} />)
+              : restaurantItems.map((item) => <RestaurantItem key={item.id} item={item} />)}
           </div>
         </div>
       </div>

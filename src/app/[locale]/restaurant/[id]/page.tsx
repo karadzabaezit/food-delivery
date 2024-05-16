@@ -1,10 +1,11 @@
 "use client";
-import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
+import dynamic from "next/dynamic";
+import { useEffect, useState } from "react";
 
 //widgets
-import MenuSidebar from "@/widgets/RestaurantPage/MenuSidebar";
 import Banner from "@/widgets/RestaurantPage/Banner";
+import MenuSidebar from "@/widgets/RestaurantPage/MenuSidebar";
 import Product from "@/widgets/RestaurantPage/Product";
 const Cart = dynamic(() => import("@/widgets/RestaurantPage/Cart"), { ssr: false });
 
@@ -54,9 +55,18 @@ const items = [
 ];
 
 import useProductItem from "@/hooks/useProductItem";
+import ProductSkeleton from "@/widgets/RestaurantPage/Product/Skeleton";
 
 export default function Home() {
   const t = useTranslations();
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsLoading(false);
+    }, 2000);
+    return () => clearTimeout(timer);
+  }, []);
 
   const { addItem } = useProductItem();
 
@@ -69,14 +79,18 @@ export default function Home() {
             <div className="basis-[80%]">
               <Banner />
               <div className="manual_grid_220 mx-[-4px] mt-6 2xl:mt-4">
-                {items.map((item) => (
-                  <Product
-                    key={Math.random() + 1000}
-                    item={item}
-                    addItem={() => addItem(item)}
-                    addTitle={t("Index.add")}
-                  />
-                ))}
+                {isLoading
+                  ? Array(7)
+                      .fill(0)
+                      .map((item, index) => <ProductSkeleton key={index} />)
+                  : items.map((item) => (
+                      <Product
+                        key={Math.random() + 1000}
+                        item={item}
+                        addItem={() => addItem(item)}
+                        addTitle={t("Index.add")}
+                      />
+                    ))}
               </div>
             </div>
           </div>
