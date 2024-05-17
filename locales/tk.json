@@ -19,7 +19,8 @@
     "show": "Görkez",
     "account": "Akkaunt",
     "profile": "Profil",
-    "logout": "Çyk"
+    "logout": "Çyk",
+    "language": "Dil"
   },
 
   "Login": {

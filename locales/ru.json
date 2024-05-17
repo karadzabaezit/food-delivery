@@ -19,7 +19,8 @@
     "show": "Показать",
     "account": "Аккаунт",
     "profile": "Профиль",
-    "logout": "Выйти"
+    "logout": "Выйти",
+    "language": "Язык"
   },
 
   "Login": {
