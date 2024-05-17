@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
-import { Roboto_Mono } from "next/font/google";
-import { NextIntlClientProvider, useMessages } from "next-intl";
 import "@/shared/styles/globals.scss";
+import type { Metadata } from "next";
+import { NextIntlClientProvider, useMessages } from "next-intl";
+import { Roboto_Mono } from "next/font/google";
 
-import Header from "@/widgets/Navigation";
 import Footer from "@/widgets/Footer";
+import Header from "@/widgets/Navigation";
+import Sidebar from "@/widgets/Sidebar";
 
 const roboto = Roboto_Mono({ subsets: ["cyrillic"] });
 
@@ -25,7 +26,8 @@ export default function RootLayout({ children, params: { locale } }: Props) {
       <body className={roboto.className}>
         <NextIntlClientProvider locale={locale} messages={messages}>
           <Header />
-          <div className="mt-20">{children}</div>
+          <Sidebar />
+          <div className="mt-20 w-full overflow-hidden">{children}</div>
           <Footer />
         </NextIntlClientProvider>
       </body>

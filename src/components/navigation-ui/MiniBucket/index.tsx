@@ -23,7 +23,7 @@ const Index: FC<Props> = ({ t }) => {
   return (
     <Popover>
       <PopoverTrigger asChild className="right-50">
-        <button className="relative flex h-12 items-center space-x-1.5 rounded-[16px] bg-primary px-4 py-2.5">
+        <button className="relative flex h-12 items-center space-x-1.5 rounded-[16px] bg-primary px-4 py-2.5 md:hidden">
           <BucketIcon />
           <p className="font-medium xl:hidden">{totalPrice ?? 2000}TMT</p>
           {totalDishes > 0 && (

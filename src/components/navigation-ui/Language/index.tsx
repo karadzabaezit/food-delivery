@@ -2,8 +2,8 @@
 import { FC } from "react";
 
 //components
-import { CheckIcon, EarthIcon } from "@/icons";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/shared-ui/Popover";
+import { CheckIcon, EarthIcon } from "@/icons";
 
 interface Props {
   languageTitle: string;
@@ -19,7 +19,7 @@ const Index: FC<Props> = ({ languageTitle, handleChange }) => {
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <button className="flex min-w-14 cursor-pointer flex-col items-center space-y-1 rounded-md text-sm text-text-2 ">
+        <button className="flex min-w-14 cursor-pointer flex-col items-center space-y-1 rounded-md text-sm text-text-2 md:hidden">
           <EarthIcon width={20} height={20} />
           <p>{languageTitle}</p>
         </button>

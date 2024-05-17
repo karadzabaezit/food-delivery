@@ -1,5 +1,5 @@
-import { FC, Suspense, useState } from "react";
 import dynamic from "next/dynamic";
+import { FC, Suspense, useState } from "react";
 
 //components
 import { Dialog, DialogContent, DialogTrigger } from "@/components/shared-ui/Dialog";

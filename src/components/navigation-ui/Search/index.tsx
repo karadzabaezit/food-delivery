@@ -9,12 +9,15 @@ interface Props {
 
 const Index: FC<Props> = ({ searchTitle, searchPlaceholder }) => {
   return (
-    <div className="flex max-w-fit overflow-hidden rounded-[14px] border-2 border-primary">
+    <div className="flex justify-between overflow-hidden rounded-[14px] border-2 border-primary md:w-full">
       <label className="flex items-center space-x-2.5 px-2.5 py-3 xl:space-x-1.5 xl:p-1.5">
         <SearchIcon className="fill-text-4" />
-        <input type="text" placeholder={searchPlaceholder} className="outline-none" />
+        <input type="text" placeholder={searchPlaceholder} className="w-full bg-white outline-none" />
       </label>
-      <button className="bg-primary px-4 py-2 font-medium">{searchTitle}</button>
+      <button className="bg-primary px-4 py-2 font-medium md:hidden">{searchTitle}</button>
+      <button className="hidden bg-primary px-4 py-2 font-medium md:block md:px-3">
+        <SearchIcon />
+      </button>
     </div>
   );
 };
