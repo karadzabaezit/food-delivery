@@ -1,14 +1,13 @@
 "use client";
 import atoms from "@/app/_providers/jotai";
-import { FC, ReactNode, useRef } from "react";
-
-import { CloseIcon, EarthIcon, ExitIcon, LocationIcon, ProfileIcon } from "@/icons";
 import { useAtom } from "jotai";
 import { MessageKeys, useTranslations } from "next-intl";
+import { FC } from "react";
+
+import { CloseIcon, EarthIcon, ExitIcon, LocationIcon, ProfileIcon } from "@/icons";
 
 interface Props {
   isAuth?: boolean;
-  children?: ReactNode;
 }
 
 const sidebarItems = [
@@ -24,25 +23,21 @@ const languages = [
 
 const Index: FC<Props> = ({ isAuth = true }) => {
   const [isSidebarOpen, setIsSidebarOpen] = useAtom(atoms.isSidebarOpen);
-  let items = sidebarItems;
   const t = useTranslations();
-  const ref = useRef<HTMLElement | undefined>();
 
-  document.body.style.overflow = isSidebarOpen ? "hidden" : "auto";
+  let items = sidebarItems;
 
-  if (!isAuth) {
-    items = sidebarItems.filter((item) => item.authRequire === false);
-  }
+  (() => (!isAuth ? (items = sidebarItems.filter((item) => item.authRequire === false)) : items))();
+
   return (
     <>
       <div
-        ref={ref as React.RefObject<HTMLDivElement>}
         className={`fixed top-0 z-[1000] h-full w-[16rem] bg-gray-3 transition-all duration-500 ${isSidebarOpen ? "left-0" : "left-[-100%]"}`}
       >
         <header className="flex h-20 w-full items-center border-b border-gray-1 p-4">
-          <div className="cursor-pointer" onClick={() => setIsSidebarOpen(!isSidebarOpen)}>
+          <button className="cursor-pointer" onClick={() => setIsSidebarOpen(!isSidebarOpen)}>
             <CloseIcon height="32px" width="32px" />
-          </div>
+          </button>
           <span className="w-full text-center">Logo</span>
         </header>
 
@@ -57,7 +52,7 @@ const Index: FC<Props> = ({ isAuth = true }) => {
       </div>
       <div
         onClick={() => setIsSidebarOpen(false)}
-        className={`fixed inset-0 z-50 h-full w-full bg-bg-cover/30 backdrop-blur-sm duration-300 ${isSidebarOpen ? "visible opacity-100" : "invisible opacity-0"}`}
+        className={`fixed inset-0 z-50 h-full w-full backdrop-blur-sm duration-300 ${isSidebarOpen ? "visible bg-bg-cover/30" : "invisible bg-opacity-0"}`}
       ></div>
     </>
   );
