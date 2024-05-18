@@ -2,7 +2,7 @@
 import atoms from "@/app/_providers/jotai";
 import { useAtom } from "jotai";
 import { MessageKeys, useTranslations } from "next-intl";
-import { FC } from "react";
+import { FC, ReactNode } from "react";
 
 import { CloseIcon, EarthIcon, ExitIcon, LocationIcon, ProfileIcon } from "@/icons";
 
@@ -25,9 +25,8 @@ const Index: FC<Props> = ({ isAuth = true }) => {
   const [isSidebarOpen, setIsSidebarOpen] = useAtom(atoms.isSidebarOpen);
   const t = useTranslations();
 
-  let items = sidebarItems;
-
-  (() => (!isAuth ? (items = sidebarItems.filter((item) => item.authRequire === false)) : items))();
+  const items: { title: string; icon: ReactNode }[] = (() =>
+    !isAuth ? sidebarItems.filter((item) => item.authRequire === false) : sidebarItems)();
 
   return (
     <>
