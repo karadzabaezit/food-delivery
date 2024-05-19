@@ -11,11 +11,12 @@ interface Props {
 }
 
 const sidebarItems = [
-  { title: "Index.profile", icon: <ProfileIcon className="h-7 w-7" />, authRequire: true },
-  { title: "Index.chooseCity", icon: <LocationIcon className="h-7 w-7" />, authRequire: false },
-  { title: "Index.logout", icon: <ExitIcon className="h-7 w-7" />, authRequire: true },
-  { title: "Index.language", icon: <EarthIcon className="h-7 w-7" />, authRequire: false },
+  { title: "Index.profile", icon: <ProfileIcon className="h-5 w-5" />, authRequire: true },
+  { title: "Index.chooseCity", icon: <LocationIcon className="h-5 w-5" />, authRequire: false },
+  { title: "Index.language", icon: <EarthIcon className="h-5 w-5" />, authRequire: false },
+  { title: "Index.logout", icon: <ExitIcon className="h-5 w-5" />, authRequire: true },
 ];
+
 const languages = [
   { title: "Русский", value: "ru" },
   { title: "Turkmen", value: "tk" },
@@ -25,22 +26,21 @@ const Index: FC<Props> = ({ isAuth = true }) => {
   const [isSidebarOpen, setIsSidebarOpen] = useAtom(atoms.isSidebarOpen);
   const t = useTranslations();
 
-  const items: { title: string; icon: ReactNode }[] = (() =>
-    !isAuth ? sidebarItems.filter((item) => item.authRequire === false) : sidebarItems)();
+  const items = (() => (!isAuth ? sidebarItems.filter((item) => item.authRequire === false) : sidebarItems))();
 
   return (
     <>
       <div
-        className={`fixed top-0 z-[1000] h-full w-[16rem] bg-gray-3 transition-all duration-500 ${isSidebarOpen ? "left-0" : "left-[-100%]"}`}
+        className={`fixed top-0 z-[1000] h-full w-64 bg-gray-3 transition-all duration-500 ${isSidebarOpen ? "left-0" : "left-[-100%]"}`}
       >
-        <header className="flex h-20 w-full items-center border-b border-gray-1 p-4">
+        <header className="flex h-16 w-full items-center border-b border-gray-1 p-4">
           <button className="cursor-pointer" onClick={() => setIsSidebarOpen(!isSidebarOpen)}>
-            <CloseIcon height="32px" width="32px" />
+            <CloseIcon height="24" width="24" />
           </button>
           <span className="w-full text-center">Logo</span>
         </header>
 
-        <ul className="flex flex-col text-[1.2rem] *:border-b *:border-gray-1 *:p-4 *:hover:cursor-pointer">
+        <ul className="flex flex-col text-base *:border-b *:border-gray-1 *:p-4 *:hover:cursor-pointer">
           {items.map((item) => (
             <li key={item.title} className="flex items-center space-x-4 hover:bg-gray-2">
               {item.icon}

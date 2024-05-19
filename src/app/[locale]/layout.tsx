@@ -27,7 +27,7 @@ export default function RootLayout({ children, params: { locale } }: Props) {
         <NextIntlClientProvider locale={locale} messages={messages}>
           <Header />
           <Sidebar />
-          <div className="mt-20 w-full overflow-hidden">{children}</div>
+          <div className="mt-20 w-full overflow-hidden md:mt-16">{children}</div>
           <Footer />
         </NextIntlClientProvider>
       </body>
