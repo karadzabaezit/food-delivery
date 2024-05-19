@@ -1,23 +1,23 @@
 "use client";
+//jotai
 import atoms from "@/app/_providers/jotai";
 import { useAtom } from "jotai";
+//next+react
+import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { FC, useState } from "react";
 
 import useChangeLanguage from "@/hooks/useChangeLanguage";
-
-import { CloseIcon, EarthIcon, ExitIcon, LocationIcon, ProfileIcon } from "@/icons";
+//widgets
 import Overlap from "@/widgets/Sidebar/Overlap";
-import { useRouter } from "next/navigation";
+import OverlapList from "@/widgets/Sidebar/Overlap/OverlapList";
+//components
+import { BucketIcon, CloseIcon, EarthIcon, ExitIcon, LocationIcon, ProfileIcon } from "@/icons";
+import MiniDishesCount from "@/components/navigation-ui/TotalDishesCount";
 
 interface Props {
   isAuth?: boolean;
 }
-const cities = ["Turkmenabat", "Sakar", "Seydi", "Kerki"];
-const languages = [
-  { title: "Русский", value: "ru" },
-  { title: "Turkmen", value: "tk" },
-];
 
 const Index: FC<Props> = ({ isAuth = true }) => {
   const router = useRouter();
@@ -29,14 +29,55 @@ const Index: FC<Props> = ({ isAuth = true }) => {
 
   const t = useTranslations();
 
-  const handleClose = () => {
-    setIsSidebarOpen(false);
-    setOverlap("");
-  };
-  const handleToProfile = () => {
+  const sidebarList = [
+    {
+      title: t("Index.profile"),
+      icon: <ProfileIcon className="h-5 w-5" />,
+      onClick: handleToProfile,
+      authRequired: true,
+    },
+    {
+      title: t("Index.bucket"),
+      icon: <BucketIcon className="h-5 w-5" />,
+      onClick: handleToBucket,
+      authRequired: true,
+      miniDishesCount: <MiniDishesCount className="relative -right-20" />,
+    },
+    {
+      title: selectedCity ? `${t("Index.city")}: ${selectedCity}` : t("Index.chooseCity"),
+      icon: <LocationIcon className="h-5 w-5" />,
+      onClick: () => setOverlap("cities"),
+      authRequired: false,
+    },
+    {
+      title: `${t("Index.language")}: ${languageTitle}`,
+      icon: <EarthIcon className="h-5 w-5" />,
+      onClick: () => setOverlap("language"),
+      authRequired: false,
+    },
+    { title: t("Index.logout"), icon: <ExitIcon className="h-5 w-5" />, onClick: handleClose, authRequired: true },
+  ];
+  const authList = (() => (!isAuth ? sidebarList.filter((item) => item.authRequired === false) : sidebarList))();
+
+  function handleToProfile() {
     router.push("/profile");
     setIsSidebarOpen(false);
-  };
+  }
+  function handleToBucket() {
+    router.push("/bucket");
+    setIsSidebarOpen(false);
+  }
+  function handleCitySelect(item: string) {
+    setSelectedCity(item);
+    setOverlap("");
+  }
+  function handleClose() {
+    setIsSidebarOpen(false);
+    setOverlap("");
+  }
+  function closeOverlap() {
+    setOverlap("");
+  }
   return (
     <>
       <div
@@ -50,49 +91,18 @@ const Index: FC<Props> = ({ isAuth = true }) => {
         </header>
 
         <ul className="flex flex-col text-base *:border-b *:border-gray-1 *:p-4 *:hover:cursor-pointer">
-          <li className="flex items-center space-x-4 hover:bg-gray-2" onClick={handleToProfile}>
-            <ProfileIcon className="h-5 w-5" />
-            <span>{t("Index.profile")}</span>
-          </li>
-          <li className="flex items-center space-x-4 hover:bg-gray-2" onClick={() => setOverlap("cities")}>
-            <LocationIcon className="h-5 w-5" />
-            <span>{selectedCity ? `${t("Index.city")}: ${selectedCity}` : t("Index.chooseCity")}</span>
-          </li>
-          <li className="flex items-center space-x-4 hover:bg-gray-2" onClick={() => setOverlap("languages")}>
-            <EarthIcon className="h-5 w-5" />
-            <span>
-              {t("Index.language")}: {languageTitle}
-            </span>
-          </li>
-          <li className="flex items-center space-x-4 hover:bg-gray-2">
-            <ExitIcon className="h-5 w-5" />
-            <span>{t("Index.logout")}</span>
-          </li>
+          {authList.map(({ title, icon, onClick, miniDishesCount }, index) => (
+            <li key={index} className="flex items-center space-x-4 hover:bg-gray-2" onClick={onClick}>
+              {icon}
+              <span>{title}</span>
+              {miniDishesCount}
+            </li>
+          ))}
         </ul>
       </div>
-      <Overlap overlap={overlap} setOverlap={setOverlap} t={t}>
-        {overlap === "languages"
-          ? languages.map(({ title, value }) => (
-              <li
-                key={value}
-                className="flex items-center space-x-4 hover:bg-gray-2"
-                onClick={() => handleChange(value as "tk" | "ru")}
-              >
-                {title}
-              </li>
-            ))
-          : cities.map((item) => (
-              <li
-                key={item}
-                className="flex items-center space-x-4 hover:bg-gray-2"
-                onClick={() => {
-                  setSelectedCity(item);
-                  setOverlap("");
-                }}
-              >
-                {item}
-              </li>
-            ))}
+
+      <Overlap overlap={overlap} closeOverlap={closeOverlap} t={t}>
+        <OverlapList overlap={overlap} handleChange={handleChange} handleCitySelect={handleCitySelect} />
       </Overlap>
 
       <div

@@ -1,8 +1,8 @@
 "use client";
-import { PopoverClose } from "@radix-ui/react-popover";
 import { useRouter } from "next/navigation";
 import { FC } from "react";
-
+//components
+import { PopoverClose } from "@radix-ui/react-popover";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/shared-ui/Popover";
 import { ProfileIcon } from "@/icons";
 import { LogoutIcon } from "@/icons/LogoutIcon";

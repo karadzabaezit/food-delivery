@@ -3,8 +3,8 @@ import { atomWithStorage } from "jotai/utils";
 
 const isSidebarOpen = atom(false);
 const isDelivery = atom(false);
-const selectedCity = atom("");
 
+const selectedCity = atomWithStorage("CITY", "");
 const selectedLanguage = atomWithStorage("LANGUAGE", "ru");
 const selectedItems = atomWithStorage<any[]>("DISHES", []);
 

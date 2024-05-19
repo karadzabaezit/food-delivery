@@ -21,7 +21,7 @@ interface Props {
 
 const cities = ["Turkmenabat", "Sakar", "Seydi", "Kerki"];
 
-const Index: FC<Props> = ({ isAuth = false }) => {
+const Index: FC<Props> = ({ isAuth = true }) => {
   const router = useRouter();
   const { languageTitle, handleChange } = useChangeLanguage();
   const t = useTranslations();
@@ -29,7 +29,7 @@ const Index: FC<Props> = ({ isAuth = false }) => {
     <header className="fixed top-0 z-20 flex h-20 w-screen items-center justify-between space-x-10 bg-bg-1 px-5 py-4 shadow-md xl:space-x-6 xl:px-4 md:h-16 md:space-x-2 md:px-4 md:py-2">
       <div className="flex items-center space-x-3 xl:flex-grow xl:space-x-2">
         <SidebarTrigger>
-          <MenuIcon height="32px" width="32px" />
+          <MenuIcon className="text-2xl" />
         </SidebarTrigger>
         <button className="md:hidden" type="button" onClick={() => router.push("/")}>
           <div className="text-[24px]">logo</div>

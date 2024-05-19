@@ -9,13 +9,14 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/shared-ui/
 import { BucketIcon } from "@/icons";
 import { PopoverClose } from "@radix-ui/react-popover";
 import MiniItem from "./MiniItem";
+import MiniDishesCount from "@/components/navigation-ui/TotalDishesCount";
 
 interface Props {
   t: any;
 }
 
 const Index: FC<Props> = ({ t }) => {
-  const { selectedItems, increaseItem, decreaseItem, clearItems, totalPrice, totalDishes } = useProductItem();
+  const { selectedItems, increaseItem, decreaseItem, clearItems, totalPrice } = useProductItem();
 
   const router = useRouter();
 
@@ -23,14 +24,10 @@ const Index: FC<Props> = ({ t }) => {
   return (
     <Popover>
       <PopoverTrigger asChild className="right-50">
-        <button className="relative flex h-12 items-center space-x-1.5 rounded-[16px] bg-primary px-4 py-2.5">
+        <button className="relative flex h-12 items-center space-x-1.5 rounded-[16px] bg-primary px-4 py-2.5 md:h-10 md:px-3">
           <BucketIcon />
           <p className="font-medium xl:hidden">{totalPrice ?? 2000}TMT</p>
-          {totalDishes > 0 && (
-            <div className="absolute -right-3 -top-2 hidden rounded-full bg-gray-1 px-2 py-3 text-[10px] font-bold leading-[0] text-text-2 xl:block">
-              {totalDishes}
-            </div>
-          )}
+          <MiniDishesCount className="absolute -right-3 -top-2 " />
         </button>
       </PopoverTrigger>
       <PopoverContent

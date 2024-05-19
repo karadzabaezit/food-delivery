@@ -1,10 +1,11 @@
 import { FC } from "react";
-
+//jotai
 import atoms from "@/app/_providers/jotai";
+import { useAtom } from "jotai";
+//components
+import { PopoverClose } from "@radix-ui/react-popover";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/shared-ui/Popover";
 import { LocationIcon } from "@/icons";
-import { PopoverClose } from "@radix-ui/react-popover";
-import { useAtom } from "jotai";
 interface Props {
   cities: string[];
   regionsTitle: string;
