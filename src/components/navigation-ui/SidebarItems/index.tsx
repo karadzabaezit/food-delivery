@@ -1,13 +1,17 @@
 import atoms from "@/app/_providers/jotai";
 import { useAtom } from "jotai";
 
-import { MenuIcon } from "lucide-react";
+import { FC, ReactNode } from "react";
 
-const Index = () => {
+interface Props {
+  children: ReactNode;
+}
+
+const Index: FC<Props> = ({ children }) => {
   const [isSidebarOpen, setIsSidebarOpen] = useAtom(atoms.isSidebarOpen);
   return (
     <button className="hidden cursor-pointer md:block" onClick={() => setIsSidebarOpen(true)}>
-      <MenuIcon height="32px" width="32px" />
+      {children}
     </button>
   );
 };

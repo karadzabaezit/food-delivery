@@ -1,8 +1,10 @@
-import { FC, useState } from "react";
+import { FC } from "react";
 
+import atoms from "@/app/_providers/jotai";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/shared-ui/Popover";
 import { LocationIcon } from "@/icons";
 import { PopoverClose } from "@radix-ui/react-popover";
+import { useAtom } from "jotai";
 interface Props {
   cities: string[];
   regionsTitle: string;
@@ -10,7 +12,7 @@ interface Props {
 }
 
 const Index: FC<Props> = ({ cities, regionsTitle, regionTitle }) => {
-  const [selectedCity, setSelectedCity] = useState("");
+  const [selectedCity, setSelectedCity] = useAtom(atoms.selectedCity);
   return (
     <Popover>
       <PopoverTrigger asChild>

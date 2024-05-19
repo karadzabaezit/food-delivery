@@ -1,33 +1,42 @@
 "use client";
 import atoms from "@/app/_providers/jotai";
 import { useAtom } from "jotai";
-import { MessageKeys, useTranslations } from "next-intl";
-import { FC, ReactNode } from "react";
+import { useTranslations } from "next-intl";
+import { FC, useState } from "react";
+
+import useChangeLanguage from "@/hooks/useChangeLanguage";
 
 import { CloseIcon, EarthIcon, ExitIcon, LocationIcon, ProfileIcon } from "@/icons";
+import Overlap from "@/widgets/Sidebar/Overlap";
+import { useRouter } from "next/navigation";
 
 interface Props {
   isAuth?: boolean;
 }
-
-const sidebarItems = [
-  { title: "Index.profile", icon: <ProfileIcon className="h-5 w-5" />, authRequire: true },
-  { title: "Index.chooseCity", icon: <LocationIcon className="h-5 w-5" />, authRequire: false },
-  { title: "Index.language", icon: <EarthIcon className="h-5 w-5" />, authRequire: false },
-  { title: "Index.logout", icon: <ExitIcon className="h-5 w-5" />, authRequire: true },
-];
-
+const cities = ["Turkmenabat", "Sakar", "Seydi", "Kerki"];
 const languages = [
   { title: "Русский", value: "ru" },
   { title: "Turkmen", value: "tk" },
 ];
 
 const Index: FC<Props> = ({ isAuth = true }) => {
+  const router = useRouter();
   const [isSidebarOpen, setIsSidebarOpen] = useAtom(atoms.isSidebarOpen);
+  const [selectedCity, setSelectedCity] = useAtom(atoms.selectedCity);
+  const [overlap, setOverlap] = useState("");
+
+  const { languageTitle, handleChange } = useChangeLanguage();
+
   const t = useTranslations();
 
-  const items = (() => (!isAuth ? sidebarItems.filter((item) => item.authRequire === false) : sidebarItems))();
-
+  const handleClose = () => {
+    setIsSidebarOpen(false);
+    setOverlap("");
+  };
+  const handleToProfile = () => {
+    router.push("/profile");
+    setIsSidebarOpen(false);
+  };
   return (
     <>
       <div
@@ -41,16 +50,53 @@ const Index: FC<Props> = ({ isAuth = true }) => {
         </header>
 
         <ul className="flex flex-col text-base *:border-b *:border-gray-1 *:p-4 *:hover:cursor-pointer">
-          {items.map((item) => (
-            <li key={item.title} className="flex items-center space-x-4 hover:bg-gray-2">
-              {item.icon}
-              <span>{t(item.title as MessageKeys<IntlMessages, "Index.profile">)}</span>
-            </li>
-          ))}
+          <li className="flex items-center space-x-4 hover:bg-gray-2" onClick={handleToProfile}>
+            <ProfileIcon className="h-5 w-5" />
+            <span>{t("Index.profile")}</span>
+          </li>
+          <li className="flex items-center space-x-4 hover:bg-gray-2" onClick={() => setOverlap("cities")}>
+            <LocationIcon className="h-5 w-5" />
+            <span>{selectedCity ? `${t("Index.city")}: ${selectedCity}` : t("Index.chooseCity")}</span>
+          </li>
+          <li className="flex items-center space-x-4 hover:bg-gray-2" onClick={() => setOverlap("languages")}>
+            <EarthIcon className="h-5 w-5" />
+            <span>
+              {t("Index.language")}: {languageTitle}
+            </span>
+          </li>
+          <li className="flex items-center space-x-4 hover:bg-gray-2">
+            <ExitIcon className="h-5 w-5" />
+            <span>{t("Index.logout")}</span>
+          </li>
         </ul>
       </div>
+      <Overlap overlap={overlap} setOverlap={setOverlap} t={t}>
+        {overlap === "languages"
+          ? languages.map(({ title, value }) => (
+              <li
+                key={value}
+                className="flex items-center space-x-4 hover:bg-gray-2"
+                onClick={() => handleChange(value as "tk" | "ru")}
+              >
+                {title}
+              </li>
+            ))
+          : cities.map((item) => (
+              <li
+                key={item}
+                className="flex items-center space-x-4 hover:bg-gray-2"
+                onClick={() => {
+                  setSelectedCity(item);
+                  setOverlap("");
+                }}
+              >
+                {item}
+              </li>
+            ))}
+      </Overlap>
+
       <div
-        onClick={() => setIsSidebarOpen(false)}
+        onClick={handleClose}
         className={`fixed inset-0 z-50 h-full w-full backdrop-blur-sm duration-300 ${isSidebarOpen ? "visible bg-bg-cover/30" : "invisible bg-opacity-0"}`}
       ></div>
     </>
