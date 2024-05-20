@@ -1,7 +1,5 @@
 "use client";
-//next+react
 import { useTranslations } from "next-intl";
-import { FC } from "react";
 //widgets
 import Overlap from "@/widgets/Sidebar/Overlap";
 import OverlapList from "@/widgets/Sidebar/Overlap/OverlapList";
