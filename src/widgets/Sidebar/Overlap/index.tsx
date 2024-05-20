@@ -16,7 +16,7 @@ const Index: FC<Props> = ({ overlap, closeOverlap, t, children }) => {
     >
       <header className="flex h-16 w-full items-center border-b border-gray-1 p-4">
         <button className="cursor-pointer" onClick={() => closeOverlap("")}>
-          <BackIcon height="24" width="24" />
+          <BackIcon className="h-6 w-6" />
         </button>
         <span className="w-full text-center">
           {overlap === "language" ? t("Index.language") : t("Index.chooseCity")}
