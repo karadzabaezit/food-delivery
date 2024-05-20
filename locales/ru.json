@@ -20,7 +20,8 @@
     "account": "Аккаунт",
     "profile": "Профиль",
     "logout": "Выйти",
-    "language": "Язык"
+    "language": "Язык",
+    "home": "На главную"
   },
 
   "Login": {

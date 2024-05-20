@@ -13,16 +13,15 @@ import MiniBucket from "@/components/navigation-ui/MiniBucket";
 import Profile from "@/components/navigation-ui/Profile";
 import Search from "@/components/navigation-ui/Search";
 import { MenuIcon } from "lucide-react";
-import SidebarTrigger from "../../components/navigation-ui/SidebarItems";
+import SidebarTrigger from "@/components/navigation-ui/SidebarItems";
+import { CITIES } from "@/data";
 
 interface Props {
   isAuth?: boolean;
 }
 
-const cities = ["Turkmenabat", "Sakar", "Seydi", "Kerki"];
-
 const Index: FC<Props> = ({ isAuth = true }) => {
-  const router = useRouter();
+  const { push } = useRouter();
   const { languageTitle, handleChange } = useChangeLanguage();
   const t = useTranslations();
   return (
@@ -31,12 +30,12 @@ const Index: FC<Props> = ({ isAuth = true }) => {
         <SidebarTrigger>
           <MenuIcon className="h-6 w-6" />
         </SidebarTrigger>
-        <button className="md:hidden" type="button" onClick={() => router.push("/")}>
-          <div className="text-[24px]">logo</div>
+        <button className="md:hidden" type="button" onClick={() => push("/")}>
+          <div className="text-2xl">logo</div>
         </button>
 
         <Search searchTitle={t("Index.search")} searchPlaceholder={t("Index.searchPlaceholder")} />
-        <Regions cities={cities} regionsTitle={t("Index.chooseCity")} regionTitle={t("Index.city")} />
+        <Regions cities={CITIES} regionsTitle={t("Index.chooseCity")} regionTitle={t("Index.city")} />
       </div>
       <div className="flex items-center space-x-4 md:space-x-0">
         <Language languageTitle={languageTitle} handleChange={handleChange} />

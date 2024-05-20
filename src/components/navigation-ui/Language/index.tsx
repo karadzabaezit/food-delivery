@@ -4,16 +4,12 @@ import { FC } from "react";
 //components
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/shared-ui/Popover";
 import { CheckIcon, EarthIcon } from "@/icons";
+import { LANGUAGES } from "@/data";
 
 interface Props {
   languageTitle: string;
   handleChange: (locale: "ru" | "tk") => void;
 }
-
-const languages = [
-  { title: "Русский", value: "ru" },
-  { title: "Turkmen", value: "tk" },
-];
 
 const Index: FC<Props> = ({ languageTitle, handleChange }) => {
   return (
@@ -26,7 +22,7 @@ const Index: FC<Props> = ({ languageTitle, handleChange }) => {
       </PopoverTrigger>
       <PopoverContent className="w-full px-6 shadow-xl">
         <ul className="rounded-[18px]">
-          {languages.map(({ title, value }) => (
+          {LANGUAGES.map(({ title, value }) => (
             <li
               key={title}
               onClick={() => handleChange(value as "tk" | "ru")}

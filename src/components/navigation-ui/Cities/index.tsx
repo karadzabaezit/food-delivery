@@ -7,7 +7,7 @@ import { PopoverClose } from "@radix-ui/react-popover";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/shared-ui/Popover";
 import { LocationIcon } from "@/icons";
 interface Props {
-  cities: string[];
+  cities: TitleValue[];
   regionsTitle: string;
   regionTitle: string;
 }
@@ -27,14 +27,14 @@ const Index: FC<Props> = ({ cities, regionsTitle, regionTitle }) => {
       </PopoverTrigger>
       <PopoverContent className="w-64">
         <ul>
-          {cities.map((city) => (
-            <li key={city}>
+          {cities.map(({ title, value }) => (
+            <li key={value}>
               <PopoverClose
                 className="h-12 w-full cursor-pointer px-4 py-3 text-start hover:bg-onHover"
                 role="listitem"
-                onClick={() => setSelectedCity(city)}
+                onClick={() => setSelectedCity(title)}
               >
-                {city}
+                {title}
               </PopoverClose>
             </li>
           ))}

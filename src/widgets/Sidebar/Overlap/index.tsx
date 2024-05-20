@@ -2,14 +2,18 @@ import { FC, ReactNode } from "react";
 
 import { BackIcon } from "@/icons";
 
+import OverlapList from "@/widgets/Sidebar/Overlap/OverlapList";
+
 interface Props {
   overlap: string;
   closeOverlap: (str: string) => void;
+  overlapList: { title: string; value?: string }[];
+  handleLanguageChange: (locale: "ru" | "tk") => void;
+  handleCitySelect: (str: string) => void;
   t: any;
-  children: ReactNode;
 }
 
-const Index: FC<Props> = ({ overlap, closeOverlap, t, children }) => {
+const Index: FC<Props> = ({ overlap, closeOverlap, handleCitySelect, handleLanguageChange, overlapList, t }) => {
   return (
     <div
       className={`fixed top-0 z-[1010] h-full w-64 bg-gray-3 transition-all duration-500 ${overlap ? "left-0" : "left-[-100%]"}`}
@@ -22,7 +26,11 @@ const Index: FC<Props> = ({ overlap, closeOverlap, t, children }) => {
           {overlap === "language" ? t("Index.language") : t("Index.chooseCity")}
         </span>
       </header>
-      {children}
+      <OverlapList
+        overlapList={overlapList}
+        handleCitySelect={handleCitySelect}
+        handleLanguageChange={handleLanguageChange}
+      />
     </div>
   );
 };

@@ -3,7 +3,8 @@ import { NextIntlClientProvider, useMessages } from "next-intl";
 
 import "@/shared/styles/globals.scss";
 import { Roboto_Mono } from "next/font/google";
-//WIDGETS
+
+//widgets
 import Footer from "@/widgets/Footer";
 import Header from "@/widgets/Navigation";
 import Sidebar from "@/widgets/Sidebar";

@@ -20,7 +20,8 @@
     "account": "Akkaunt",
     "profile": "Profil",
     "logout": "Çyk",
-    "language": "Dil"
+    "language": "Dil",
+    "home": "To main page"
   },
 
   "Login": {

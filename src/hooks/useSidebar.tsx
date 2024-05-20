@@ -1,21 +1,17 @@
+import { useState } from "react";
+import { useTranslations } from "next-intl";
+import { useRouter } from "next/navigation";
+
 //jotai
 import atoms from "@/app/_providers/jotai";
 import { useAtom } from "jotai";
-//next+react
-import { useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
-import { useState } from "react";
 
 import useChangeLanguage from "@/hooks/useChangeLanguage";
-//components
-import { BucketIcon, EarthIcon, ExitIcon, LocationIcon, ProfileIcon } from "@/icons";
-import MiniDishesCount from "@/components/navigation-ui/TotalDishesCount";
 
-const cities = [{ title: "Turkmenabat" }, { title: "Sakar" }, { title: "Seydi" }, { title: "Kerki" }];
-const languages = [
-  { title: "Русский", value: "ru" },
-  { title: "Turkmen", value: "tk" },
-];
+//components
+import { BucketIcon, EarthIcon, ExitIcon, HomeIcon, LocationIcon, ProfileIcon } from "@/icons";
+import MiniDishesCount from "@/components/navigation-ui/TotalDishesCount";
+import { CITIES, LANGUAGES } from "@/data";
 
 const useSidebar = (isAuth = true) => {
   const router = useRouter();
@@ -27,7 +23,37 @@ const useSidebar = (isAuth = true) => {
 
   const t = useTranslations();
 
+  function handleToProfile() {
+    router.push("/profile");
+    setIsSidebarOpen(false);
+  }
+  function handleHome() {
+    router.push("/");
+    setIsSidebarOpen(false);
+  }
+  function handleToBucket() {
+    router.push("/bucket");
+    setIsSidebarOpen(false);
+  }
+  function handleCitySelect(item: string) {
+    setSelectedCity(item);
+    closeOverlap();
+  }
+  function handleClose() {
+    setIsSidebarOpen(false);
+    closeOverlap();
+  }
+  function closeOverlap() {
+    setOverlap("");
+  }
+
   const list = [
+    {
+      title: t("Index.home"),
+      icon: <HomeIcon className="h-5 w-5" />,
+      onClick: handleHome,
+      authRequired: true,
+    },
     {
       title: t("Index.profile"),
       icon: <ProfileIcon className="h-5 w-5" />,
@@ -56,36 +82,15 @@ const useSidebar = (isAuth = true) => {
     { title: t("Index.logout"), icon: <ExitIcon className="h-5 w-5" />, onClick: handleClose, authRequired: true },
   ];
   const sidebarList = (() => (!isAuth ? list.filter((item) => item.authRequired === false) : list))();
-  const overlapList = overlap === "language" ? languages : cities;
-
-  function handleToProfile() {
-    router.push("/profile");
-    setIsSidebarOpen(false);
-  }
-  function handleToBucket() {
-    router.push("/bucket");
-    setIsSidebarOpen(false);
-  }
-  function handleCitySelect(item: string) {
-    setSelectedCity(item);
-    setOverlap("");
-  }
-  function handleClose() {
-    setIsSidebarOpen(false);
-    setOverlap("");
-  }
-  function closeOverlap() {
-    setOverlap("");
-  }
+  const overlapList = overlap === "language" ? LANGUAGES : CITIES;
 
   return {
     isSidebarOpen,
-    setIsSidebarOpen,
     overlap,
     sidebarList,
     overlapList,
     handleCitySelect,
-    handleChange,
+    handleLanguageChange: handleChange,
     handleClose,
     closeOverlap,
   };

@@ -2,7 +2,6 @@
 import { useTranslations } from "next-intl";
 //widgets
 import Overlap from "@/widgets/Sidebar/Overlap";
-import OverlapList from "@/widgets/Sidebar/Overlap/OverlapList";
 //components
 import { CloseIcon } from "@/icons";
 import useSidebar from "@/hooks/useSidebar";
@@ -10,12 +9,11 @@ import useSidebar from "@/hooks/useSidebar";
 const Index = () => {
   const {
     isSidebarOpen,
-    setIsSidebarOpen,
     overlap,
     overlapList,
     sidebarList,
     handleCitySelect,
-    handleChange,
+    handleLanguageChange,
     handleClose,
     closeOverlap,
   } = useSidebar();
@@ -28,7 +26,7 @@ const Index = () => {
         className={`fixed top-0 z-[1000] h-full w-64 bg-gray-3 transition-all duration-500 ${isSidebarOpen ? "left-0" : "left-[-100%]"}`}
       >
         <header className="flex h-16 w-full items-center border-b border-gray-1 p-4">
-          <button className="cursor-pointer" onClick={() => setIsSidebarOpen(!isSidebarOpen)}>
+          <button className="cursor-pointer" onClick={handleClose}>
             <CloseIcon className="h-6 w-6" />
           </button>
           <span className="w-full text-center">Logo</span>
@@ -45,9 +43,14 @@ const Index = () => {
         </ul>
       </div>
 
-      <Overlap overlap={overlap} closeOverlap={closeOverlap} t={t}>
-        <OverlapList overlapList={overlapList} handleCitySelect={handleCitySelect} handleChange={handleChange} />
-      </Overlap>
+      <Overlap
+        overlap={overlap}
+        overlapList={overlapList}
+        closeOverlap={closeOverlap}
+        handleCitySelect={handleCitySelect}
+        handleLanguageChange={handleLanguageChange}
+        t={t}
+      />
 
       <div
         onClick={handleClose}
