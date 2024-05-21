@@ -21,7 +21,7 @@ const Index: FC<Props> = ({ item }) => {
         <h5 className="mb-0.5 line-clamp-2 text-2xl font-medium">{item.title}</h5>
 
         <div className="flex items-center space-x-1.5">
-          <StarIcon width={18} height={18} className="fill-success" />
+          <StarIcon width={18} height={18} className="fill-primary" />
           <p className="text-sm">{item.rank}</p>
           <div className="flex">
             <UsdIcon width={12} height={12} />

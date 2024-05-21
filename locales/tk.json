@@ -10,7 +10,7 @@
     "gr": "gr",
     "clear": "Arassala",
     "bucket": "Sebet",
-    "toBucket": "Araba??",
+    "toBucket": "Sebet",
     "noItems": "Siz entäk hic zat goşaňyzok",
     "add": "Gosmak",
     "phoneNumber": "Telefon belgiňiz",
@@ -21,7 +21,7 @@
     "profile": "Profil",
     "logout": "Çyk",
     "language": "Dil",
-    "home": "To main page"
+    "home": "Baş sahypa"
   },
 
   "Login": {

@@ -27,6 +27,7 @@ const Index: FC<Props> = ({ overlap, closeOverlap, handleCitySelect, handleLangu
         </span>
       </header>
       <OverlapList
+        overlap={overlap}
         overlapList={overlapList}
         handleCitySelect={handleCitySelect}
         handleLanguageChange={handleLanguageChange}

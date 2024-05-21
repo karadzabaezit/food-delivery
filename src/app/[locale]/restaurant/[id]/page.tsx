@@ -95,7 +95,7 @@ export default function Home() {
             </div>
           </div>
           <aside className="right-32 top-48 ml-8 w-80 2xl:ml-4 2xl:w-72 xl:hidden">
-            <div className="sticky right-0 top-24 ">
+            <div className="sticky right-0 ">
               <Cart t={t} />
             </div>
           </aside>
