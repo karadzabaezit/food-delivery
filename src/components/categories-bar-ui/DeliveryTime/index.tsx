@@ -17,22 +17,22 @@ const Index: FC<Props> = ({ t }) => {
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <button className="z-10 flex space-x-1 rounded-xl px-[18px] py-3 2xl:px-3 2xl:py-2 xl:px-2 xl:py-1">
-          <h6 className="font-medium 2xl:text-sm 2xl:leading-8">{t("Index.delivery")}:</h6>
-          <p className="flex w-24 items-center justify-center space-x-1 2xl:text-sm 2xl:leading-8">
-            <span>{t(deliveryTimes[active])}</span>
-            <ChevronRightIcon className="h-6 w-6 rotate-90 xl:h-5 xl:w-5" />
+        <button className="z-10 flex items-center rounded-xl px-[18px] py-3 2xl:px-3 2xl:py-2 xl:px-2 xl:py-1 md:space-x-1">
+          <h6 className="font-medium 2xl:text-sm 2xl:leading-8">{t("Index.delivery")}</h6>
+          <p className="flex items-center justify-center space-x-1 2xl:text-sm 2xl:leading-8 md:hidden">
+            : <span className="pl-4">{t(deliveryTimes[active])}</span>
           </p>
+          <ChevronRightIcon className="h-6 w-6 rotate-90 xl:h-5 xl:w-5" />
         </button>
       </PopoverTrigger>
-      <PopoverContent className="w-full overflow-hidden rounded-[14px] p-0 shadow-xl">
-        <div className="h-96 w-96 bg-bg-1 py-6 pl-6 shadow-md">
+      <PopoverContent className="mr-4 overflow-hidden rounded-[14px] border border-gray-2 p-0 shadow-xl">
+        <div className="h-96 w-72 bg-bg-1 px-5 py-6 shadow-md md:px-3 md:py-5">
           <ul className="perfect-scrollbar flex h-full w-full flex-col space-y-3 text-start">
             {deliveryTimes.map((time, idx) => (
               <li
                 onClick={() => setActive(idx)}
                 key={time}
-                className={`mr-4 flex items-center justify-between rounded-[14px] px-3 py-[14px] transition-all duration-150 hover:bg-onHover ${active === idx && "bg-accent font-medium hover:bg-accent"}`}
+                className={`flex items-center justify-between rounded-[14px] px-3 py-[14px] transition-all duration-150 hover:bg-onHover ${active === idx && "bg-accent font-medium hover:bg-accent md:py-[10px] md:text-sm"}`}
               >
                 <p>{t(time)}</p>
                 {active === idx && <CheckIcon />}
