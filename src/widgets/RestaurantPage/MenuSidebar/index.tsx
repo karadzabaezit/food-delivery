@@ -15,7 +15,7 @@ const Index: FC<Props> = ({ menuTitle, backTitle }) => {
 
   return (
     <aside className="relative w-96 2xl:w-64">
-      <div className="sticky right-0">
+      <div className="sticky right-0 top-24">
         <BackButton backTitle={backTitle} onClick={() => push("/")} />
         <h3 className="mt-12 px-[14px] py-4 text-xl font-medium">{menuTitle}</h3>
         <ListItems />
