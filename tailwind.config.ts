@@ -6,9 +6,9 @@ module.exports = {
     screens: {
       "2xl": { max: "1400px" },
       xl: { max: "1080px" },
-      lg: { max: "800px" },
+      lg: { max: "820px" },
       md: { max: "720px" },
-      // sm: { max: "450px" },
+      sm: { max: "500px" },
     },
     colors: {
       primary: "rgb(255, 209, 102)",

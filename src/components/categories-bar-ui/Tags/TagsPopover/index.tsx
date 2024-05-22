@@ -1,26 +1,28 @@
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/shared-ui/Popover";
-import { ChevronRightIcon } from "@/icons";
-import { PopoverClose } from "@radix-ui/react-popover";
 import { Dispatch, FC, SetStateAction } from "react";
+//components
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/shared-ui/Popover";
+import { PopoverClose } from "@radix-ui/react-popover";
+import { ChevronRightIcon } from "@/icons";
 interface Props {
   tags: string[];
-  active: string;
-  setActive: Dispatch<SetStateAction<string>>;
+  active: number;
+  setActive: Dispatch<SetStateAction<number>>;
+  t: any;
 }
 
-const Index: FC<Props> = ({ tags, active, setActive }) => {
+const Index: FC<Props> = ({ tags, active, setActive, t }) => {
   return (
     <Popover>
-      <PopoverTrigger className="flex items-center space-x-2 font-medium md:text-sm">
-        <p>Категории</p>
+      <PopoverTrigger className="space-x-2,5 ml-2 flex cursor-pointer items-center rounded-xl px-[18px] py-2 text-base font-medium leading-[200%] hover:bg-gray-1 2xl:h-10  2xl:px-3 2xl:py-1 2xl:text-sm 2xl:leading-8 md:text-sm">
+        <p>{t("Index.categories")}</p>
         <ChevronRightIcon className="xl-5 h-6 w-6 rotate-90 xl:w-5" />
       </PopoverTrigger>
-      <PopoverContent className="ml-4 w-48 rounded-xl border border-gray-2 p-3 shadow-xl">
-        <ul>
-          {tags.map((tag) => (
-            <li key={tag} onClick={() => setActive(tag)}>
+      <PopoverContent className="ml-4 w-fit rounded-xl border border-gray-2 py-3 pl-3 shadow-xl">
+        <ul className="perfect-scrollbar h-80 w-52 space-y-2">
+          {tags.map((tag, idx) => (
+            <li key={tag} onClick={() => setActive(idx)} className="mr-1">
               <PopoverClose
-                className={`h-12 w-full cursor-pointer rounded-xl px-[18px] text-start leading-[48px] transition duration-100 hover:bg-gray-1 2xl:h-10 2xl:px-3 2xl:text-sm 2xl:leading-10 md:h-9 md:leading-[36px] ${active === tag && "bg-gray-2 hover:bg-gray-1"}`}
+                className={`h-12 w-full cursor-pointer rounded-xl px-[18px] text-start leading-[48px] transition duration-100 hover:bg-onHover 2xl:h-11 2xl:px-4 2xl:leading-10 md:h-10 md:text-sm md:leading-[36px] ${active === idx && "bg-accent"}`}
               >
                 {tag}
               </PopoverClose>

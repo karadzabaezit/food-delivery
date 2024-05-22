@@ -12,8 +12,8 @@ interface Props {
 const Index: FC<Props> = ({ t }) => {
   const [active, setActive] = useState(0);
 
-  // const deliveryTimes = ["Index.now", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00"];
-  const deliveryTimes = ["Index.now"];
+  const deliveryTimes = ["Index.now", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00"];
+  // const deliveryTimes = ["Index.now"];
   return (
     <Popover>
       <PopoverTrigger asChild>
@@ -25,14 +25,14 @@ const Index: FC<Props> = ({ t }) => {
           <ChevronRightIcon className="h-6 w-6 rotate-90 xl:h-5 xl:w-5" />
         </button>
       </PopoverTrigger>
-      <PopoverContent className="mr-4 overflow-hidden rounded-[14px] border border-gray-2 p-0 shadow-xl">
-        <div className="h-96 w-72 bg-bg-1 px-5 py-6 shadow-md md:px-3 md:py-5">
+      <PopoverContent className="mr-4 h-96 overflow-hidden rounded-[14px] border border-gray-2 p-0 shadow-xl md:h-80 md:w-64">
+        <div className="h-full w-full  bg-bg-1 pb-3 pl-4 pt-6 shadow-md md:px-3 md:py-5">
           <ul className="perfect-scrollbar flex h-full w-full flex-col space-y-3 text-start">
             {deliveryTimes.map((time, idx) => (
               <li
                 onClick={() => setActive(idx)}
                 key={time}
-                className={`flex items-center justify-between rounded-[14px] px-3 py-[14px] transition-all duration-150 hover:bg-onHover ${active === idx && "bg-accent font-medium hover:bg-accent md:py-[10px] md:text-sm"}`}
+                className={`mr-1 flex items-center justify-between rounded-[14px] px-3 py-[14px] transition-all duration-150 hover:bg-onHover ${active === idx && "bg-accent font-medium hover:bg-accent md:py-[10px] md:text-sm"}`}
               >
                 <p>{t(time)}</p>
                 {active === idx && <CheckIcon />}

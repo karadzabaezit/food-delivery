@@ -3,7 +3,7 @@ import { FC } from "react";
 //components
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/shared-ui/Popover";
 import { RadioGroup, RadioGroupItem } from "@/components/shared-ui/RadioGroup";
-import { CloseIcon, ExitIcon, SortIcon } from "@/icons";
+import { CloseIcon, SortIcon } from "@/icons";
 import { PopoverClose } from "@radix-ui/react-popover";
 
 interface Props {
@@ -52,12 +52,12 @@ const Index: FC<Props> = ({ t }) => {
           </div>
 
           <div className="mt-2 border-t border-gray-2 p-5 md:p-3">
-            <button
+            <PopoverClose
               type="button"
               className="h-12 w-full rounded-[14px] bg-primary text-center md:h-10 md:rounded-3xl md:text-sm md:font-bold"
             >
               {t("Index.show")}
-            </button>
+            </PopoverClose>
           </div>
         </div>
       </PopoverContent>

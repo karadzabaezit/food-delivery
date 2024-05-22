@@ -21,7 +21,8 @@
     "profile": "Профиль",
     "logout": "Выйти",
     "language": "Язык",
-    "home": "На главную"
+    "home": "На главную",
+    "categories": "Категории"
   },
 
   "Login": {

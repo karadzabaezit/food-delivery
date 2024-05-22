@@ -45,7 +45,7 @@ const Index: FC<Props> = () => {
 
         <div className="border-t border-gray-2 py-6">
           <div className="flex gap-y-2 xl:flex-col">
-            <ul className="sm:flex-col sm:items-center flex flex-wrap gap-x-8 gap-y-2 xl:mb-4 xl:justify-center">
+            <ul className="flex flex-wrap gap-x-8 gap-y-2 xl:mb-4 xl:justify-center sm:flex-col sm:items-center">
               {links.map((link) => (
                 <li key={link}>{t(link as any)}</li>
               ))}

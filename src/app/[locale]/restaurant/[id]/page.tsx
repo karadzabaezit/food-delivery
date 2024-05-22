@@ -3,11 +3,13 @@ import { useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 
+import useProductItem from "@/hooks/useProductItem";
 //widgets
 import Banner from "@/widgets/RestaurantPage/Banner";
 import MenuSidebar from "@/widgets/RestaurantPage/MenuSidebar";
 import Product from "@/widgets/RestaurantPage/Product";
 const Cart = dynamic(() => import("@/widgets/RestaurantPage/Cart"), { ssr: false });
+import ProductSkeleton from "@/widgets/RestaurantPage/Product/Skeleton";
 
 const items = [
   {
@@ -54,9 +56,6 @@ const items = [
   },
 ];
 
-import useProductItem from "@/hooks/useProductItem";
-import ProductSkeleton from "@/widgets/RestaurantPage/Product/Skeleton";
-
 export default function Home() {
   const t = useTranslations();
   const [isLoading, setIsLoading] = useState(true);
@@ -64,7 +63,7 @@ export default function Home() {
   useEffect(() => {
     const timer = setTimeout(() => {
       setIsLoading(false);
-    }, 2000);
+    }, 1000);
     return () => clearTimeout(timer);
   }, []);
 
