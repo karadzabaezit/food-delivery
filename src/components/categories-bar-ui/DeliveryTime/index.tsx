@@ -4,6 +4,7 @@ import { FC, useState } from "react";
 //components
 import { CheckIcon, ChevronRightIcon } from "@/icons";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/shared-ui/Popover";
+import { PopoverClose } from "@radix-ui/react-popover";
 
 interface Props {
   t: any;
@@ -29,13 +30,13 @@ const Index: FC<Props> = ({ t }) => {
         <div className="h-full w-full  bg-bg-1 pb-3 pl-4 pt-6 shadow-md md:px-3 md:py-5">
           <ul className="perfect-scrollbar flex h-full w-full flex-col space-y-3 text-start">
             {deliveryTimes.map((time, idx) => (
-              <li
-                onClick={() => setActive(idx)}
-                key={time}
-                className={`mr-1 flex items-center justify-between rounded-[14px] px-3 py-[14px] transition-all duration-150 hover:bg-onHover ${active === idx && "bg-accent font-medium hover:bg-accent md:py-[10px] md:text-sm"}`}
-              >
-                <p>{t(time)}</p>
-                {active === idx && <CheckIcon />}
+              <li onClick={() => setActive(idx)} key={time} className=" mr-1">
+                <PopoverClose
+                  className={`flex w-full items-center justify-between rounded-[14px] px-3 py-[14px] transition-all duration-150 hover:bg-onHover ${active === idx && "bg-accent font-medium hover:bg-accent md:py-[10px] md:text-sm"}`}
+                >
+                  <p>{t(time)}</p>
+                  {active === idx && <CheckIcon />}
+                </PopoverClose>
               </li>
             ))}
           </ul>
