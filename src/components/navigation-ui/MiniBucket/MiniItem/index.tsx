@@ -24,7 +24,12 @@ const Index: FC<Props> = ({ item, increase, decrease }) => {
             </p>
           </div>
         </div>
-        <IncreaseDecrease count={item.count} increase={increase} decrease={decrease} className="max-w-24" />
+        <IncreaseDecrease
+          count={item.count}
+          increase={increase}
+          decrease={decrease}
+          className="max-w-24 md:max-w-[72px]"
+        />
       </div>
     </div>
   );

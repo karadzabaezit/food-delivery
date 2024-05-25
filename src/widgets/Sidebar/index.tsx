@@ -54,7 +54,7 @@ const Index = () => {
 
       <div
         onClick={handleClose}
-        className={`fixed inset-0 z-50 h-full w-full backdrop-blur-sm duration-300 ${isSidebarOpen ? "visible bg-bg-cover/30" : "invisible bg-opacity-0"}`}
+        className={`fixed inset-0 z-50 h-full w-full backdrop-blur-sm duration-300 ${isSidebarOpen ? "visible bg-bg-cover/40" : "invisible bg-opacity-0"}`}
       ></div>
     </>
   );

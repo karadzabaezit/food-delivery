@@ -10,6 +10,7 @@ import Authorization from "@/components/authorization-ui/Authorization";
 import Regions from "@/components/navigation-ui/Cities";
 import Language from "@/components/navigation-ui/Language";
 import MiniBucket from "@/components/navigation-ui/MiniBucket";
+import MiniBucketMobile from "@/components/navigation-ui/MiniBucketMobile";
 import Profile from "@/components/navigation-ui/Profile";
 import Search from "@/components/navigation-ui/Search";
 import { MenuIcon } from "lucide-react";
@@ -42,6 +43,7 @@ const Index: FC<Props> = ({ isAuth = true }) => {
         {isAuth ? (
           <>
             <MiniBucket t={t} />
+            <MiniBucketMobile t={t} />
             <Profile t={t} />
           </>
         ) : (

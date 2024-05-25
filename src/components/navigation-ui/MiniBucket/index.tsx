@@ -23,7 +23,7 @@ const Index: FC<Props> = ({ t }) => {
   const handleToBucket = () => router.push("/bucket");
   return (
     <Popover>
-      <PopoverTrigger asChild className="right-50">
+      <PopoverTrigger asChild className="right-50 md:hidden">
         <button className="relative flex h-12 items-center space-x-1.5 rounded-[16px] bg-primary px-4 py-2.5 md:h-10 md:px-3">
           <BucketIcon />
           <p className="font-medium xl:hidden">{totalPrice ?? 2000}TMT</p>
