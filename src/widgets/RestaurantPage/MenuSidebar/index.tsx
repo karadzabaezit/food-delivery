@@ -20,9 +20,6 @@ const Index: FC<Props> = ({ menuTitle, backTitle }) => {
         <h3 className="mt-12 px-[14px] py-4 text-xl font-medium">{menuTitle}</h3>
         <ListItems />
       </div>
-      <button className="absolute right-0 top-[40%] leading-[0%]">
-        <span className="before_test before:h-4 before:w-1 before:bg-primary before:content-['|']"></span>
-      </button>
     </aside>
   );
 };

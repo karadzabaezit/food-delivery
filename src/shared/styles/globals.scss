@@ -35,9 +35,15 @@ body {
 .manual_grid_300 {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  @media screen and (max-width: 720px) {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  }
 }
 
 .manual_grid_220 {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  @media screen and (max-width: 720px) {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  }
 }
