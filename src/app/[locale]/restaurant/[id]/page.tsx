@@ -72,12 +72,12 @@ export default function Home() {
   return (
     <main className="box-content bg-bg-2">
       <div className="mx-auto max-w-[1440px]">
-        <div className="flex justify-between px-4 py-8 2xl:py-6">
-          <div className="flex flex-1 space-x-8 2xl:space-x-4">
-            <MenuSidebar menuTitle={t("RestaurantPage.menu")} backTitle={t("Index.back")} />
-            <div className="basis-[80%]">
+        <div className="flex justify-between px-4 py-8 2xl:py-6 md:px-3 md:py-4">
+          <div className="flex flex-1 space-x-8 2xl:space-x-4 md:space-x-0">
+            <MenuSidebar menuTitle={t("RestaurantPage.menu")} backTitle={t("Index.back")} classes="md:hidden" />
+            <div className="basis-[80%] md:basis-full">
               <Banner />
-              <div className="manual_grid_220 mx-[-4px] mt-6 2xl:mt-4">
+              <div className="manual_grid_220 mx-[-4px] mt-6 2xl:mt-4 md:w-full">
                 {isLoading
                   ? Array(7)
                       .fill(0)

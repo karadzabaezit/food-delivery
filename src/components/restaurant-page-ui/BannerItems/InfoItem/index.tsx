@@ -10,13 +10,13 @@ interface Props {
 
 const Index: FC<Props> = ({ item }) => {
   return (
-    <div className="flex items-center space-x-2.5 rounded-[14px] bg-bg-1/70 py-2 pl-3 pr-3">
+    <div className="flex items-center space-x-2.5 rounded-[14px] bg-bg-1/70 px-3 py-3 md:space-x-1.5 md:px-1.5 md:py-1">
       {item.icon}
 
       {item.title && (
-        <div className="h-10 text-text-1">
-          <div className="h-6 text-xl font-medium">{item.title}</div>
-          <div className="h-5 text-sm font-normal">{item.subtitle}</div>
+        <div className="h-10 text-text-1 md:h-10">
+          <div className="h-6 text-xl font-medium md:h-6 md:text-base">{item.title}</div>
+          <div className="h-5 text-sm font-normal md:text-xs ">{item.subtitle}</div>
         </div>
       )}
     </div>
