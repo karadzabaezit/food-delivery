@@ -2,7 +2,7 @@ import { atom } from "jotai";
 import { atomWithStorage } from "jotai/utils";
 
 const isSidebarOpen = atom(false);
-const isDelivery = atom(false);
+const isDelivery = atom(true);
 
 const selectedCity = atomWithStorage("CITY", "");
 const selectedLanguage = atomWithStorage("LANGUAGE", "ru");

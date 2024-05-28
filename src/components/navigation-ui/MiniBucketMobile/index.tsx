@@ -53,7 +53,7 @@ const Index: FC<Props> = ({ t }) => {
             <DrawerClose
               onClick={handleToBucket}
               type="button"
-              className="flex w-full justify-between rounded-[14px] bg-primary px-[18px] py-2.5 text-xl hover:bg-accent "
+              className="flex w-full justify-between rounded-[14px] bg-primary px-[18px] py-2.5 text-xl hover:bg-accent sm:text-base "
             >
               <p className="">{t("Index.toBucket")}</p>
               <p className="font-medium">{totalPrice}TMT</p>

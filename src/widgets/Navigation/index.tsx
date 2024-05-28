@@ -26,7 +26,7 @@ const Index: FC<Props> = ({ isAuth = true }) => {
   const { languageTitle, handleChange } = useChangeLanguage();
   const t = useTranslations();
   return (
-    <header className="fixed top-0 z-20 flex h-20 w-screen items-center justify-between space-x-10 bg-bg-1 px-5 py-4 shadow-md xl:space-x-6 xl:px-4 md:h-16 md:space-x-2 md:px-4 md:py-2">
+    <header className="fixed top-0 z-20 flex h-20 w-screen items-center justify-between space-x-10 bg-bg-1 px-5 py-4 shadow-md xl:space-x-6 xl:px-4 lg:space-x-4 md:h-16 md:space-x-2 md:px-4 md:py-2">
       <div className="flex items-center space-x-3 xl:flex-grow xl:space-x-2">
         <SidebarTrigger>
           <MenuIcon className="h-6 w-6" />

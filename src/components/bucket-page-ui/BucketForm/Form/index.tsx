@@ -15,16 +15,32 @@ interface Props {
 
 const Index: FC<Props> = ({ form, t }) => {
   const [showCitySelect, setShowCitySelect] = useState(false);
+
   const inputs = [
-    { name: "hello1", placeholder: "BucketForm.rayon" },
-    { name: "hello2", placeholder: "BucketForm.houseNumber" },
-    { name: "hello3", placeholder: "BucketForm.kw" },
-    { name: "hello4", placeholder: "BucketForm.entrance" },
-    { name: "hello5", placeholder: "Index.phoneNumber", styles: "row-start-2 col-span-4" },
-    { name: "hello6", placeholder: "BucketForm.leaveComment", styles: "row-start-3 col-span-4" },
+    { name: "district", placeholder: "BucketForm.district", styles: "sm:row-start-1 sm:col-span-2", type: "text" },
+    {
+      name: "house_number",
+      placeholder: "BucketForm.houseNumber",
+      styles: "sm:row-start-1 sm:col-span-2",
+      type: "number",
+    },
+    { name: "apartment", placeholder: "BucketForm.kw", styles: "sm:row-start-2 sm:col-span-2", type: "number" },
+    { name: "entrance", placeholder: "BucketForm.entrance", styles: "sm:row-start-2 sm:col-span-2", type: "number" },
+    {
+      name: "phone_number",
+      placeholder: "Index.phoneNumber",
+      styles: "row-start-2 sm:row-start-3 col-span-4",
+      type: "tel",
+    },
+    {
+      name: "comment",
+      placeholder: "BucketForm.leaveComment",
+      styles: "row-start-3 sm:row-start-4 col-span-4",
+      type: "text",
+    },
   ];
 
-  const handleCitySelect = () => {
+  const handleCitySelect = (newAddress: string) => {
     setShowCitySelect(!showCitySelect);
   };
 
@@ -36,14 +52,19 @@ const Index: FC<Props> = ({ form, t }) => {
         render={({ field }) => (
           <FormItem>
             <FormControl>
-              <CitySelect {...field} className="mb-3" handleCitySelect={handleCitySelect} />
+              <CitySelect
+                {...field}
+                className="mb-3"
+                handleCitySelect={() => setShowCitySelect(!showCitySelect)}
+                t={t}
+              />
             </FormControl>
             <FormMessage />
           </FormItem>
         )}
       />
-      <div className="my-3 grid grid-cols-4 grid-rows-3 gap-3">
-        {inputs.map(({ name, placeholder, styles }) => (
+      <div className="my-3 grid grid-cols-4 grid-rows-3 gap-3 md:grid-rows-4">
+        {inputs.map(({ name, placeholder, styles, type }) => (
           <FormField
             key={name}
             control={form.control}
@@ -53,8 +74,9 @@ const Index: FC<Props> = ({ form, t }) => {
                 <FormControl>
                   <Input
                     {...field}
+                    type={type}
                     placeholder={t(placeholder)}
-                    className="rounded-xl placeholder:font-[inherit] placeholder:text-sm placeholder:text-text-4"
+                    className="rounded-xl placeholder:font-[inherit] placeholder:text-sm placeholder:text-text-4 sm:rounded-[10px]"
                   />
                 </FormControl>
                 <FormMessage />
@@ -65,7 +87,7 @@ const Index: FC<Props> = ({ form, t }) => {
 
         {showCitySelect && (
           <ModalWrapper>
-            <SelectAddressModal handleClose={handleCitySelect} />
+            <SelectAddressModal handleCitySelect={handleCitySelect} />
           </ModalWrapper>
         )}
       </div>

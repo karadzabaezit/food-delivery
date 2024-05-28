@@ -44,6 +44,20 @@ module.exports = {
       },
     },
     extend: {
+      typography: {
+        DEFAULT: {
+          css: {
+            code: {
+              "&::before": {
+                content: "none !important",
+              },
+              "&::after": {
+                content: "none !important",
+              },
+            },
+          },
+        },
+      },
       keyframes: {
         "accordion-down": {
           from: { height: "0" },

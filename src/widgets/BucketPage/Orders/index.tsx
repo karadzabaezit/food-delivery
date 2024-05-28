@@ -16,17 +16,18 @@ const Index: FC<Props> = ({ t }) => {
   const { push } = useRouter();
 
   return (
-    <div className="perfect-scrollbar relative max-h-[500px] overflow-hidden rounded-[32px] bg-bg-1 p-8">
-      <h3 className="mb-2.5 text-xl font-medium">{t("BucketPage.orders")}</h3>
-
-      {selectedItems.map((item) => (
-        <SelectedItem
-          key={item.id}
-          item={item}
-          increase={() => increaseItem(item)}
-          decrease={() => decreaseItem(item)}
-        />
-      ))}
+    <div className="relative rounded-[32px] bg-bg-1 py-7 pl-8 md:rounded-3xl md:py-6 md:pl-6 sm:pl-4">
+      <h3 className="mb-2.5 text-xl font-medium sm:text-lg">{t("BucketPage.orders")}</h3>
+      <div className="perfect-scrollbar mr-1 max-h-[400px] overflow-hidden rounded-xl pr-5 md:pr-3 ">
+        {selectedItems.map((item) => (
+          <SelectedItem
+            key={item.id}
+            item={item}
+            increase={() => increaseItem(item)}
+            decrease={() => decreaseItem(item)}
+          />
+        ))}
+      </div>
       {!selectedItems.length && (
         <div className="text-center">
           <EmptyBucket title={t("Index.noItems")} classes="!bg-[transparent] font-normal !text-base" />

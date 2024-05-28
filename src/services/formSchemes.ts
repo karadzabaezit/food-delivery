@@ -31,22 +31,20 @@ export const buckerFormScheme = z.object({
   city: z.string().min(2, {
     message: "city must be at least 2 characters.",
   }),
-  rayon: z.string().min(8, {
-    message: "rayon at least 8 characters.",
+  district: z.string().min(4, {
+    message: "district at least 8 characters.",
   }),
-  nomer_doma: z.string().min(8, {
+  house_number: z.string().min(1, {
     message: "nomer_doma at least 8 characters.",
   }),
-  kwartira: z.string().min(8, {
+  apartment: z.string().min(1, {
     message: "kwartira at least 8 characters.",
   }),
-  podyezd: z.string().min(8, {
+  entrance: z.string().min(1, {
     message: "podyezd at least 8 characters.",
   }),
-  phone_number: z.string().min(8, {
-    message: "phone_number at least 8 characters.",
-  }),
-  comment: z.string().min(8, {
+  phone_number: z.string().regex(/^[0-9]{8}$/g, "phone_number must be like +993 xxxxxxxx"),
+  comment: z.string().min(0, {
     message: "comment at least 8 characters.",
   }),
 });

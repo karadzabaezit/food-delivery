@@ -6,7 +6,7 @@
     "city": "Şäher",
     "back": "Yza",
     "delivery": "Eltip bermek",
-    "selfCare": "Ozun almak",
+    "selfCare": "Özbaşdak almak",
     "gr": "gr",
     "clear": "Arassala",
     "bucket": "Sebet",
@@ -39,7 +39,7 @@
   "MainPage": {
     "heading": "Meşhur restoranlar",
 
-    "sortBy": "Sortirovka?",
+    "sortBy": "Sortlamak",
     "whichShow": "Haýsylaryny ilki görkezmeli?",
     "trustOne": "Size ynanýaryn",
     "ratingOne": "Uly reýting",
@@ -54,7 +54,7 @@
     "about": "Biz barada",
     "advertisement": "Reklama",
     "collab": "Hyzmatdaşlyk",
-    "feedback": "Оставить отзыв?",
+    "feedback": "Syn galdyrmak",
     "rights": "Hukuklar goralandyr"
   },
 
@@ -64,23 +64,23 @@
 
   "BucketForm": {
     "fillForm": "Anketany dolduryň",
-    "rayon": "Raýon",
+    "district": "Kiçi etrapça",
     "houseNumber": "Jaý belgisi",
-    "kw": "kw / ofis",
+    "kw": "Kw / Ofis",
     "entrance": "Giriş",
-    "leaveComment": "Kurýere teswir (köçäniň ady we ş.m.)",
+    "leaveComment": "Kurýer üçin teswir (köçäniň ady we ş.m.)",
     "deliveryTime": "Eltip bermegiň wagty",
-
-    "addNewAddress": "Täze salgy goşuň",
+    "chooseAddress": "Salgyňyzy saýlaň",
+    "addNewAddress": "Täze salgy goşmak",
     "enterAddress": "Eltip beriş salgyňyzy giriziň",
-    "enterAdrressSub": "Kurýer sizi tapyp biler ýaly",
+    "enterAddressSub": "Kurýer sizi tapyp biler ýaly",
     "enterHome": "Köçe bilen jaýy ýazyň"
   },
 
   "BucketPage": {
-    "orders": "Sargytyňyz",
+    "orders": "Sargydyňyz",
     "tools": "Enjamlar",
-    "summary": "Total(tk?)",
+    "summary": "Umumy bahasy",
     "price": "Harytlaryň bahasy",
     "totalPrice": "Jemi",
     "submit": "Tassykla we sargyt et",

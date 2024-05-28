@@ -64,16 +64,16 @@
 
   "BucketForm": {
     "fillForm": "Заполните форму",
-    "rayon": "Район",
+    "district": "Район",
     "houseNumber": "Номер дома",
     "kw": "кв/офис",
     "entrance": "Подъезд",
     "leaveComment": "Коментарий курьеру (название улицы, и т.д)",
     "deliveryTime": "Время доставки",
-
+    "chooseAddress": "Выберите адрес",
     "addNewAddress": "Добавить новый адрес",
     "enterAddress": "Укажите адрес доставки",
-    "enterAdrressSub": "Чтобы курьер смог найти вас",
+    "enterAddressSub": "Чтобы курьер смог найти вас",
     "enterHome": "Введите улицу и дом"
   },
 

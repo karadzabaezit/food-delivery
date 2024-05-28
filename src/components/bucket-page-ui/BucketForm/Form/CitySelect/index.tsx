@@ -4,13 +4,17 @@ import { FC } from "react";
 import { HomeIcon, PlusIcon } from "@/icons";
 import { ChevronDown } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/shared-ui/Popover";
+import { PopoverClose } from "@radix-ui/react-popover";
 
 interface Props {
   handleCitySelect: () => void;
   className?: string;
+  t: any;
+  value: string;
+  onChange: (city: string) => void;
 }
-
-const Index: FC<Props> = ({ handleCitySelect, className }) => {
+const Index: FC<Props> = ({ handleCitySelect, className, t, ...props }) => {
+  console.log(props);
   const addresses = [
     {
       id: 24,
@@ -31,7 +35,7 @@ const Index: FC<Props> = ({ handleCitySelect, className }) => {
         <button className="relative z-10 flex rounded-xl">
           <div className="relative flex items-center space-x-2.5">
             <HomeIcon />
-            <p className="text-base font-bold">Город, Сакар</p>
+            <p className="text-base font-bold sm:text-sm">{props.value || t("BucketForm.chooseAddress")}</p>
             <ChevronDown width={20} height={20} />
           </div>
         </button>
@@ -39,15 +43,18 @@ const Index: FC<Props> = ({ handleCitySelect, className }) => {
       <PopoverContent className="max-w-fit overflow-hidden rounded-[14px] p-0 shadow-xl">
         <div>
           <ul className="cursor-pointer">
-            <li className="flex justify-between space-x-2.5 px-6 py-5 text-base font-medium hover:bg-onHover">
-              <button type="button" onClick={handleCitySelect}>
-                Добавить новый адрес
-              </button>
-              <PlusIcon />
+            <li>
+              <PopoverClose
+                className="flex w-full justify-between space-x-2.5 border-b border-b-gray-2 px-6 py-5 text-base font-medium hover:bg-onHover sm:text-sm"
+                onClick={handleCitySelect}
+              >
+                <p>{t("BucketForm.addNewAddress")}</p>
+                <PlusIcon />
+              </PopoverClose>
             </li>
             {addresses.map(({ address, id }) => (
-              <li key={id} className="px-6 py-5 hover:bg-onHover">
-                {address}
+              <li key={id} onClick={() => props.onChange(address)}>
+                <PopoverClose className="w-full px-6 py-5 text-start hover:bg-onHover">{address}</PopoverClose>
               </li>
             ))}
           </ul>
