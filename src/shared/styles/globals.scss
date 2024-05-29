@@ -1,11 +1,10 @@
-// @import '../../../public/fonts/style.css';
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 body {
   font-size: 16px;
+  font-family: "Inter", sans-serif;
 }
 
 @layer utilities {

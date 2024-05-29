@@ -13,8 +13,6 @@ interface Props {
 const Index: FC<Props> = ({ t, classes }) => {
   const { form, onSubmit } = useRegisterScheme();
 
-  console.log("hh", form.getValues());
-
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className={`space-y-3 text-start ${classes}`}>

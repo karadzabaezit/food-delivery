@@ -12,7 +12,7 @@ interface Props {
 
 const Index: FC<Props> = ({ form, isDelivery, t }) => {
   return (
-    <div className="">
+    <>
       <h2 className="mb-2.5 text-2xl font-bold leading-6 md:text-xl sm:text-lg">{t("BucketForm.fillForm")}</h2>
       <h3 className={`mb-2.5 text-base font-medium leading-5 text-warning sm:text-sm ${"color-green"}`}>
         {t("Index.delivery")} 3 TMT
@@ -32,7 +32,7 @@ const Index: FC<Props> = ({ form, isDelivery, t }) => {
           <p>hehe</p>
         )}
       </div>
-    </div>
+    </>
   );
 };
 export default Index;

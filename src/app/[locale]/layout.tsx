@@ -2,14 +2,16 @@ import type { Metadata } from "next";
 import { NextIntlClientProvider, useMessages } from "next-intl";
 
 import "@/shared/styles/globals.scss";
-import { Roboto_Mono } from "next/font/google";
+import { Inter } from "next/font/google";
+
+import TailwindIndicator from "@/components/TailwindIndicator";
 
 //widgets
 import Footer from "@/widgets/Footer";
 import Header from "@/widgets/Navigation";
 import Sidebar from "@/widgets/Sidebar";
 
-const roboto = Roboto_Mono({ subsets: ["cyrillic"] });
+const inter = Inter({ subsets: ["cyrillic"] });
 
 interface Props {
   children: React.ReactNode;
@@ -25,13 +27,14 @@ export default function RootLayout({ children, params: { locale } }: Props) {
 
   return (
     <html lang={locale}>
-      <body className={roboto.className}>
+      <body className={inter.className}>
         <NextIntlClientProvider locale={locale} messages={messages}>
           <Header />
           <Sidebar />
           <div className="mt-20 w-full md:mt-16">{children}</div>
           <Footer />
         </NextIntlClientProvider>
+        <TailwindIndicator />
       </body>
     </html>
   );

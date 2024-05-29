@@ -8,6 +8,8 @@ import SelectAddressModal from "@/components/bucket-page-ui/SelectAddressModal";
 import Input from "@/components/shared-ui/Input";
 import CitySelect from "./CitySelect";
 
+import { BUCKET_INPUTS } from "@/data";
+
 interface Props {
   form: any;
   t: any;
@@ -15,30 +17,6 @@ interface Props {
 
 const Index: FC<Props> = ({ form, t }) => {
   const [showCitySelect, setShowCitySelect] = useState(false);
-
-  const inputs = [
-    { name: "district", placeholder: "BucketForm.district", styles: "sm:row-start-1 sm:col-span-2", type: "text" },
-    {
-      name: "house_number",
-      placeholder: "BucketForm.houseNumber",
-      styles: "sm:row-start-1 sm:col-span-2",
-      type: "number",
-    },
-    { name: "apartment", placeholder: "BucketForm.kw", styles: "sm:row-start-2 sm:col-span-2", type: "number" },
-    { name: "entrance", placeholder: "BucketForm.entrance", styles: "sm:row-start-2 sm:col-span-2", type: "number" },
-    {
-      name: "phone_number",
-      placeholder: "Index.phoneNumber",
-      styles: "row-start-2 sm:row-start-3 col-span-4",
-      type: "tel",
-    },
-    {
-      name: "comment",
-      placeholder: "BucketForm.leaveComment",
-      styles: "row-start-3 sm:row-start-4 col-span-4",
-      type: "text",
-    },
-  ];
 
   const handleCitySelect = (newAddress: string) => {
     setShowCitySelect(!showCitySelect);
@@ -64,7 +42,7 @@ const Index: FC<Props> = ({ form, t }) => {
         )}
       />
       <div className="my-3 grid grid-cols-4 grid-rows-3 gap-3 md:grid-rows-4">
-        {inputs.map(({ name, placeholder, styles, type }) => (
+        {BUCKET_INPUTS.map(({ name, placeholder, styles, type }) => (
           <FormField
             key={name}
             control={form.control}

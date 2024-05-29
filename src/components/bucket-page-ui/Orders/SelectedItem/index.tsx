@@ -17,7 +17,7 @@ const Index: FC<Props> = ({ item, decrease, increase }) => {
         <div className="relative h-16 w-16 overflow-hidden rounded-xl">
           <Image src="/images/6.jpg" objectFit="cover" fill={true} alt="alt name" />
         </div>
-        <div className="h- flex-1 flex-col justify-between space-y-1">
+        <div className="flex-1 flex-col justify-between space-y-1">
           <h5 className="line-clamp-2  text-base font-medium">{item.description}</h5>
           <div className="flex items-center justify-between">
             <p className="text-sm font-medium text-text-4">{item.gramm}gr</p>

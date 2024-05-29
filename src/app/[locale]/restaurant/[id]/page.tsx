@@ -77,7 +77,7 @@ export default function Home() {
             <MenuSidebar menuTitle={t("RestaurantPage.menu")} backTitle={t("Index.back")} classes="md:hidden" />
             <div className="basis-[80%] md:basis-full">
               <Banner />
-              <div className="manual_grid_220 mx-[-4px] mt-6 2xl:mt-4 md:w-full">
+              <div className="manual_grid_220 mt-6 2xl:mt-4 md:w-full">
                 {isLoading
                   ? Array(7)
                       .fill(0)

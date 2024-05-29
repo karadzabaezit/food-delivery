@@ -9,7 +9,7 @@ interface Props {
 
 const Index: FC<Props> = ({ t, total, delivery = 20, onSubmit }) => {
   return (
-    <div className="w-full rounded-[32px] bg-bg-1 p-8 md:rounded-3xl md:p-6">
+    <div className="w-full rounded-[32px] bg-bg-1 p-8 md:rounded-3xl md:p-6 sm:p-4">
       <h5 className="mb-2.5 border-b border-gray-1 pb-2.5 text-xl font-medium leading-6 sm:text-lg">
         {t("BucketPage.summary")}
       </h5>
@@ -34,7 +34,7 @@ const Index: FC<Props> = ({ t, total, delivery = 20, onSubmit }) => {
       <button
         type="submit"
         onSubmit={onSubmit}
-        className="h-12 w-full rounded-[14px] bg-primary px-3 text-center font-medium leading-[48px] hover:bg-accent"
+        className="h-12 w-full rounded-[14px] bg-primary px-3 text-center font-medium leading-[48px] hover:bg-accent sm:h-10 sm:leading-[40px]"
       >
         {t("BucketPage.submit")}
       </button>
